@@ -1,8 +1,8 @@
 {
-  "Name": "[95f5d3] IRS-DisplayUnit",
+  "Name": "[aff723] IRS-DisplayUnit",
   "ConfigFiles": [
     {
-      "Label": "[95f5d3] IRS-DisplayUnit",
+      "Label": "[aff723] IRS-DisplayUnit",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "a0b44e29-50d2-5f89-bc31-a784162a3a19",
+          "GUID": "02b43dfe-a175-5cef-b8b3-e94679a971dc",
           "Active": true,
           "Name": "IRS Display Unit - Left display  [IRS_DisplayLeft 0x642E]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -72,13 +72,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "92cbec09-5536-529c-843c-0d193e7380bc",
+          "GUID": "ead8d59c-502d-53a3-a53c-0146fdb9c904",
           "Active": true,
           "Name": "IRS Display Unit - Right display  [IRS_DisplayRight 0x6435]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -111,13 +111,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "d6adf7dd-e055-576c-b503-1834883f13fe",
+          "GUID": "132d91f2-f9a2-5d37-8c3f-72703142a8f6",
           "Active": true,
           "Name": "IRS Display Unit - Dots  [IRS_DisplayShowsDots 0x643D]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -150,13 +150,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "0bfc2cf2-b8b2-54be-9a05-be2f4c1de371",
+          "GUID": "2eb42d4f-d994-5cac-93c6-e537833b6ba2",
           "Active": true,
           "Name": "IRS Display Unit - DSPL SEL  [IRS_DisplaySelector 0x6420]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -189,13 +189,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "753e9d3b-a9e6-5f21-bfc6-7fea29516880",
+          "GUID": "52035e18-56d2-5165-8d97-380ec77ea702",
           "Active": true,
           "Name": "IRS Display Unit - SYS DSPL  [IRS_SysDisplay_R 0x6421]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -226,13 +226,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "0bccf089-126d-5408-9f44-8f91f17536ed",
+          "GUID": "52d0e702-95b4-5f06-9776-1026cb9243bb",
           "Active": true,
           "Name": "IRS Display Unit - ENT cue lights  [(L:switch_242_73X, number) 0 >]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -263,13 +263,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "65f25227-baeb-58bb-986a-0ba495606062",
+          "GUID": "ec096992-2592-5afc-ae01-2f7543632995",
           "Active": true,
           "Name": "IRS Display Unit - CLR cue lights  [(L:switch_245_73X, number) 0 >]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -302,13 +302,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "d05fefbd-0af7-5d8c-a0b1-878153e4f4b9",
+          "GUID": "5cf56305-e6e7-5172-bca8-6aed97ff1113",
           "Active": true,
           "Name": "IRS Display Unit - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -347,13 +347,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "05755179-140d-5122-b327-5b031611894e",
+          "GUID": "6cf2b1e8-7018-55c5-9454-58b0f054c7da",
           "Active": true,
           "Name": "IRS Display Unit - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -392,13 +392,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Display Unit",
-          "GUID": "786cfafb-3248-572a-b290-841e72f2d948",
+          "GUID": "74ebdf56-9c7f-5c02-96d0-2febdc7d0942",
           "Active": true,
           "Name": "IRS Display Unit - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -430,13 +430,13 @@
           },
           "DeviceName": "ISDU 1",
           "DeviceType": "Button",
-          "GUID": "80cfa601-8cfd-5a43-9c8c-8234e8a6691d",
+          "GUID": "0c663784-6646-5cdc-94c8-c4e34bb1f478",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 1  [23201 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -463,13 +463,13 @@
           },
           "DeviceName": "ISDU 2",
           "DeviceType": "Button",
-          "GUID": "3d17c4d2-30eb-586d-bcec-5e4206549a64",
+          "GUID": "a0b04f2f-669b-5f5b-b7f5-da3d79665eaf",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 2  [23301 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -496,13 +496,13 @@
           },
           "DeviceName": "ISDU 3",
           "DeviceType": "Button",
-          "GUID": "6eeb3720-f721-5ff9-af18-95d7e549bb63",
+          "GUID": "2ed6d8cd-ae06-584b-b5c7-7fec2d8b48f4",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 3  [23401 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -529,13 +529,13 @@
           },
           "DeviceName": "ISDU 4",
           "DeviceType": "Button",
-          "GUID": "c13f6f7d-0522-512d-b899-1a46b0f94512",
+          "GUID": "431e8760-26be-51da-828c-2321963f7a50",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 4  [23501 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -562,13 +562,13 @@
           },
           "DeviceName": "ISDU 5",
           "DeviceType": "Button",
-          "GUID": "789cff72-4348-516b-b3ec-793280cdfaf0",
+          "GUID": "a37eb870-acc9-5c82-9375-8c16b4c0c56b",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 5  [23601 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -595,13 +595,13 @@
           },
           "DeviceName": "ISDU 6",
           "DeviceType": "Button",
-          "GUID": "1b6cc50f-9c5b-5292-8bd6-8c8704188859",
+          "GUID": "fcd2ac4e-21e1-5413-b3c9-68a1f694c5d2",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 6  [23701 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -628,13 +628,13 @@
           },
           "DeviceName": "ISDU 7",
           "DeviceType": "Button",
-          "GUID": "7c2e7981-7899-57dc-bfcd-e23629f0e415",
+          "GUID": "2e16d760-5a21-5eaf-a95b-a8c7443b83ec",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 7  [23801 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -661,13 +661,13 @@
           },
           "DeviceName": "ISDU 8",
           "DeviceType": "Button",
-          "GUID": "a7f0258e-7fbc-52f8-959d-5ddd21a634a0",
+          "GUID": "ba030f68-a06a-50b3-826b-4f43b62e12fd",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 8  [23901 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -694,13 +694,13 @@
           },
           "DeviceName": "ISDU 9",
           "DeviceType": "Button",
-          "GUID": "8d8afd1a-9185-5d20-a773-565c555c203b",
+          "GUID": "49cbc9ca-4ff5-5623-a520-cc8a612801bd",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 9  [24001 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -727,13 +727,13 @@
           },
           "DeviceName": "ISDU 0",
           "DeviceType": "Button",
-          "GUID": "9548ba4c-07ed-51e4-8356-8c68f919b6ac",
+          "GUID": "9b4dcbdb-c3ba-5632-a4ca-ae8995fd0635",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU 0  [24301 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -760,13 +760,13 @@
           },
           "DeviceName": "ISDU ENT",
           "DeviceType": "Button",
-          "GUID": "ba53859b-1025-5d99-938a-9c3d50e04562",
+          "GUID": "47f73f65-ba1f-5191-9fb5-768a5bdfc449",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU ENT  [24101 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -793,13 +793,13 @@
           },
           "DeviceName": "ISDU CLR",
           "DeviceType": "Button",
-          "GUID": "5c297ccf-2dc1-5936-ba6e-be8f97bf1559",
+          "GUID": "b512cf44-b893-5965-9231-4507446ad463",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU CLR  [24401 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -829,13 +829,13 @@
           },
           "DeviceName": "ISDU DSPL TEST",
           "DeviceType": "Button",
-          "GUID": "5ab7af56-47d0-58dc-9477-e71667ceeb0e",
+          "GUID": "d994f921-52fe-5557-b46b-a453548c4b33",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU DSPL TEST  [knob code + release]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -862,13 +862,13 @@
           },
           "DeviceName": "ISDU DSPL TK GS",
           "DeviceType": "Button",
-          "GUID": "c904b475-f506-542d-a2c7-1112a41c3eb9",
+          "GUID": "70247d5e-9be3-5461-9327-55df7ded3070",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU DSPL TK GS  [knob code]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -895,13 +895,13 @@
           },
           "DeviceName": "ISDU DSPL PPOS",
           "DeviceType": "Button",
-          "GUID": "c6d83296-747a-5c06-8f76-30b01d80becf",
+          "GUID": "f384d2cc-c621-5f55-955e-6f3fc1e7977d",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU DSPL PPOS  [knob code]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -928,13 +928,13 @@
           },
           "DeviceName": "ISDU DSPL WIND",
           "DeviceType": "Button",
-          "GUID": "80b8257e-8975-5d3d-80d0-5429887460da",
+          "GUID": "826ef530-0615-5d3a-9a16-7486cd8b2b2c",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU DSPL WIND  [knob code]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -961,13 +961,13 @@
           },
           "DeviceName": "ISDU DSPL HDG STS",
           "DeviceType": "Button",
-          "GUID": "d4919f33-e08e-5dac-8928-54951386ce0a",
+          "GUID": "edf3b11c-024d-5fe7-8451-6ebc30840f06",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU DSPL HDG STS  [knob code]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -994,13 +994,13 @@
           },
           "DeviceName": "ISDU SYS DSPL L",
           "DeviceType": "Button",
-          "GUID": "552098e5-b538-56ed-a92a-b17ebb1defc6",
+          "GUID": "e722d8cb-afe0-5f13-b15a-ee9097423879",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU SYS DSPL L  [knob code]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -1027,13 +1027,13 @@
           },
           "DeviceName": "ISDU SYS DSPL R",
           "DeviceType": "Button",
-          "GUID": "66e4bedc-4a14-593f-9a80-98a13cf7a6f1",
+          "GUID": "0441d252-949a-5ba9-b90f-5d973d55e8a0",
           "Active": true,
           "Name": "IRS Display Unit - touch ISDU SYS DSPL R  [knob code]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ISDU",
+            "Serial": "SN-000000000007"
           },
           "Preconditions": [],
           "Modifiers": {

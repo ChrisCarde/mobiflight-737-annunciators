@@ -6,10 +6,18 @@ panel's custom device, and -- on touch panels -- inputs that send the pressed bu
 aircraft. Merge it into the project you fly with (the B107's): in Connector 11.2+, the + after
 the last tab > From existing project. File > Open would REPLACE that project instead.
 
+    python3 tools/make_profiles.py                                  # every panel, by board name
     python3 tools/make_profiles.py --scan                           # the boards plugged in
-    python3 tools/make_profiles.py                                  # every panel, this board
     python3 tools/make_profiles.py --serial SN-XXXXXXXXXXXX
     python3 tools/make_profiles.py --board door=SN-AAAA:Doors --board mcs_both=SN-BBBB:Glareshield
+
+By default a profile finds its board by NAME: each panel's profile is made out for a board
+named after the panel ("Annun DOOR", "Annun MCS R" -- the names tools/mfsim.py setup gives),
+with a placeholder serial no real board has. The Connector's auto-binding then attaches it to
+the one connected board of that name and records that board's serial in the project. So the
+profiles in profiles/ work on anyone's boards, without a scan, as long as each board carries
+its panel's name. Two boards of one name, or a board still on its default name, and the
+Connector asks which board to use.
 
 --scan asks each Annunciator board plugged into this PC for its serial number, its name and
 the panel it is set up as, and writes the profiles for exactly those boards -- nothing to look
@@ -21,8 +29,8 @@ A board holds one panel. With --board, each named panel is bound to its own boar
 the colon, that board's name as the Connector shows it), and Annunciator-Combined-*.mfproj
 holds all of them, one tab each -- merge that one file when several panels are plugged in.
 
-The Connector finds the board by serial (and name) and the panel by the custom device's name,
-so they must match the board. The device names are the device definitions' labels -- what
+The Connector finds the board by serial, or failing that by name, and the panel by the custom
+device's name, so they must match the board. The device names are the device definitions' labels -- what
 the Connector names a device when you add it, and what tools/mfsim.py setup uses -- so they
 match unless you renamed the device (then pass --name door="..."). A name is at most 16
 characters, none of : . ; , # / |.
@@ -56,21 +64,29 @@ import sys
 import uuid
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mfsim  # noqa: E402 -- the board names setup gives; mfsim needs pyserial only to talk
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "profiles"
 DEVICES = ROOT / "Annunciator" / "Community" / "devices"
 COMBINED = "Annunciator-Combined-PMDG737-800.mfproj"
 
-# The board's name as the Connector shows it -- the firmware's MOBIFLIGHT_NAME until the
-# board is renamed in the Connector. With several boards, rename each and pass the names with
-# --board: auto-binding prefers a board with the right NAME over one with the right serial.
+# How a profile finds its board. The Connector's auto-binding (ControllerAutoBinder.cs):
+#   1. a connected board with the profile's serial (and name): bound as it is;
+#   2. else exactly one connected board with the profile's NAME and serial prefix ("SN-"):
+#      bound to it, and that board's serial is written into the project;
+#   3. else several such boards, or the profile's name twice in one project: the user picks.
+# The default profiles rely on 2: board names from mfsim (one per panel, the names `setup`
+# gives) and a placeholder serial per panel. The placeholders are distinct because the
+# auto-binder tells a project's boards apart by name AND serial, and valid serials (SN- and 12
+# hex digits) because the Connector reads the prefix off them.
 #
 # A profile records only a controller's name and serial, never which board it is, so panels
 # on a 3.2in board and a 3.5in board mix freely in one project -- the panels themselves are
-# identical on both. The 3.5in board's firmware reports "Annunciator 35" instead, so name
-# it explicitly: --board isdu=SN-...:"Annunciator 35".
-BOARD_NAME = "Annunciator"
-DEFAULT_SERIAL = "SN-B0CBD803AF24"
+# identical on both.
+BOARD_NAME = "Annunciator"  # the 3.2in board's default name; the 3.5in board's is "Annunciator 35"
+PANEL_BOARD_NAMES = mfsim.PANEL_BOARD_NAMES
 
 INT, STRING = 0, 2  # FSUIPCOffsetType: Integer=0, Float=1, String=2 (serialised as numbers)
 LVAR = "lvar"       # not FSUIPC: an L-var read through MobiFlight's WASM module (SimConnect)
@@ -400,6 +416,15 @@ PANELS = {
 # for pressing them are not in any reference I could check, and a made-up event number is
 # worse than none -- it would look bound and do nothing. Run make_profiles.py with
 # --sdk-header to have every event checked against your own copy of the SDK, then add them.
+def name_board(panel):
+    """The board a default profile is made out for: the panel's board name, found by the
+    Connector's auto-binding, and a placeholder serial that is this panel's alone."""
+    return {"name": PANEL_BOARD_NAMES[panel],
+            "serial": "SN-%012X" % (list(PANELS).index(panel) + 1)}
+
+
+assert set(PANEL_BOARD_NAMES) == set(PANELS), "tools/mfsim.py names a different set of panels"
+
 UNBOUND_ZONES = {
     "mcs_both_afds": ["AFDS AP", "AFDS AT", "AFDS FMC"],
     "mcs_l_afds": ["AFDS AP", "AFDS AT", "AFDS FMC"],
@@ -701,7 +726,6 @@ def scan_boards():
     except ImportError:
         sys.exit("--scan needs pyserial. Install it with:  py -m pip install pyserial\n"
                  "(or pip3 / python3 -m pip install pyserial), then run this again.")
-    import mfsim
 
     ports = mfsim.matching_ports(list_ports.comports())
     if not ports:
@@ -806,7 +830,8 @@ def main():
     ap.add_argument("--serial", default=None,
                     help="board serial for every panel without its own --board; may be pasted as "
                          "the Connector shows it, 'Name/ SN-...', to give the board's name too "
-                         "(default: the author's, %s)" % DEFAULT_SERIAL)
+                         "(default: none -- each panel is made out for a board named after it, "
+                         "'Annun DOOR' and so on, which the Connector binds by name)")
     ap.add_argument("--board", action="append", metavar="PANEL=SERIAL[:NAME]",
                     help="bind one panel to its own board, optionally with the board's name "
                          "(default %r; or paste 'Name/ SN-...' as the Connector shows it); repeat "
@@ -842,8 +867,10 @@ def main():
     if args.scan and (args.serial or args.board or args.name):
         ap.error("--scan finds each board's serial, name and panel itself; "
                  "do not combine it with --serial, --board or --name")
-    default_serial, default_name = split_board(args.serial or DEFAULT_SERIAL, "--serial")
-    default_name = default_name or BOARD_NAME
+    default_board = None  # None: each panel by its board name (name_board)
+    if args.serial:
+        serial, pasted = split_board(args.serial, "--serial")
+        default_board = {"serial": serial, "name": pasted or BOARD_NAME}
     boards, scanned_names = scan_boards() if args.scan else ({}, {})
     for panel, value in parse_pairs(args.board, "board").items():
         serial_part, _, explicit = value.partition(":")
@@ -862,9 +889,11 @@ def main():
             sys.exit("%s and %s are both on %s -- a board holds one panel"
                      % (taken[b["serial"]], panel, b["serial"]))
         taken[b["serial"]] = panel
-    if boards and not args.scan and default_serial in taken and len(boards) < len(PANELS):
+    if (boards and not args.scan and default_board and default_board["serial"] in taken
+            and len(boards) < len(PANELS)):
         print("note  panels without --board are written for %s, which --board gives to %s; "
-              "merge only the files for the panels you have" % (default_serial, taken[default_serial]))
+              "merge only the files for the panels you have"
+              % (default_board["serial"], taken[default_board["serial"]]))
 
     names = {k: device_name(k) for k in PANELS}
     names.update(scanned_names)
@@ -879,14 +908,17 @@ def main():
     for panel in PANELS:
         if args.scan and panel not in boards:
             continue   # no board of that kind is plugged in: nothing to write for it
-        board = boards.get(panel, {"serial": default_serial, "name": default_name})
+        by_name = panel not in boards and default_board is None
+        board = boards.get(panel) or default_board or name_board(panel)
         cfg = config_file(panel, board, names[panel], args.inputs)
         path = OUT_DIR / ("Annunciator-%s-PMDG737-800.mfproj" % PANELS[panel][2])
         write_profile(path, project(cfg["Label"], [cfg]))
         n_in = len(PANELS[panel][4]) + len(PANELS[panel][5])
-        print("wrote %-52s %2d outputs%s -> %s on %s (%s), tab %s"
+        where = ("any board named %r" % board["name"]) if by_name else (
+            "%s (%s)" % (board["serial"], board["name"]))
+        print("wrote %-52s %2d outputs%s -> %s on %s, tab %s"
               % (path.name, len(cfg["ConfigItems"]) - n_in,
-                 (", %2d touch" % n_in) if n_in else "", names[panel], board["serial"], board["name"],
+                 (", %2d touch" % n_in) if n_in else "", names[panel], where,
                  cfg["Label"].split("]")[0] + "]"))
         if panel in boards:
             combined.append(cfg)

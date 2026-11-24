@@ -1,8 +1,8 @@
 {
-  "Name": "[f6729e] AirCond-Bleed-Press",
+  "Name": "[a39efb] AirCond-Bleed-Press",
   "ConfigFiles": [
     {
-      "Label": "[f6729e] AirCond-Bleed-Press",
+      "Label": "[a39efb] AirCond-Bleed-Press",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "729fe5a7-ac64-5358-b6ac-a073a65d4fe6",
+          "GUID": "d9765f3d-82df-5b72-8df9-b5a5f38e1e94",
           "Active": true,
           "Name": "Air Conditioning - ZONE TEMP CONT CAB  [AIR_annunZoneTemp[0] 0x6530]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -72,13 +72,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "6a358f1a-9165-5080-8e39-c046386599cc",
+          "GUID": "e88358f8-0087-544f-a797-635ca53ff8c6",
           "Active": true,
           "Name": "Air Conditioning - ZONE TEMP FWD CAB  [AIR_annunZoneTemp[1] 0x6531]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -111,13 +111,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "895d74a8-ec33-5022-97ea-e98f3c6082f9",
+          "GUID": "be7ff982-5188-5104-af80-a406e076f492",
           "Active": true,
           "Name": "Air Conditioning - ZONE TEMP AFT CAB  [AIR_annunZoneTemp[2] 0x6532]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -150,13 +150,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "7cb5f139-dbe5-5585-aa6a-c9676578e4f0",
+          "GUID": "7b73aaa1-d4bd-5c8d-aa8b-ba381b472f66",
           "Active": true,
           "Name": "Air Conditioning - DUAL BLEED  [AIR_annunDualBleed 0x6533]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -189,13 +189,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "a042c27b-c72c-5944-9d83-f93191d9aa48",
+          "GUID": "e4997d9c-2fc7-510d-a83d-931629573740",
           "Active": true,
           "Name": "Air Conditioning - RAM DOOR FULL OPEN L  [AIR_annunRamDoorL 0x6534]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -228,13 +228,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "00be5ac3-4ebc-527e-9fb3-91e4cd24a2f3",
+          "GUID": "7fad1f21-e6ae-5ea1-9afc-3fdf606b3afa",
           "Active": true,
           "Name": "Air Conditioning - RAM DOOR FULL OPEN R  [AIR_annunRamDoorR 0x6535]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -267,13 +267,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "ad4181c8-04fc-5104-9370-7e1f3ce0e3c1",
+          "GUID": "675e169d-a86b-54fd-83ff-dc8caeaeffb9",
           "Active": true,
           "Name": "Air Conditioning - L PACK  [AIR_annunPackTripOff[0] 0x653E]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -306,13 +306,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "5cba23c1-4d10-53d0-9dca-3cfc40a2f1b2",
+          "GUID": "1c077455-2382-5e4d-8acb-b18e34f8025d",
           "Active": true,
           "Name": "Air Conditioning - L WING-BODY OVERHEAT  [AIR_annunWingBodyOverheat[0] 0x6540]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -345,13 +345,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "a433770e-f239-5143-b4c5-0f008ef2b513",
+          "GUID": "a4cb234d-4c22-5a2f-959f-1a4c78ad908f",
           "Active": true,
           "Name": "Air Conditioning - L BLEED TRIP OFF  [AIR_annunBleedTripOff[0] 0x6542]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -384,13 +384,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "95a5cb8b-cf80-50a7-ab2a-c2869a65ee4b",
+          "GUID": "7a03499f-b501-59b2-a8b9-d71beada66a5",
           "Active": true,
           "Name": "Air Conditioning - R PACK  [AIR_annunPackTripOff[1] 0x653F]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -423,13 +423,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "c1f6e2e8-5388-5e3b-a3cd-c29c517f33b7",
+          "GUID": "8ea07b1c-5dc3-5789-8c99-43975c6efa9a",
           "Active": true,
           "Name": "Air Conditioning - R WING-BODY OVERHEAT  [AIR_annunWingBodyOverheat[1] 0x6541]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -462,13 +462,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "52aff84b-8af5-5f93-8451-8ff8ae20dbfb",
+          "GUID": "0df06eb1-d8ec-5214-820c-059fd34c7e4a",
           "Active": true,
           "Name": "Air Conditioning - R BLEED TRIP OFF  [AIR_annunBleedTripOff[1] 0x6543]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -501,13 +501,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "285c63a8-5d86-5b0b-bcda-b6d5fc46acb1",
+          "GUID": "2e69f47a-c61b-5ab7-9c96-1ef16dbc49a1",
           "Active": true,
           "Name": "Air Conditioning - AUTO FAIL  [AIR_annunAUTO_FAIL 0x6544]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -540,13 +540,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "db7d70c1-d722-527e-97f7-03bf6607c249",
+          "GUID": "366d6677-026b-5876-989a-5c6e58665b78",
           "Active": true,
           "Name": "Air Conditioning - OFF SCHED DESCENT  [AIR_annunOFFSCHED_DESCENT 0x6545]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -579,13 +579,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "1b98804a-5708-5924-bd1e-4ca5e8202b2e",
+          "GUID": "a6372ba4-c15c-5aad-beb3-1bab6a9453a7",
           "Active": true,
           "Name": "Air Conditioning - ALTN  [AIR_annunALTN 0x6546]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -618,13 +618,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "865d8dda-6ba5-5f64-afd5-11122f728a26",
+          "GUID": "87b09c8e-8bb7-5de7-a8bf-730cac13e85c",
           "Active": true,
           "Name": "Air Conditioning - MANUAL  [AIR_annunMANUAL 0x6547]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -657,13 +657,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "87219f13-40d6-5b5c-a921-e8986da5fe36",
+          "GUID": "b646e6ba-5c30-52f2-a4b6-34e71a1ae348",
           "Active": true,
           "Name": "Air Conditioning - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -702,13 +702,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "9988c79b-5b6a-5c64-9bf8-a5e350f0ffe8",
+          "GUID": "92eb821f-d63d-5963-bbfd-b71f1d2e863a",
           "Active": true,
           "Name": "Air Conditioning - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -747,13 +747,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Air Conditioning",
-          "GUID": "a3cb9014-012c-57b0-98a9-f3b080dac6d6",
+          "GUID": "14112a14-fd4e-5a05-a4c6-02af72b18d6b",
           "Active": true,
           "Name": "Air Conditioning - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun AIR",
+            "Serial": "SN-000000000004"
           },
           "Preconditions": [],
           "Modifiers": {

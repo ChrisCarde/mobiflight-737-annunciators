@@ -1,8 +1,8 @@
 {
-  "Name": "[659cd0] MasterCaution-Captain",
+  "Name": "[ccaa52] MasterCaution-Captain",
   "ConfigFiles": [
     {
-      "Label": "[659cd0] MasterCaution-Captain",
+      "Label": "[ccaa52] MasterCaution-Captain",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "94170837-4495-5190-8ddc-8d8cbb18bbc6",
+          "GUID": "b69c84f9-f407-5225-9534-e4e00683a2e4",
           "Active": true,
           "Name": "Master Caution L - FIRE WARN  [WARN_annunFIRE_WARN[0] 0x65A4]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -72,13 +72,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "8c723a42-3ddf-5676-92b2-72e3c7d74ce2",
+          "GUID": "86edfa68-b149-5e0b-9517-a7ebde8ddc41",
           "Active": true,
           "Name": "Master Caution L - MASTER CAUTION  [WARN_annunMASTER_CAUTION[0] 0x65A6]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -111,13 +111,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "c8621fc3-c40d-5638-9d7e-3f738ec993e9",
+          "GUID": "3943afdc-28dd-5693-a09f-82ae6e2c8ea8",
           "Active": true,
           "Name": "Master Caution L - FLT CONT  [WARN_annunFLT_CONT 0x65A8]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -150,13 +150,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "8fe5ef3e-1de6-58ea-8df7-bd9ee557a2f2",
+          "GUID": "85c9646f-8902-54dc-9fd2-9fc37ed9d052",
           "Active": true,
           "Name": "Master Caution L - ELEC  [WARN_annunELEC 0x65AB]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -189,13 +189,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "a9d89638-2f95-5247-ab8e-2b3aeea73e5a",
+          "GUID": "fe52169c-30f4-518e-8878-2a895eabcb86",
           "Active": true,
           "Name": "Master Caution L - IRS  [WARN_annunIRS 0x65A9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -228,13 +228,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "8d4a34dd-4b88-5f25-9c15-8797346ab075",
+          "GUID": "5771bd0a-1e64-5959-9ecc-31b046d487b5",
           "Active": true,
           "Name": "Master Caution L - APU  [WARN_annunAPU 0x65AC]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -267,13 +267,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "85564efc-4cb2-5bed-8e87-8738e1d95275",
+          "GUID": "9d51cb1f-07ae-5e45-a294-0ceaf213063f",
           "Active": true,
           "Name": "Master Caution L - FUEL  [WARN_annunFUEL 0x65AA]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -306,13 +306,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "194fceed-8f34-5c9c-9fb0-956fa884ef83",
+          "GUID": "988e046a-2ae1-5b5b-af50-ba463eed56d8",
           "Active": true,
           "Name": "Master Caution L - OVHT/DET  [WARN_annunOVHT_DET 0x65AD]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -345,13 +345,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "710a1171-c204-5cb9-9597-25c3f2c81bab",
+          "GUID": "82684645-468b-586e-bf7c-170321fe8522",
           "Active": true,
           "Name": "Master Caution L - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -390,13 +390,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "e7ece637-3b98-57dc-af5d-4fb436f7a25b",
+          "GUID": "3b24be34-b6ec-5f87-9c7b-389ec6141ae0",
           "Active": true,
           "Name": "Master Caution L - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -435,13 +435,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Master Caution L",
-          "GUID": "4988fbe0-a29c-510c-871e-5451dbe8cdb2",
+          "GUID": "eb19c08c-54bf-5d10-98ba-4cb8caa0ef61",
           "Active": true,
           "Name": "Master Caution L - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -473,13 +473,13 @@
           },
           "DeviceName": "FIRE WARN L",
           "DeviceType": "Button",
-          "GUID": "622b905d-1492-5b54-be7c-8726764c6310",
+          "GUID": "b1d8df6b-6279-5008-b075-c1ed7bdbb3a3",
           "Active": true,
           "Name": "Master Caution L - touch FIRE WARN L  [34701 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -506,13 +506,13 @@
           },
           "DeviceName": "MASTER CAUTION L",
           "DeviceType": "Button",
-          "GUID": "836cd45d-a4af-5696-8812-748b60c1669f",
+          "GUID": "dc0f5f53-02aa-5002-9ac2-32f2b3294cd1",
           "Active": true,
           "Name": "Master Caution L - touch MASTER CAUTION L  [34801 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -542,13 +542,13 @@
           },
           "DeviceName": "RECALL L",
           "DeviceType": "Button",
-          "GUID": "f819653b-9cb7-5682-aed9-a47de82644f7",
+          "GUID": "a3cd2c97-5238-5d1f-9706-00bca1d340e9",
           "Active": true,
           "Name": "Master Caution L - touch RECALL L  [34901 (>K:ROTOR_BRAKE) + release]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS L",
+            "Serial": "SN-000000000008"
           },
           "Preconditions": [],
           "Modifiers": {

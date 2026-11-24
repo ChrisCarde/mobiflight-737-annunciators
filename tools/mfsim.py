@@ -89,6 +89,8 @@ PANELS = {key: _panel(key) for key in PANEL_FILES}
 # show up in the Connector's module list under the firmware's default ("Annunciator 35").
 # Kept to the 16 characters and the characters the profile tool allows a name
 # (make_profiles.NAME_MAX, NAME_RESERVED); the panel's key is the tag unless listed here.
+# make_profiles makes its default profiles out for exactly these names, and the Connector binds
+# them by name: change one and every board set up with the old name stops binding.
 BOARD_NAME_PREFIX = "Annun "
 BOARD_NAME_TAGS = {"mcs_both_afds": "MCS AFDS"}
 NAME_MAX, NAME_RESERVED = 16, ":.;,#/|"

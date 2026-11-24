@@ -1,8 +1,8 @@
 {
-  "Name": "[e0bf72] FlightControls",
+  "Name": "[23b726] FlightControls",
   "ConfigFiles": [
     {
-      "Label": "[e0bf72] FlightControls",
+      "Label": "[23b726] FlightControls",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "d58fdf2f-c257-5e9f-9b2a-9f300e0beb4b",
+          "GUID": "dfe20598-9db7-582b-b89a-0bc9c8317b77",
           "Active": true,
           "Name": "Flight Controls - FLT CONTROL A LOW PRESSURE  [FCTL_annunFC_LOW_PRESSURE[0] 0x645E]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -72,13 +72,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "b3d25d59-b4a1-546e-8789-5772fef49f7c",
+          "GUID": "b652f27b-259c-51bf-9d36-70773b3dc0de",
           "Active": true,
           "Name": "Flight Controls - FLT CONTROL B LOW PRESSURE  [FCTL_annunFC_LOW_PRESSURE[1] 0x645F]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -111,13 +111,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "3aa14d0d-4065-5d4e-be9a-1f56832b52c7",
+          "GUID": "be8eb677-9fda-52cd-83c6-e03a899d20b7",
           "Active": true,
           "Name": "Flight Controls - STANDBY HYD LOW QUANTITY  [FCTL_annunLOW_QUANTITY 0x6461]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -150,13 +150,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "308dce1a-0bbb-5c8b-82e5-23ba3375b165",
+          "GUID": "947ec499-8412-516e-9709-cf5723f15f2a",
           "Active": true,
           "Name": "Flight Controls - STANDBY HYD LOW PRESSURE  [FCTL_annunLOW_PRESSURE 0x6462]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -189,13 +189,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "85a488ac-8c61-523c-b332-9078cd9d621a",
+          "GUID": "25f86fc0-a57a-588d-9a6a-8fde5a016f53",
           "Active": true,
           "Name": "Flight Controls - STBY RUD ON  [FCTL_annunLOW_STBY_RUD_ON 0x6463]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -228,13 +228,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "3dcaf18e-51ab-55a2-b328-1fb6f032a3d1",
+          "GUID": "0ef8d388-169d-5982-b7dd-b0a119a957f2",
           "Active": true,
           "Name": "Flight Controls - FEEL DIFF PRESS  [FCTL_annunFEEL_DIFF_PRESS 0x6464]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -267,13 +267,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "89455272-5200-5477-9770-9781e71c2355",
+          "GUID": "bc9c7e08-b43d-5191-b15e-c15bf7f60810",
           "Active": true,
           "Name": "Flight Controls - SPEED TRIM FAIL  [FCTL_annunSPEED_TRIM_FAIL 0x6465]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -306,13 +306,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "ac6e5eab-df1c-56f6-898a-393191f3c257",
+          "GUID": "7f86721e-ccc6-5feb-9ec0-c2fadbcead3d",
           "Active": true,
           "Name": "Flight Controls - MACH TRIM FAIL  [FCTL_annunMACH_TRIM_FAIL 0x6466]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -345,13 +345,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "198781bc-307c-5760-90b5-e82f1aee1909",
+          "GUID": "7c347ac9-b6c9-5b97-aef9-f7c35a863b3a",
           "Active": true,
           "Name": "Flight Controls - AUTO SLAT FAIL  [FCTL_annunAUTO_SLAT_FAIL 0x6467]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -384,13 +384,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "f6619b05-79c6-51ca-9a8c-3b55dac287ca",
+          "GUID": "191e162f-e0d1-557f-8202-e188274db8ac",
           "Active": true,
           "Name": "Flight Controls - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -429,13 +429,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "4f154e6d-59c2-5fa2-9595-0bedcc1ccdad",
+          "GUID": "5448c172-b456-50d4-a094-8de7259443a3",
           "Active": true,
           "Name": "Flight Controls - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -474,13 +474,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Flight Controls",
-          "GUID": "138bbd27-bb53-5117-aad1-0ca9e1b87c88",
+          "GUID": "f2c04889-4176-5d95-8439-5e72b10644e5",
           "Active": true,
           "Name": "Flight Controls - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun FCTL",
+            "Serial": "SN-000000000005"
           },
           "Preconditions": [],
           "Modifiers": {

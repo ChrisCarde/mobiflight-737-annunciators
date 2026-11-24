@@ -1,8 +1,8 @@
 {
-  "Name": "[e66f11] MasterCaution-Both-AFDS",
+  "Name": "[96ccd8] MasterCaution-Both-AFDS",
   "ConfigFiles": [
     {
-      "Label": "[e66f11] MasterCaution-Both-AFDS",
+      "Label": "[96ccd8] MasterCaution-Both-AFDS",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "e356949a-8c85-5d38-90c4-0eaa05add384",
+          "GUID": "4312dc96-d235-598b-ad24-a4a57fff0e1c",
           "Active": true,
           "Name": "Caution + AFDS - FIRE WARN  [WARN_annunFIRE_WARN[0] 0x65A4]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -72,13 +72,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "c9dc8644-b18e-5f28-818f-d718a3289873",
+          "GUID": "d5fc8324-8a6c-5211-aef6-18c33a903e7a",
           "Active": true,
           "Name": "Caution + AFDS - MASTER CAUTION  [WARN_annunMASTER_CAUTION[0] 0x65A6]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -111,13 +111,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "bf51598e-0e62-56aa-a321-626545d4dfd8",
+          "GUID": "7c348644-ffa3-57eb-b53e-1b4167ec97e7",
           "Active": true,
           "Name": "Caution + AFDS - FLT CONT  [WARN_annunFLT_CONT 0x65A8]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -150,13 +150,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "fb8e8603-c10c-5c98-b51e-b58bba6b6345",
+          "GUID": "2a7497c6-08ea-5289-8993-7ebb2b1540e8",
           "Active": true,
           "Name": "Caution + AFDS - ELEC  [WARN_annunELEC 0x65AB]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -189,13 +189,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "abfcd61b-137d-5d78-b02c-5f5e1dd773bf",
+          "GUID": "84b891dc-227e-5360-bb5a-5ba34ee5f634",
           "Active": true,
           "Name": "Caution + AFDS - IRS  [WARN_annunIRS 0x65A9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -228,13 +228,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "1232d35f-0737-5d6d-825b-bdfea8ac2f75",
+          "GUID": "b715909d-e8d5-5c8c-a6a1-7cb7dbc1344d",
           "Active": true,
           "Name": "Caution + AFDS - APU  [WARN_annunAPU 0x65AC]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -267,13 +267,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "f631f411-3e06-5fcc-a90e-6ec3181b5884",
+          "GUID": "70f6d0a8-c26d-5abf-a0eb-e083e0814f79",
           "Active": true,
           "Name": "Caution + AFDS - FUEL  [WARN_annunFUEL 0x65AA]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -306,13 +306,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "0e0fa207-d0af-536f-a6a8-770882498838",
+          "GUID": "35e05700-dba7-5e4e-9a1c-7b75fa95e02f",
           "Active": true,
           "Name": "Caution + AFDS - OVHT/DET  [WARN_annunOVHT_DET 0x65AD]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -345,13 +345,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "48646b80-4852-57ed-8f83-6a75580e0717",
+          "GUID": "73a5a39d-8b53-566f-a2c8-b2fa7401c540",
           "Active": true,
           "Name": "Caution + AFDS - ANTI-ICE  [WARN_annunANTI_ICE 0x65AE]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -384,13 +384,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "38bc8fb9-42d6-5c3d-be95-afbbe4a21d0a",
+          "GUID": "de9a61af-edff-509e-8c3c-ec4d98e03152",
           "Active": true,
           "Name": "Caution + AFDS - ENG  [WARN_annunENG 0x65B1]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -423,13 +423,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "9a3e4148-16fd-58ea-a278-66e4e4fbbaa8",
+          "GUID": "65fa460a-fd17-5192-8117-8d1605b67952",
           "Active": true,
           "Name": "Caution + AFDS - HYD  [WARN_annunHYD 0x65AF]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -462,13 +462,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "26ee8791-ac0c-5a2f-8677-b76b11a649cb",
+          "GUID": "e6a70b4d-7567-525c-b9a8-04b32bfe4387",
           "Active": true,
           "Name": "Caution + AFDS - OVERHEAD  [WARN_annunOVERHEAD 0x65B2]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -501,13 +501,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "f077d3c2-17e1-5880-9bc5-f00d3dc63223",
+          "GUID": "7b22f353-0588-53fd-925d-d6166c9e72f1",
           "Active": true,
           "Name": "Caution + AFDS - DOORS  [WARN_annunDOORS 0x65B0]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -540,13 +540,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "1d6778c7-7601-52ad-abe7-060cd1ca0075",
+          "GUID": "ff9a806d-01a0-5310-bea3-3f4abfc4d0ad",
           "Active": true,
           "Name": "Caution + AFDS - AIR COND  [WARN_annunAIR_COND 0x65B3]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -579,13 +579,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "4de76ebc-6ca6-5fd2-84c4-11208e0a7312",
+          "GUID": "305d37b6-e316-5b1f-94f8-fb285cf66e9b",
           "Active": true,
           "Name": "Caution + AFDS - A/P P/RST (red, amber)  [MAIN_annunAP[0] + MAIN_annunAP_Amber[0] 0x65F1]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -624,13 +624,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "42f2567e-05f6-5870-8c70-5e301c1e5ecd",
+          "GUID": "b43bd099-5a38-59dc-8923-fa278ab1d7a0",
           "Active": true,
           "Name": "Caution + AFDS - A/T P/RST (red, amber)  [MAIN_annunAT[0] + MAIN_annunAT_Amber[0] 0x65F5]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -669,13 +669,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "55f77f9e-510b-5159-9a81-c07526e61a6c",
+          "GUID": "9a0851f1-17d8-5a4a-a7b5-0ea9cfb913bc",
           "Active": true,
           "Name": "Caution + AFDS - FMC P/RST (amber)  [MAIN_annunFMC[0] 0x65F9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -708,13 +708,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "1c0dd12a-9cea-5d8f-be09-94760324c7c5",
+          "GUID": "9f37da10-2c07-52e6-9889-a9704a2155b3",
           "Active": true,
           "Name": "Caution + AFDS - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -753,13 +753,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "aea195e8-8498-5a5b-a296-5f45671dd0b8",
+          "GUID": "e8100205-03a3-595d-a562-ca803f73c1b5",
           "Active": true,
           "Name": "Caution + AFDS - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -798,13 +798,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Caution + AFDS",
-          "GUID": "3ffe82a4-02b2-5e7c-891d-260ad0744d1a",
+          "GUID": "8bb70dab-3d0b-53d9-bd43-ba53ad08d99a",
           "Active": true,
           "Name": "Caution + AFDS - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -836,13 +836,13 @@
           },
           "DeviceName": "FIRE WARN",
           "DeviceType": "Button",
-          "GUID": "cb6d0fb4-9ade-5d00-b95e-dd905bc57488",
+          "GUID": "ad9fd1e1-0d47-56b2-a534-8f9ee292b384",
           "Active": true,
           "Name": "Caution + AFDS - touch FIRE WARN  [34701 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -869,13 +869,13 @@
           },
           "DeviceName": "MASTER CAUTION",
           "DeviceType": "Button",
-          "GUID": "88b36e00-00c2-54af-a500-83e0851eb7f7",
+          "GUID": "3632a45d-e8c4-5f76-8af5-3b40e5b5667c",
           "Active": true,
           "Name": "Caution + AFDS - touch MASTER CAUTION  [34801 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -905,13 +905,13 @@
           },
           "DeviceName": "RECALL L",
           "DeviceType": "Button",
-          "GUID": "7d906fa3-faee-5a2e-85ff-d033cfbbdb7b",
+          "GUID": "f70e5d73-039a-5996-a8b1-247fbe3301e4",
           "Active": true,
           "Name": "Caution + AFDS - touch RECALL L  [34901 (>K:ROTOR_BRAKE) + release]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -941,13 +941,13 @@
           },
           "DeviceName": "RECALL R",
           "DeviceType": "Button",
-          "GUID": "024b465d-998d-59ee-a434-61acde64fece",
+          "GUID": "b4589c01-0cbe-5663-8e98-0e32a06b71e5",
           "Active": true,
           "Name": "Caution + AFDS - touch RECALL R  [43701 (>K:ROTOR_BRAKE) + release]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun MCS AFDS",
+            "Serial": "SN-00000000000B"
           },
           "Preconditions": [],
           "Modifiers": {

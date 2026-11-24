@@ -123,7 +123,7 @@ a step differs between the two boards it says so; otherwise it is the same for b
 
 **You will need:** the board and a USB cable · MSFS 2024 with the PMDG 737-800 ·
 [MobiFlight Connector](https://www.mobiflight.com/) 11.2 or newer · [FSUIPC7](https://fsuipc.com/)
-7.5.6 or newer · Chrome or Edge · [Python 3](#installing-python-on-windows) (step 6 only).
+7.5.6 or newer · Chrome or Edge · and only if step 6 applies to you, [Python 3](#installing-python-on-windows).
 
 ### 1. Download the release
 
@@ -133,13 +133,13 @@ fetch. (GitHub also lists *Source code (zip)* and *(tar.gz)* there. Ignore them:
 is already in the zip, with the rest.)
 
 Right-click the zip and choose **Extract All…**. Choose somewhere you will find it again, such
-as `Documents`, and keep the folder: steps 4 and 6 use it. It contains:
+as `Documents`, and keep the folder: steps 4 and 7 use it. It contains:
 
 | In the zip | What it is for |
 |---|---|
 | `Community` | The board and panel definitions for MobiFlight Connector (step 4) |
 | `Start-MobiFlight-E32R32P.bat` | Starts the Connector for the 3.2″ board (step 4; the 3.5″ does not need it) |
-| `Source` | The source code, with the profiles and the tool that makes them for your board (step 6) |
+| `Source` | The source code, with the profiles (step 7) and the tool that makes custom ones (step 6) |
 | `Firmware` | A full flash image for each board, for [flashing by hand](#2-install-the-firmware). Most people never need these |
 | `Licenses`, `LICENSE`, `THIRD-PARTY-NOTICES.md` | The licences |
 
@@ -253,17 +253,30 @@ reflashing.
 3. Select the board, then **Add device → Custom Devices**, and pick the panel — *Door
    Annunciator*, *Master Caution*, *IRS Display Unit* and so on.
 4. **Leave the pin as it is offered** — it is the backlight — and confirm.
-5. Click **Upload config**, wait for it to finish, and close the dialog.
-6. If you will type the board's serial number in the next step instead of scanning for it,
-   write it down now: `SN-` followed by 12 characters, shown with the board in the same list.
+5. Select the board itself again and, in its **Name** field, type the name for its panel from
+   the table below — `Annun DOOR` for the doors, and so on, exactly as written. **This is how
+   the profiles find the board**, so it matters; it also tells your boards apart in the list.
+6. Click **Upload config**, wait for it to finish, and close the dialog.
 
-### 6. Make the profiles for your board
+| Panel | Board name | Panel | Board name |
+|---|---|---|---|
+| Doors | `Annun DOOR` | IRS display unit | `Annun ISDU` |
+| IRS mode select unit | `Annun IRS` | Master caution, captain | `Annun MCS L` |
+| AC & DC metering | `Annun ELEC` | Master caution, first officer | `Annun MCS R` |
+| Air conditioning | `Annun AIR` | Master caution, both | `Annun MCS BOTH` |
+| Flight controls | `Annun FCTL` | Master caution with AFDS | `Annun MCS AFDS` |
+| Flight controls with switches | `Annun FCTL SW` | Master caution, captain, with AFDS | `Annun MCS L AFDS` |
 
-The profiles connect each lamp and button to the aircraft. Each one is tied to a single board's
-serial number, and the ones in the download are made for the author's board. **Loaded as they
-are, they do nothing — with no error to tell you.** This step makes a set for yours: the tool
-asks each board plugged into the PC for its serial number and panel, and writes the profiles
-for those boards.
+### 6. Make your own profiles (most people skip this)
+
+The profiles connect each lamp and button to the aircraft. The ones in the download find their
+board by the **name** you gave it in step 5, so with the names from that table they work as they
+are: **go on to step 7.**
+
+Make your own only if two of your boards are set up as the same panel (they cannot share one
+name), or if you would rather keep a board's own name. Then the tool asks each board plugged
+into the PC for its serial number, name and panel, and writes profiles tied to those exact
+boards.
 
 1. Install Python 3, if you have not already. [Installing Python on Windows](#installing-python-on-windows)
    below has the steps; to find out whether you have it, open a command window (step 4 below)
@@ -316,6 +329,8 @@ for a **3.2″** board, or
 ```bat
 py tools\make_profiles.py --serial "Annunciator 35/ SN-XXXXXXXXXXXX"
 ```
+The serial number is `SN-` followed by 12 characters, shown with the board in **MobiFlight
+Modules**.
 for a **3.5″** board. It writes a profile for every panel, all for that one board; use the one
 for the panel the board is set up as.
 
@@ -379,7 +394,9 @@ If it does not:
 2. Click the **+** after the last tab, choose **From existing project**, and pick your panel's
    file from the `profiles` folder (or the *Combined* file, for several boards). It arrives
    as a new tab.
-3. **Save.**
+3. The Connector may tell you it has updated your project: it found your board by its name and
+   tied the tab to it. That is what should happen.
+4. **Save.**
 
 Use **+ → From existing project**, not *File → Open*: opening a profile replaces your whole
 project with it.
@@ -409,8 +426,9 @@ project with it.
 **If the panel stays dark:**
 - Is the Connector running (**Run** pressed), and is FSUIPC7 running?
 - Is PMDG's data broadcast on? (Step 3.)
-- Were the profiles made for *this* board's serial number? (Step 6.) A profile for another board
-  does nothing, without any error.
+- Does the board carry its panel's name from step 5, exactly (`Annun DOOR`, …)? A profile finds
+  its board by that name; with a different name the Connector cannot place the tab, or asks you
+  which board to use. Rename the board, upload its config, and load the project again.
 - **3.2″:** was the Connector started with the launcher? If the board shows as a *compatible
   module*, close the Connector, unplug the board and plug it back in, and start it with the
   launcher.

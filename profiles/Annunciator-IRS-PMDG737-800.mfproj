@@ -1,8 +1,8 @@
 {
-  "Name": "[68af26] IRS",
+  "Name": "[319cd8] IRS",
   "ConfigFiles": [
     {
-      "Label": "[68af26] IRS",
+      "Label": "[319cd8] IRS",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "c34e1291-634e-5324-b4ce-1f9be5fddeab",
+          "GUID": "56ffd381-c275-5281-b784-5b7976d5709c",
           "Active": true,
           "Name": "IRS Annunciator - GPS  [IRS_annunGPS 0x6422]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -70,13 +70,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "7f4ea241-310e-5e23-a807-0570d3650522",
+          "GUID": "769fa474-52aa-5aa1-a77f-c4e39ad99edd",
           "Active": true,
           "Name": "IRS Annunciator - ILS  [(L:switch_2461_73X, number) 0 >]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -107,13 +107,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "eb294492-d1b7-5349-94eb-4c2b4a504c45",
+          "GUID": "71aaf2d9-a2ec-551e-8b34-3e8364e53b21",
           "Active": true,
           "Name": "IRS Annunciator - GLS  [(L:switch_2462_73X, number) 0 >]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -146,13 +146,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "630cbd28-4bf0-577b-b9cf-c1c31777c95a",
+          "GUID": "ee9769ad-196c-52b8-9943-0bcdb56a34d9",
           "Active": true,
           "Name": "IRS Annunciator - L IRU ALIGN  [IRS_annunALIGN[0] 0x6423]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -185,13 +185,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "d0fac929-5953-59e2-bd4e-6b66d366c14f",
+          "GUID": "55f7aca5-b9a5-5218-b89c-87bc88a38e3b",
           "Active": true,
           "Name": "IRS Annunciator - L IRU ON DC  [IRS_annunON_DC[0] 0x6425]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -224,13 +224,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "f258ee32-b4d4-5ddd-999a-7f7de1661608",
+          "GUID": "d05566da-bb64-5a8f-bff1-08e27fb117b0",
           "Active": true,
           "Name": "IRS Annunciator - L IRU FAULT  [IRS_annunFAULT[0] 0x6427]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -263,13 +263,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "c5cc8c1f-c7fb-5b16-9c99-dac6c67af9fc",
+          "GUID": "4f507c4b-4152-5869-9051-1f4ec52b06ad",
           "Active": true,
           "Name": "IRS Annunciator - L IRU DC FAIL  [IRS_annunDC_FAIL[0] 0x6429]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -302,13 +302,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "4ec5140b-554a-50b9-a178-399345773d3d",
+          "GUID": "42065b1b-b2c2-5dce-8aac-385858323f55",
           "Active": true,
           "Name": "IRS Annunciator - R IRU ALIGN  [IRS_annunALIGN[1] 0x6424]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -341,13 +341,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "10b9c7f8-0504-5180-a549-0816ee86e850",
+          "GUID": "35992c9a-dbfb-5e37-a937-f85d2353f4a1",
           "Active": true,
           "Name": "IRS Annunciator - R IRU ON DC  [IRS_annunON_DC[1] 0x6426]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -380,13 +380,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "d99888cb-5692-5c15-8138-b8f762422040",
+          "GUID": "0ba178ef-0bea-5b1b-acad-e0302b70ab6f",
           "Active": true,
           "Name": "IRS Annunciator - R IRU FAULT  [IRS_annunFAULT[1] 0x6428]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -419,13 +419,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "76dfc98a-b38a-521d-8b7c-7bded5cee96f",
+          "GUID": "f6456700-d4bb-5c3c-b84d-ba6d04b5d2a0",
           "Active": true,
           "Name": "IRS Annunciator - R IRU DC FAIL  [IRS_annunDC_FAIL[1] 0x642A]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -458,13 +458,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "a781a729-b580-5cd5-8cc6-ac56bdb66118",
+          "GUID": "c579fcc4-41d5-59c7-afd2-f93049c85a69",
           "Active": true,
           "Name": "IRS Annunciator - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -503,13 +503,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "e0549cbf-b1cc-56d4-975e-af1631cec78d",
+          "GUID": "b985bc83-c4e5-512a-9058-4d8baeb0a4ce",
           "Active": true,
           "Name": "IRS Annunciator - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -548,13 +548,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "IRS Annunciator",
-          "GUID": "b7ab7543-88c2-5da4-a7e5-79e7b0dfe71b",
+          "GUID": "eb49e794-de19-5fd9-aef1-6cc7bcc34a85",
           "Active": true,
           "Name": "IRS Annunciator - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun IRS",
+            "Serial": "SN-000000000002"
           },
           "Preconditions": [],
           "Modifiers": {

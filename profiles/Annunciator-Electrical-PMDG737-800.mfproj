@@ -1,8 +1,8 @@
 {
-  "Name": "[e7c7db] Electrical",
+  "Name": "[4595f9] Electrical",
   "ConfigFiles": [
     {
-      "Label": "[e7c7db] Electrical",
+      "Label": "[4595f9] Electrical",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "f052dac3-4da1-5b35-b26a-594f7095423d",
+          "GUID": "925ff94c-d304-5117-9563-f88fcabb8648",
           "Active": true,
           "Name": "Electrical Meter - BAT DISCHARGE  [ELEC_annunBAT_DISCHARGE 0x64A0]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -72,13 +72,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "7f0e86ea-2ee1-5f4e-bab7-b0de64a83848",
+          "GUID": "b67fa82b-2af9-51fd-acca-03b93c3b2976",
           "Active": true,
           "Name": "Electrical Meter - TR UNIT  [ELEC_annunTR_UNIT 0x64A1]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -111,13 +111,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "50696c71-8de6-5c2b-8fbb-a9ee597ea04d",
+          "GUID": "835b305e-391c-5b05-887d-0815121f0884",
           "Active": true,
           "Name": "Electrical Meter - ELEC  [ELEC_annunELEC 0x64A2]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -150,13 +150,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "6c5151b4-7686-57ec-8545-28d8769378cf",
+          "GUID": "68c4eabe-9c27-54e4-94fd-272feadb6cff",
           "Active": true,
           "Name": "Electrical Meter - Display top line  [ELEC_MeterDisplayTop 0x64BC]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -189,13 +189,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "4888bdee-e20d-5005-84b8-13ba445d85a3",
+          "GUID": "d4c38bb2-72c9-5537-8de2-ee946fc00fa1",
           "Active": true,
           "Name": "Electrical Meter - Display bottom line  [ELEC_MeterDisplayBottom 0x64C9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -228,13 +228,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "a1d99d7f-2caa-5c44-8784-0e80bc7a31e6",
+          "GUID": "872331a5-0321-5885-9fbf-b7a0053ed38e",
           "Active": true,
           "Name": "Electrical Meter - DC meter selector  [ELEC_DCMeterSelector 0x64A3]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -267,13 +267,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "14428014-9682-587b-b889-20a8e153bf3a",
+          "GUID": "7eb2334c-e05c-533d-8587-5e7299efd1a8",
           "Active": true,
           "Name": "Electrical Meter - AC meter selector  [ELEC_ACMeterSelector 0x64A4]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -306,13 +306,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "be2f5b9f-35a9-5f76-91fa-8f7b9a6bfcfa",
+          "GUID": "7c267399-b976-5e6a-aeef-6828b30cd31c",
           "Active": true,
           "Name": "Electrical Meter - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -351,13 +351,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "f3922df9-a34f-529e-912d-0a4800781dcf",
+          "GUID": "59cc2edf-6393-5ed4-8ab1-21ff07e9985b",
           "Active": true,
           "Name": "Electrical Meter - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -396,13 +396,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Electrical Meter",
-          "GUID": "4b6053ca-4d64-55b1-ad01-39e9bd076606",
+          "GUID": "87270b91-6b5f-51b2-af16-d99181738141",
           "Active": true,
           "Name": "Electrical Meter - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun ELEC",
+            "Serial": "SN-000000000003"
           },
           "Preconditions": [],
           "Modifiers": {

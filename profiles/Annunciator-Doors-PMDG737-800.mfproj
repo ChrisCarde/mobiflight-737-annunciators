@@ -1,8 +1,8 @@
 {
-  "Name": "[0948c8] Doors",
+  "Name": "[857cff] Doors",
   "ConfigFiles": [
     {
-      "Label": "[0948c8] Doors",
+      "Label": "[857cff] Doors",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -33,13 +33,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "c7ad87e4-0076-5e42-94af-d83ebf04cfd4",
+          "GUID": "ff93763e-dfbc-58cf-9b98-c8d569da6cd5",
           "Active": true,
           "Name": "Door Annunciator - GRD PWR  [ELEC_annunGRD_POWER_AVAILABLE 0x64AE]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -72,13 +72,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "4fbc7624-b326-587c-a481-c3920bb4cff5",
+          "GUID": "54752b4d-dc20-5a1a-8bbb-3294d02529a0",
           "Active": true,
           "Name": "Door Annunciator - AIR STAIR  [DOOR_annunAIRSTAIR 0x657A]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -111,13 +111,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "f043848b-3e86-54b6-8d4a-054b77412fb8",
+          "GUID": "9e481602-cb0e-517f-a311-96987318bef9",
           "Active": true,
           "Name": "Door Annunciator - EQUIP  [DOOR_annunEQUIP 0x657E]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -150,13 +150,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "b6506b58-cc29-59a1-8d33-42cc98c372bd",
+          "GUID": "ae828162-083b-5f4d-afa2-71eeed227053",
           "Active": true,
           "Name": "Door Annunciator - FWD ENTRY  [DOOR_annunFWD_ENTRY 0x6578]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -189,13 +189,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "da91fbfe-a9ef-5c88-992f-868d6401a84a",
+          "GUID": "af2bd6a1-46ae-59cd-9768-d6ee28702d96",
           "Active": true,
           "Name": "Door Annunciator - LEFT FWD OVERWING  [DOOR_annunLEFT_FWD_OVERWING 0x657B]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -228,13 +228,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "e18b01c0-8b29-5388-97f7-d6ef8eb824ee",
+          "GUID": "23099669-c5a7-5c45-9f17-70b5eb952df7",
           "Active": true,
           "Name": "Door Annunciator - LEFT AFT OVERWING  [DOOR_annunLEFT_AFT_OVERWING 0x657F]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -267,13 +267,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "7fcad7ba-86c8-53fd-b8ca-4bf65b9e7875",
+          "GUID": "6624ac48-03d7-5501-a03c-e74368a0dd0e",
           "Active": true,
           "Name": "Door Annunciator - AFT ENTRY  [DOOR_annunAFT_ENTRY 0x6582]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -306,13 +306,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "3fd144a8-bb12-59c3-bcd7-0ce9fc5e0623",
+          "GUID": "c30252c5-edc2-5bce-969b-63b6d6142739",
           "Active": true,
           "Name": "Door Annunciator - FWD SERVICE  [DOOR_annunFWD_SERVICE 0x6579]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -345,13 +345,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "fda17e0f-dac8-5333-b886-edbb77cd6698",
+          "GUID": "15ff65b0-4866-5d15-82b8-960bf0155e2e",
           "Active": true,
           "Name": "Door Annunciator - RIGHT FWD OVERWING  [DOOR_annunRIGHT_FWD_OVERWING 0x657C]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -384,13 +384,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "f34270b3-8917-5dca-a93b-3fb9a8833438",
+          "GUID": "ba59f92d-c602-57b1-a4e9-2b84b22b894a",
           "Active": true,
           "Name": "Door Annunciator - RIGHT AFT OVERWING  [DOOR_annunRIGHT_AFT_OVERWING 0x6580]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -423,13 +423,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "bd845288-7c08-5e95-a176-fa04505cdb26",
+          "GUID": "3d19a7aa-af44-5051-9dbd-e13f15d2cfd6",
           "Active": true,
           "Name": "Door Annunciator - AFT SERVICE  [DOOR_annunAFT_SERVICE 0x6583]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -462,13 +462,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "8b7f4ab6-46a3-5cfc-be4b-3db75aa70d29",
+          "GUID": "8cb744d3-ca47-5fe4-8754-463bcfd643e0",
           "Active": true,
           "Name": "Door Annunciator - FWD CARGO  [DOOR_annunFWD_CARGO 0x657D]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -501,13 +501,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "f1a16865-0700-5ca6-aa08-8b73212a7b34",
+          "GUID": "1088346b-7eff-5c45-b99a-66b754186485",
           "Active": true,
           "Name": "Door Annunciator - AFT CARGO  [DOOR_annunAFT_CARGO 0x6581]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -540,13 +540,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "3e8d256c-930f-5425-bd43-9c509e56be7b",
+          "GUID": "eb3c8318-6102-531d-bc45-01750441c990",
           "Active": true,
           "Name": "Door Annunciator - Night dimming (lights switch DIM)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -585,13 +585,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "7d463fa2-9284-548e-a706-3000067f744e",
+          "GUID": "0b6c4ac3-9474-506d-87f6-c3eb858b86c4",
           "Active": true,
           "Name": "Door Annunciator - Lamp test (lights switch TEST)  [MAIN_LightsSelector 0x6601]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -630,13 +630,13 @@
           },
           "DeviceType": "CustomDevice",
           "DeviceName": "Door Annunciator",
-          "GUID": "ad9cf2f8-4b24-5f4a-bdee-3e6ac8130804",
+          "GUID": "56f77b5c-d78c-570e-ae78-db35aefff3a2",
           "Active": true,
           "Name": "Door Annunciator - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -670,13 +670,13 @@
           },
           "DeviceName": "AIR STAIR",
           "DeviceType": "Button",
-          "GUID": "3bf972e6-a3c3-57fd-a80a-f7c7a5c5ed08",
+          "GUID": "daa8c064-0abf-5878-99bd-b164479994ad",
           "Active": true,
           "Name": "Door Annunciator - touch AIR STAIR  [EVT_DOOR_AIRSTAIR 83649]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -705,13 +705,13 @@
           },
           "DeviceName": "EQUIP",
           "DeviceType": "Button",
-          "GUID": "3af827e2-fffd-5080-9f8c-5f37a2b24086",
+          "GUID": "7cf05801-2211-5a34-a7df-9fe4231fc28d",
           "Active": true,
           "Name": "Door Annunciator - touch EQUIP  [EVT_DOOR_EQUIPMENT_HATCH 83648]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -740,13 +740,13 @@
           },
           "DeviceName": "FWD ENTRY",
           "DeviceType": "Button",
-          "GUID": "7c26cf5b-2ce4-53a6-a48c-4c2dba424b89",
+          "GUID": "8fdab3f2-8087-5b00-96f4-23bed0844e4d",
           "Active": true,
           "Name": "Door Annunciator - touch FWD ENTRY  [EVT_DOOR_FWD_L 83637]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -775,13 +775,13 @@
           },
           "DeviceName": "LEFT FWD OVERWING",
           "DeviceType": "Button",
-          "GUID": "2b85c930-59f9-5b84-b236-393e3f1c21ff",
+          "GUID": "f6bf14b1-751c-5350-af55-e0664b7c426e",
           "Active": true,
           "Name": "Door Annunciator - touch LEFT FWD OVERWING  [EVT_DOOR_OVERWING_EXIT_L 83641]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -810,13 +810,13 @@
           },
           "DeviceName": "LEFT AFT OVERWING",
           "DeviceType": "Button",
-          "GUID": "93ba2549-ceb7-5194-b51e-c0580a5f1462",
+          "GUID": "a4e98d8c-2a8c-5082-bacf-9c5e7401abe2",
           "Active": true,
           "Name": "Door Annunciator - touch LEFT AFT OVERWING  [EVT_DOOR_OVERWING_EXIT_L 83641]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -845,13 +845,13 @@
           },
           "DeviceName": "AFT ENTRY",
           "DeviceType": "Button",
-          "GUID": "c3b22113-95af-5451-9bb1-4b004d24570c",
+          "GUID": "af1043ea-078e-5ccd-8040-ccd0d3e25226",
           "Active": true,
           "Name": "Door Annunciator - touch AFT ENTRY  [EVT_DOOR_AFT_L 83639]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -880,13 +880,13 @@
           },
           "DeviceName": "FWD SERVICE",
           "DeviceType": "Button",
-          "GUID": "ee5cd987-704e-599b-a613-278e7b089be4",
+          "GUID": "8809e281-2f3c-5d8e-9649-ce2ba6721cb4",
           "Active": true,
           "Name": "Door Annunciator - touch FWD SERVICE  [EVT_DOOR_FWD_R 83638]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -915,13 +915,13 @@
           },
           "DeviceName": "RIGHT FWD OVERWING",
           "DeviceType": "Button",
-          "GUID": "7bff2ca7-43a5-536b-856f-729aa4a4d364",
+          "GUID": "3458536c-206a-59e8-b738-eb1c5d95f1f4",
           "Active": true,
           "Name": "Door Annunciator - touch RIGHT FWD OVERWING  [EVT_DOOR_OVERWING_EXIT_R 83642]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -950,13 +950,13 @@
           },
           "DeviceName": "RIGHT AFT OVERWING",
           "DeviceType": "Button",
-          "GUID": "6391c003-e97e-520a-b191-ffedf66151f0",
+          "GUID": "9c8e1a3d-8c2a-53c8-80ea-53b7dc111aad",
           "Active": true,
           "Name": "Door Annunciator - touch RIGHT AFT OVERWING  [EVT_DOOR_OVERWING_EXIT_R 83642]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -985,13 +985,13 @@
           },
           "DeviceName": "AFT SERVICE",
           "DeviceType": "Button",
-          "GUID": "2a4d6359-7e77-5b11-8bb3-d828f53a77cd",
+          "GUID": "41d8597e-875a-5328-8035-b12c10423bd2",
           "Active": true,
           "Name": "Door Annunciator - touch AFT SERVICE  [EVT_DOOR_AFT_R 83640]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -1020,13 +1020,13 @@
           },
           "DeviceName": "FWD CARGO",
           "DeviceType": "Button",
-          "GUID": "69dc9546-d5f9-5812-9b9f-c72fdf3bec40",
+          "GUID": "f5a90f6f-bd11-52c0-b1dd-9aba9d03033e",
           "Active": true,
           "Name": "Door Annunciator - touch FWD CARGO  [EVT_DOOR_CARGO_FWD 83645]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {
@@ -1055,13 +1055,13 @@
           },
           "DeviceName": "AFT CARGO",
           "DeviceType": "Button",
-          "GUID": "55c4e013-e552-55e8-8ae1-28d95266aafc",
+          "GUID": "b4031a24-86ca-5b28-926c-344ff471ff70",
           "Active": true,
           "Name": "Door Annunciator - touch AFT CARGO  [EVT_DOOR_CARGO_AFT 83646]",
           "Type": "InputConfigItem",
           "Controller": {
-            "Name": "Annunciator",
-            "Serial": "SN-B0CBD803AF24"
+            "Name": "Annun DOOR",
+            "Serial": "SN-000000000001"
           },
           "Preconditions": [],
           "Modifiers": {

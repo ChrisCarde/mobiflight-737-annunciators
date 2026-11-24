@@ -535,8 +535,10 @@ Annunciator - touch FWD ENTRY …*) bind them by that name.
 board, select its device, **Remove device**; select the board, **Add device → Custom Devices
 →** the new panel (pin and name as offered); **Upload config** (Stop first, Run afterwards).
 Then, in the project, remove the old panel's tab (⋮ → Remove) and merge the new panel's file
-(+ → From existing project). Every file in `profiles/` is generated for this board's serial,
-so it binds to the board whichever panel it is.
+(+ → From existing project). The files in `profiles/` find their board by name, so in the same
+dialog rename the board to the new panel's name (`Annun …`, see *Board names* below) before
+uploading. (A profile made with `--scan`, `--serial` or `--board` is tied to the board's serial
+instead, and binds to it whichever panel it is.)
 Press **Stop before uploading a config**, and Run afterwards: the Connector resends only
 values that change until the next Stop, so a board configured during Run shows a partial
 picture until then.
@@ -559,13 +561,22 @@ the module settings and upload the config, or regenerate with `--name isdu="IRS 
 The optional *Additional config* field is the startup backlight brightness, 16–255 (lower
 values are raised to 16; empty means 255).
 
-**Board names.** With one board, leave its name alone. With several, either rename **every**
-board to a unique name of at most 16 characters ("Doors", "Glareshield") and regenerate the
-profiles with those names, or rename **none**. When a project loads, the Connector binds each
-tab to a connected board, and it prefers a board with the right *name* over one with the
-right serial — so with some boards renamed and some not, a profile can land on the wrong
-board. A "Great news … updated your project" message with several boards plugged in is the
-sign; check the tab's board before saving.
+**Board names.** Name each board after its panel: `Annun DOOR`, `Annun IRS`, `Annun ELEC`,
+`Annun AIR`, `Annun FCTL`, `Annun FCTL SW`, `Annun ISDU`, `Annun MCS L`, `Annun MCS R`,
+`Annun MCS BOTH`, `Annun MCS AFDS`, `Annun MCS L AFDS` (the README's step 5 has them as a
+table; `tools/mfsim.py setup` gives the same names, from its `PANEL_BOARD_NAMES`). The profiles
+in `profiles/` are made out for those names, each with a placeholder serial no real board has
+(`SN-000000000001` …). When a project loads, the Connector's auto-binding
+(`ControllerAutoBinder.cs`) ties each tab to a connected board:
+
+1. a board with the tab's serial, if one is connected — never the case for a placeholder;
+2. otherwise the one connected board with the tab's **name** and serial prefix (`SN-`). It then
+   writes that board's serial into the project and says it has updated it ("Great news …");
+   save, and from then on the tab is tied to that serial;
+3. otherwise — two connected boards with that name, or the same name on two tabs — it asks.
+
+So two boards set up as the same panel cannot both use the shipped profiles: give one another
+name and make its profile with `--board` (or `--scan`), which ties a tab to an exact serial.
 
 **4. Wire lamps to the sim.** For the PMDG 737-800, merge the ready-made config for the
 panel into your project — see *MobiFlight profiles* below. To wire it by hand instead: each
@@ -679,12 +690,13 @@ old P3D NGX one**, which numbers the equipment hatch and airstair one lower than
 list resets the parameter to 0. Don't pick from the list; if you did, restore the event
 number shown in the config's name and the parameter `536870912`.
 
-**Profiles address a board by serial (and name), and a panel by its device name**, so both
-must match. The files in `profiles/` are generated for this board (`SN-B0CBD803AF24`, named
-`Annunciator`) with the device names above. For another board, several boards, or renamed
-devices, regenerate:
+**Profiles address a board by serial or name, and a panel by its device name**, so both must
+match. A plain run writes the files in `profiles/`: each made out for its panel's board name
+and a placeholder serial, which the Connector binds by name (see *Board names*). For two boards
+on one panel, boards you would rather not rename, or renamed devices, regenerate:
 
 ```sh
+python3 tools/make_profiles.py                                            # by board name (the default)
 python3 tools/make_profiles.py --scan                                     # the boards plugged in
 python3 tools/make_profiles.py --serial SN-XXXXXXXXXXXX                   # every panel, one board
 python3 tools/make_profiles.py --board door=SN-AAAAAAAAAAAA:Doors \
@@ -712,7 +724,9 @@ panel. It cannot be combined with `--serial`, `--board` or `--name`.
 With `--board` (and with `--scan`) it also writes `Annunciator-Combined-PMDG737-800.mfproj`: all those panels,
 one tab each, so one merge brings in every board. (A plain run deletes an old Combined file,
 so a stale one can't linger.) A device name mismatch marks the tab's rows with a device
-error and logs `ConfigErrorException_SetCustomDevice`; a wrong board serial fails silently.
+error and logs `ConfigErrorException_SetCustomDevice`. A tab whose board the Connector cannot
+place — no board of its name or serial connected — reaches nothing: the board's name is the
+first thing to check.
 
 **Testing from the Connector.** *Test Mode* steps through the selected tab's outputs, sending
 each its test value and then `0`; the panel stays lit throughout, because bus power is sent
