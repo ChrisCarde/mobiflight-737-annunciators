@@ -44,11 +44,17 @@ import sys
 import time
 from pathlib import Path
 
-try:
-    import serial
-except ImportError:
-    sys.exit("pyserial is missing -- run this with ~/.platformio/penv/bin/python, "
-             "or pip install pyserial")
+
+
+def _pyserial():
+    """pyserial, imported only to talk to a board: tools/make_profiles.py imports this module
+    for its tables and must run without it."""
+    try:
+        import serial
+    except ImportError:
+        sys.exit("pyserial is missing -- run this with ~/.platformio/penv/bin/python, "
+                 "or pip install pyserial")
+    return serial
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -152,7 +158,7 @@ class Board:
         self.verbose = verbose
         self.quiet = quiet
         self.buf = ""
-        self.ser = serial.Serial()
+        self.ser = _pyserial().Serial()
         self.ser.port = port
         self.ser.baudrate = 115200
         self.ser.timeout = 0.05
@@ -291,6 +297,7 @@ def find_port():
     USB serial chip is there, and other serial devices are often plugged in too -- an FTDI
     cable shows up as /dev/cu.usbserial-* exactly as a CH340 board does, and picking it
     would send the board's commands to whatever that cable is connected to."""
+    _pyserial()
     from serial.tools import list_ports
 
     wanted = known_usb_ids()
