@@ -1,8 +1,8 @@
 {
-  "Name": "[a39efb] AirCond-Bleed-Press",
+  "Name": "[f8a568] AirCond-Bleed-Press",
   "ConfigFiles": [
     {
-      "Label": "[a39efb] AirCond-Bleed-Press",
+      "Label": "[f8a568] AirCond-Bleed-Press",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -749,7 +749,7 @@
           "DeviceName": "Air Conditioning",
           "GUID": "14112a14-fd4e-5a05-a4c6-02af72b18d6b",
           "Active": true,
-          "Name": "Air Conditioning - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Air Conditioning - Bus unpowered (DC STANDBY BUS off)  [ELEC_BusPowered[3] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun AIR",

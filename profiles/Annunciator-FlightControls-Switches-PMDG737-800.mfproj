@@ -1,8 +1,8 @@
 {
-  "Name": "[dbb6cf] FlightControls-Switches",
+  "Name": "[8200c5] FlightControls-Switches",
   "ConfigFiles": [
     {
-      "Label": "[dbb6cf] FlightControls-Switches",
+      "Label": "[8200c5] FlightControls-Switches",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -554,7 +554,7 @@
           "DeviceName": "Flt Ctrl Switch",
           "GUID": "6a055d9c-79a3-5cb0-9170-4902053f252a",
           "Active": true,
-          "Name": "Flt Ctrl Switch - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Flt Ctrl Switch - Bus unpowered (DC STANDBY BUS off)  [ELEC_BusPowered[3] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun FCTL SW",

@@ -1,8 +1,8 @@
 {
-  "Name": "[4595f9] Electrical",
+  "Name": "[70fc02] Electrical",
   "ConfigFiles": [
     {
-      "Label": "[4595f9] Electrical",
+      "Label": "[70fc02] Electrical",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -373,7 +373,7 @@
         {
           "Source": {
             "FSUIPC": {
-              "Offset": 25817,
+              "Offset": 25816,
               "Size": 1,
               "OffsetType": 0,
               "Mask": 255,
@@ -398,7 +398,7 @@
           "DeviceName": "Electrical Meter",
           "GUID": "87270b91-6b5f-51b2-af16-d99181738141",
           "Active": true,
-          "Name": "Electrical Meter - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Electrical Meter - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D8]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun ELEC",

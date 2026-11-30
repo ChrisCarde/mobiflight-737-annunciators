@@ -1,8 +1,8 @@
 {
-  "Name": "[319cd8] IRS",
+  "Name": "[e447cb] IRS",
   "ConfigFiles": [
     {
-      "Label": "[319cd8] IRS",
+      "Label": "[e447cb] IRS",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -550,7 +550,7 @@
           "DeviceName": "IRS Annunciator",
           "GUID": "eb49e794-de19-5fd9-aef1-6cc7bcc34a85",
           "Active": true,
-          "Name": "IRS Annunciator - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "IRS Annunciator - Bus unpowered (DC STANDBY BUS off)  [ELEC_BusPowered[3] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun IRS",

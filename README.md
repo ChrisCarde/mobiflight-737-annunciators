@@ -64,8 +64,8 @@ you add to it, so a board becomes a different panel without reflashing.
 | <img src="docs/previews/mcs_l.png" width="260"> | **Master caution, captain's side** | `ANNUN_MCS_L` | FIRE WARN, MASTER CAUTION, six-pack recall |
 | <img src="docs/previews/mcs_r.png" width="260"> | **Master caution, first officer's side** | `ANNUN_MCS_R` | the same |
 | <img src="docs/previews/mcs_both.png" width="260"> | **Master caution, both six-packs** on one screen | `ANNUN_MCS_BOTH` | the same, with a recall per six-pack |
-| <img src="docs/previews/mcs_both_afds.png" width="260"> | **Master caution with AFDS** — the combined layout plus the autoflight P/RST lights, A/P, A/T and FMC | `ANNUN_MCS_BOTH_AFDS` | the same, plus the three P/RST lights |
-| <img src="docs/previews/mcs_l_afds.png" width="260"> | **Master caution, captain's side, with AFDS** — the captain's unit plus the same three P/RST lights | `ANNUN_MCS_L_AFDS` | as the captain's side, plus the three P/RST lights |
+| <img src="docs/previews/mcs_both_afds.png" width="260"> | **Master caution with AFDS** — the combined layout plus the autoflight P/RST lights, A/P, A/T and FMC | `ANNUN_MCS_BOTH_AFDS` | the same, plus the three P/RST lights, which reset |
+| <img src="docs/previews/mcs_l_afds.png" width="260"> | **Master caution, captain's side, with AFDS** — the captain's unit plus the same three P/RST lights | `ANNUN_MCS_L_AFDS` | as the captain's side, plus the three P/RST lights, which reset |
 
 Touch is not something the real aircraft does. It is there because pressing a door
 annunciator is quicker than breaking out of FMS mode on the CDU or digging for the EFB.

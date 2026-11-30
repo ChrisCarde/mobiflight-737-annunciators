@@ -1,8 +1,8 @@
 {
-  "Name": "[143b90] MasterCaution-Both",
+  "Name": "[2defce] MasterCaution-Both",
   "ConfigFiles": [
     {
-      "Label": "[143b90] MasterCaution-Both",
+      "Label": "[2defce] MasterCaution-Both",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -646,7 +646,7 @@
         {
           "Source": {
             "FSUIPC": {
-              "Offset": 25817,
+              "Offset": 25816,
               "Size": 1,
               "OffsetType": 0,
               "Mask": 255,
@@ -671,7 +671,7 @@
           "DeviceName": "Master Caution",
           "GUID": "af62bbf2-9732-53c9-9eeb-508547b5e2ac",
           "Active": true,
-          "Name": "Master Caution - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Master Caution - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D8]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun MCS BOTH",

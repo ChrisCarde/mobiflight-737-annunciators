@@ -608,12 +608,21 @@ Connector with the batch file from step 2.
 | `Annunciator-MasterCaution-Captain-PMDG737-800.mfproj` | 8 lamps | 3 |
 | `Annunciator-MasterCaution-FO-PMDG737-800.mfproj` | 8 lamps | 3 |
 | `Annunciator-MasterCaution-Both-PMDG737-800.mfproj` | 14 lamps | 4 |
-| `Annunciator-MasterCaution-Both-AFDS-PMDG737-800.mfproj` | 17 lamps | 4 (the A/P, A/T and FMC presses are not bound yet) |
-| `Annunciator-MasterCaution-Captain-AFDS-PMDG737-800.mfproj` | 11 lamps | 3 (the A/P, A/T and FMC presses are not bound yet) |
+| `Annunciator-MasterCaution-Both-AFDS-PMDG737-800.mfproj` | 17 lamps | 7 |
+| `Annunciator-MasterCaution-Captain-AFDS-PMDG737-800.mfproj` | 11 lamps | 6 |
 
 Each also has the same three **shared** outputs: **night dimming** (`102`) and **lamp test**
 (`103`), both following the main panel's TEST / BRT / DIM lights switch; and **bus
-unpowered** (`107`) from the DC BATT BUS, so the panel lights when the battery switch goes on.
+unpowered** (`107`), so a panel is dark while the bus feeding its lights is, as on the
+aircraft (checked in the virtual cockpit):
+
+| Bus | `ELEC_BusPowered` | Panels |
+|---|---|---|
+| DC BATT BUS | `[2]`, `0x64D8` | master caution (all five), Electrical |
+| DC STANDBY BUS | `[3]`, `0x64D9` | Doors, IRS, ISDU, Air conditioning, both Flight controls |
+
+Both come alive with the battery switch; DC STANDBY also needs the standby power switch in
+AUTO or BAT. `PANEL_BUS` in `tools/make_profiles.py` says which bus each panel follows.
 
 Every FSUIPC read carries a mask as wide as the read (`0xFF` for one byte, `0xFFFFFFFF` for
 four). The Connector ANDs the mask into the value, so the old fixed `0xFF` kept only the first
@@ -744,9 +753,9 @@ Test Mode.
 
 **First evening, in order** — each step settles something before the next depends on it:
 
-1. Every board flashed with the current build; Connector 11.2 or later; the board listed as
-   **Annunciator** (**Annunciator 35** for the 3.5″ board), with its device named exactly as
-   in *Installing* step 3.
+1. Every board flashed with the current build; Connector 11.2 or later; each board named after
+   its panel (`Annun DOOR` …, see *Board names*), with its device named exactly as in
+   *Installing* step 3.
 2. Merge the panel file into your project; Run. Load the -800 cold and dark: the panel is
    dark. Battery on: it lights. (If not, look at the *Bus unpowered* row's **Final Value**:
    it should be 0 with the battery on. Its Raw Value — the PMDG's bus-powered flag — shows
@@ -771,8 +780,9 @@ Test Mode.
   a USB device plugged in or out — any USB change stops it — or an aircraft auto-load).
   Press Run.
 - **Only the panel is dark, Connector running:** look at the **Final Value** of the tab's
-  *Bus unpowered* row (not Raw Value, which is inverted). 1 means the DC BATT BUS is off
-  (battery off, or no PMDG data — see step 2); that is correct. 0 but still dark: a flask
+  *Bus unpowered* row (not Raw Value, which is inverted). 1 means the panel's bus is off —
+  DC BATT or DC STANDBY, the row's name says which (battery off, standby power switch OFF,
+  or no PMDG data — see step 2); that is correct. 0 but still dark: a flask
   icon on that row means a row test is still on — click Test on it again; otherwise Stop,
   wait two seconds, Run.
 - **Lit with the battery off, while *Bus unpowered*'s Final Value reads 1:** the board runs
@@ -920,10 +930,9 @@ combined panel's, so a binding made for `ANNUN_MCS_BOTH` lands on the same lamp:
 The generated profile reads each red/amber pair as one four-byte offset and picks the
 colour in the transformation, red winning when both are set — the warning outranks the
 caution, as on the aircraft. The three lights are also touch buttons (`AFDS AP`, `AFDS AT`,
-`AFDS FMC`), but nothing is bound to them: the offsets for the lights are documented, the
-event numbers for pressing them are not, and a made-up event number would look bound and do
-nothing. They are listed in `UNBOUND_ZONES` in `tools/make_profiles.py`; run it with
-`--sdk-header` against your own copy of the PMDG SDK to add them.
+`AFDS FMC`): a press resets the light, as the captain's P/RST pushbuttons do
+(`EVT_DSP_CPT_AP_RESET_SWITCH` 339, `…_AT_…` 340, `…_FMC_…` 341, sent as click spots like
+MASTER CAUTION).
 
 The autoflight lights sit well below the warning caps because they are separate units on
 the aircraft — the caps are in the glareshield panel, the P/RST lights under the MCP.
@@ -934,7 +943,7 @@ officer's panel. Lamps `0`–`7` are exactly the captain's panel's, so a binding
 `ANNUN_MCS_L` lands on the same lamp; the autoflight lights follow at `8` A/P, `9` A/T and
 `10` FMC, read and coloured exactly as above. The six-pack keeps a single side's shape, level
 with the caps. Its touch buttons are the captain's (`FIRE WARN L`, `MASTER CAUTION L`,
-`RECALL L`) and the same three unbound `AFDS AP`, `AFDS AT`, `AFDS FMC`.
+`RECALL L`) and the same three P/RST resets, `AFDS AP`, `AFDS AT`, `AFDS FMC`.
 
 **IRS display unit** — the two segmented displays of the aft overhead's ISDU, its knobs and
 keypad:
@@ -963,7 +972,7 @@ N/S and E/W; the rest are 7-segment digits. The dots are one flag, as the PMDG h
 | 104 | run the self test |
 | 105 | **bus power** — `0` dark, `1` lit. For binding a bus *voltage* directly (≥ 0.5 counts as powered) |
 | 106 | touch calibration — `1` runs it (touch panels; a bench step, not something to bind) |
-| 107 | **bus unpowered** — `1` dark, `0` lit: 105 inverted. What the profiles bind (DC BATT BUS, `if($=0,1,0)`), because Test Mode and the end of every test send `0`, and `0` must not darken the panel (a row's own Test sends `1`: dark) |
+| 107 | **bus unpowered** — `1` dark, `0` lit: 105 inverted. What the profiles bind (DC BATT BUS `0x64D8` or DC STANDBY BUS `0x64D9` by panel, `if($=0,1,0)`), because Test Mode and the end of every test send `0`, and `0` must not darken the panel (a row's own Test sends `1`: dark) |
 
 MobiFlight's own reserved IDs are handled too: `-1` (Stop pressed / Connector shutting
 down) and `-2` (power saving) both turn the panel dark. Stop also forgets the bus state, so a

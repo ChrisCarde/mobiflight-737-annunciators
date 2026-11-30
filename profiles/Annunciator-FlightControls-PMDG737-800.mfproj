@@ -1,8 +1,8 @@
 {
-  "Name": "[23b726] FlightControls",
+  "Name": "[daff30] FlightControls",
   "ConfigFiles": [
     {
-      "Label": "[23b726] FlightControls",
+      "Label": "[daff30] FlightControls",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -476,7 +476,7 @@
           "DeviceName": "Flight Controls",
           "GUID": "f2c04889-4176-5d95-8439-5e72b10644e5",
           "Active": true,
-          "Name": "Flight Controls - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Flight Controls - Bus unpowered (DC STANDBY BUS off)  [ELEC_BusPowered[3] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun FCTL",

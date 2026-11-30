@@ -1,8 +1,8 @@
 {
-  "Name": "[857cff] Doors",
+  "Name": "[13e525] Doors",
   "ConfigFiles": [
     {
-      "Label": "[857cff] Doors",
+      "Label": "[13e525] Doors",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -632,7 +632,7 @@
           "DeviceName": "Door Annunciator",
           "GUID": "56f77b5c-d78c-570e-ae78-db35aefff3a2",
           "Active": true,
-          "Name": "Door Annunciator - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Door Annunciator - Bus unpowered (DC STANDBY BUS off)  [ELEC_BusPowered[3] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun DOOR",

@@ -1,8 +1,8 @@
 {
-  "Name": "[66e64e] MasterCaution-Captain-AFDS",
+  "Name": "[be1b99] MasterCaution-Captain-AFDS",
   "ConfigFiles": [
     {
-      "Label": "[66e64e] MasterCaution-Captain-AFDS",
+      "Label": "[be1b99] MasterCaution-Captain-AFDS",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -541,7 +541,7 @@
         {
           "Source": {
             "FSUIPC": {
-              "Offset": 25817,
+              "Offset": 25816,
               "Size": 1,
               "OffsetType": 0,
               "Mask": 255,
@@ -566,7 +566,7 @@
           "DeviceName": "Caution L + AFDS",
           "GUID": "dace3ed2-f999-5141-b00d-b3c05673d432",
           "Active": true,
-          "Name": "Caution L + AFDS - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Caution L + AFDS - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D8]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun MCS L AFDS",
@@ -674,6 +674,105 @@
           "GUID": "3a9e6c73-9d82-5fd9-8566-1b8e73fb6dae",
           "Active": true,
           "Name": "Caution L + AFDS - touch RECALL L  [34901 (>K:ROTOR_BRAKE) + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "Annun MCS L AFDS",
+            "Serial": "SN-00000000000C"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "33901 (>K:ROTOR_BRAKE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "AFDS AP",
+            "Type": "Button"
+          },
+          "DeviceName": "AFDS AP",
+          "DeviceType": "Button",
+          "GUID": "e3a123cf-297f-5e8d-ad25-6632dfc78b42",
+          "Active": true,
+          "Name": "Caution L + AFDS - touch AFDS AP  [33901 (>K:ROTOR_BRAKE)]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "Annun MCS L AFDS",
+            "Serial": "SN-00000000000C"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "34001 (>K:ROTOR_BRAKE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "AFDS AT",
+            "Type": "Button"
+          },
+          "DeviceName": "AFDS AT",
+          "DeviceType": "Button",
+          "GUID": "29057b3b-76dc-57c6-9fa4-56204b63582e",
+          "Active": true,
+          "Name": "Caution L + AFDS - touch AFDS AT  [34001 (>K:ROTOR_BRAKE)]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "Annun MCS L AFDS",
+            "Serial": "SN-00000000000C"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "34101 (>K:ROTOR_BRAKE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "AFDS FMC",
+            "Type": "Button"
+          },
+          "DeviceName": "AFDS FMC",
+          "DeviceType": "Button",
+          "GUID": "592c2c1c-f6ed-52fd-a65c-3d8abe68f2bf",
+          "Active": true,
+          "Name": "Caution L + AFDS - touch AFDS FMC  [34101 (>K:ROTOR_BRAKE)]",
           "Type": "InputConfigItem",
           "Controller": {
             "Name": "Annun MCS L AFDS",

@@ -1,8 +1,8 @@
 {
-  "Name": "[aa231e] MasterCaution-FO",
+  "Name": "[f687a4] MasterCaution-FO",
   "ConfigFiles": [
     {
-      "Label": "[aa231e] MasterCaution-FO",
+      "Label": "[f687a4] MasterCaution-FO",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -412,7 +412,7 @@
         {
           "Source": {
             "FSUIPC": {
-              "Offset": 25817,
+              "Offset": 25816,
               "Size": 1,
               "OffsetType": 0,
               "Mask": 255,
@@ -437,7 +437,7 @@
           "DeviceName": "Master Caution R",
           "GUID": "0e4ec95d-1d04-5a7f-afa0-8ba8e4de8cdc",
           "Active": true,
-          "Name": "Master Caution R - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Master Caution R - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D8]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun MCS R",

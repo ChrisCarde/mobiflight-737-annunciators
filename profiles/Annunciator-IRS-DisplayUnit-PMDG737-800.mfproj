@@ -1,8 +1,8 @@
 {
-  "Name": "[aff723] IRS-DisplayUnit",
+  "Name": "[3efc7f] IRS-DisplayUnit",
   "ConfigFiles": [
     {
-      "Label": "[aff723] IRS-DisplayUnit",
+      "Label": "[3efc7f] IRS-DisplayUnit",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -394,7 +394,7 @@
           "DeviceName": "IRS Display Unit",
           "GUID": "74ebdf56-9c7f-5c02-96d0-2febdc7d0942",
           "Active": true,
-          "Name": "IRS Display Unit - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "IRS Display Unit - Bus unpowered (DC STANDBY BUS off)  [ELEC_BusPowered[3] 0x64D9]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun ISDU",

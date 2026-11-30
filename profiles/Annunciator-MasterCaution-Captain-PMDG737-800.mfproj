@@ -1,8 +1,8 @@
 {
-  "Name": "[ccaa52] MasterCaution-Captain",
+  "Name": "[1064a3] MasterCaution-Captain",
   "ConfigFiles": [
     {
-      "Label": "[ccaa52] MasterCaution-Captain",
+      "Label": "[1064a3] MasterCaution-Captain",
       "FileName": null,
       "ReferenceOnly": false,
       "EmbedContent": true,
@@ -412,7 +412,7 @@
         {
           "Source": {
             "FSUIPC": {
-              "Offset": 25817,
+              "Offset": 25816,
               "Size": 1,
               "OffsetType": 0,
               "Mask": 255,
@@ -437,7 +437,7 @@
           "DeviceName": "Master Caution L",
           "GUID": "eb19c08c-54bf-5d10-98ba-4cb8caa0ef61",
           "Active": true,
-          "Name": "Master Caution L - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D9]",
+          "Name": "Master Caution L - Bus unpowered (DC BATT BUS off)  [ELEC_BusPowered[2] 0x64D8]",
           "Type": "OutputConfigItem",
           "Controller": {
             "Name": "Annun MCS L",

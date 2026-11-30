@@ -241,9 +241,14 @@ AFDS = [
 ]
 
 # Shared by every panel: (id, label, field, offset, size, type, transformation, test value).
-# MAIN_LightsSelector is the TEST / BRT / DIM switch (0 / 1 / 2). The panel is dark while the
-# DC BATT BUS is unpowered -- when the real annunciators are dark. Not DC BUS 1/2: those need
-# AC through the TRs, and the panels must come up on the battery alone.
+# MAIN_LightsSelector is the TEST / BRT / DIM switch (0 / 1 / 2). A panel is dark while the bus
+# that feeds its lights is unpowered (BUS_ROWS, PANEL_BUS): the DC BATT BUS for the glareshield
+# master caution panels and the Electrical panel, the DC STANDBY BUS for the rest -- as checked
+# in the virtual cockpit. Not DC BUS 1/2, which need AC through the TRs.
+#
+# ELEC_BusPowered[16] starts at 0x64D6 (PMDG_NG3_SDK.h, laid out from 0x6420, matches every
+# other offset here): [0] DC HOT BATT, [1] DC SW HOT BATT, [2] DC BATT BUS 0x64D8,
+# [3] DC STANDBY BUS 0x64D9, [4] DC BUS 1, [5] DC BUS 2.
 #
 # Bus power is 107, "bus unpowered", not 105: Test Mode sends each output its test value as
 # it is, whatever the binding says, and the end of every test sends "0" -- which must not
@@ -257,12 +262,26 @@ AFDS = [
 SHARED = [
     (102, "Night dimming (lights switch DIM)", "MAIN_LightsSelector", 0x6601, 1, INT, "if($=2,1,0)", 2),
     (103, "Lamp test (lights switch TEST)", "MAIN_LightsSelector", 0x6601, 1, INT, "if($<=0,1,0)", -1),
-    # 0x64D9, found in the sim to be the byte that follows the DC BATT BUS on every panel.
-    # FSUIPC's 737-700 table puts ELEC_BusPowered at 0x64D6, which would
-    # make the DC BATT BUS 0x64D8 -- one byte early. The measurement wins; --offsets-text will
-    # flag this row against a table that still says 0x64D6.
-    (107, "Bus unpowered (DC BATT BUS off)", "ELEC_BusPowered[2]", 0x64D9, 1, INT, "if($=0,1,0)", 0),
 ]
+
+# The bus-power row (107), one per bus, and which bus each panel follows.
+BUS_ROWS = {
+    "batt": (107, "Bus unpowered (DC BATT BUS off)", "ELEC_BusPowered[2]", 0x64D6 + 2, 1, INT,
+             "if($=0,1,0)", 0),
+    "standby": (107, "Bus unpowered (DC STANDBY BUS off)", "ELEC_BusPowered[3]", 0x64D6 + 3, 1, INT,
+                "if($=0,1,0)", 0),
+}
+PANEL_BUS = {
+    "door": "standby", "irs": "standby", "isdu": "standby", "air": "standby",
+    "fctl": "standby", "fctl_sw": "standby",
+    "elec": "batt", "mcs_l": "batt", "mcs_r": "batt", "mcs_both": "batt",
+    "mcs_both_afds": "batt", "mcs_l_afds": "batt",
+}
+
+
+def shared_rows(panel):
+    """The rows every panel has, then its bus-power row. That goes LAST (see above)."""
+    return list(SHARED) + [BUS_ROWS[PANEL_BUS[panel]]]
 
 # What the Connector's tests show on the text displays.
 TEST_TEXT = {
@@ -316,6 +335,13 @@ MCS_R_TOUCH = [
     ("FIRE WARN R", "EVT_FIRE_WARN_LIGHT_RIGHT", 439, TAP),
     ("MASTER CAUTION R", "EVT_MASTER_CAUTION_LIGHT_RIGHT", 438, TAP),
     ("RECALL R", "EVT_SYSTEM_ANNUNCIATOR_PANEL_RIGHT", 437, HOLD),
+]
+# The autoflight P/RST lights reset when pressed, like the real pushbuttons: the captain's,
+# whose lights these panels show (MAIN_annunAP/AT/FMC[0]). Event numbers from PMDG_NG3_SDK.h.
+AFDS_TOUCH = [
+    ("AFDS AP", "EVT_DSP_CPT_AP_RESET_SWITCH", 339, TAP),
+    ("AFDS AT", "EVT_DSP_CPT_AT_RESET_SWITCH", 340, TAP),
+    ("AFDS FMC", "EVT_DSP_CPT_FMC_RESET_SWITCH", 341, TAP),
 ]
 MCS_BOTH_TOUCH = [
     ("FIRE WARN", "EVT_FIRE_WARN_LIGHT_LEFT", 347, TAP),
@@ -403,19 +429,14 @@ PANELS = {
     "mcs_both": ("ANNUN_MCS_BOTH", "annunciator_mcs_both.device.json", "MasterCaution-Both", MCS_BOTH,
                  MCS_BOTH_TOUCH, [], ("McsPanel/McsPanel.cpp", "BOTH_ZONES")),
     "mcs_both_afds": ("ANNUN_MCS_BOTH_AFDS", "annunciator_mcs_both_afds.device.json",
-                      "MasterCaution-Both-AFDS", MCS_BOTH + AFDS, MCS_BOTH_TOUCH, [],
+                      "MasterCaution-Both-AFDS", MCS_BOTH + AFDS, MCS_BOTH_TOUCH + AFDS_TOUCH, [],
                       ("McsPanel/McsPanel.cpp", "BOTH_AFDS_ZONES")),
     # The captain's side with the same AFDS rows, numbered straight after its eight lamps.
     "mcs_l_afds": ("ANNUN_MCS_L_AFDS", "annunciator_mcs_l_afds.device.json",
                    "MasterCaution-Captain-AFDS", MCS_L + [(row[0] - 6,) + tuple(row[1:]) for row in AFDS],
-                   MCS_L_TOUCH, [], ("McsPanel/McsPanel.cpp", "LEFT_AFDS_ZONES")),
+                   MCS_L_TOUCH + AFDS_TOUCH, [], ("McsPanel/McsPanel.cpp", "LEFT_AFDS_ZONES")),
 }
 
-# Zones the firmware sends but nothing is bound to yet, with the reason. The three P/RST
-# presses belong here: the lights are read from documented offsets, but the event numbers
-# for pressing them are not in any reference I could check, and a made-up event number is
-# worse than none -- it would look bound and do nothing. Run make_profiles.py with
-# --sdk-header to have every event checked against your own copy of the SDK, then add them.
 def name_board(panel):
     """The board a default profile is made out for: the panel's board name, found by the
     Connector's auto-binding, and a placeholder serial that is this panel's alone."""
@@ -424,11 +445,13 @@ def name_board(panel):
 
 
 assert set(PANEL_BOARD_NAMES) == set(PANELS), "tools/mfsim.py names a different set of panels"
+assert set(PANEL_BUS) == set(PANELS), "every panel needs a bus in PANEL_BUS"
 
-UNBOUND_ZONES = {
-    "mcs_both_afds": ["AFDS AP", "AFDS AT", "AFDS FMC"],
-    "mcs_l_afds": ["AFDS AP", "AFDS AT", "AFDS FMC"],
-}
+# Zones the firmware sends but nothing is bound to yet, as {panel: [zone, ...]}, with the
+# reason in a comment. None at present. A zone belongs here only when its event number cannot
+# be checked: a made-up number is worse than none -- it would look bound and do nothing. Run
+# make_profiles.py with --sdk-header to have every event checked against the PMDG SDK.
+UNBOUND_ZONES = {}
 
 GUID_NS = uuid.UUID("6f2c1d52-3b0e-4f5a-9c1e-4a9d7a0e2b11")
 
@@ -555,7 +578,7 @@ def config_file(panel, board, dname, route):
         expr, test = (row[6], row[7]) if len(row) > 6 else (None, None)
         items.append(output(panel, dtype, dname, board, mid, label, field, off, size, otype,
                             expr, test))
-    for mid, label, field, off, size, otype, expr, test in SHARED:
+    for mid, label, field, off, size, otype, expr, test in shared_rows(panel):
         items.append(output(panel, dtype, dname, board, mid, label, field, off, size, otype, expr, test))
     items += touch_inputs(panel, dname, board, route)
     # The tab's label carries a short hash of what is in it, so a tab merged from an older
@@ -592,7 +615,7 @@ def check_offsets(pdf_text):
             rows[m.group(4)] = (int(m.group(1), 16), int(m.group(2)), count, m.group(3).upper())
     problems = []
     for panel, spec in PANELS.items():
-        for row in list(spec[3]) + list(SHARED):
+        for row in list(spec[3]) + shared_rows(panel):
             mid, label, field, off, size, otype = row[:6]
             if off is None:
                 continue  # an L-var, not in FSUIPC's table
