@@ -6,9 +6,14 @@ the gaps a Rowsfire B107 overhead and a WinCtrl MCP/EFIS leave in a PMDG 737-800
 the doors panel, the IRS unit, electrical metering, air conditioning, flight controls and
 the glareshield master caution.
 
-![Every panel](docs/previews/all-panels.png)
-
 <!-- markdownlint-disable MD033 -->
+
+<p align="center"><img src="docs/photos/cockpit.jpg" width="600" alt="The five boards in a home cockpit"></p>
+
+*In a home cockpit: three boards on the [overhead mount](#3d-printed-mounts) above a Rowsfire
+B107, and one at each end of a WinCtrl MCP/EFIS for the master caution panels.*
+
+![Every panel](docs/previews/all-panels.png)
 
 ## What you need
 
@@ -507,6 +512,7 @@ web/                    the browser installer page (its manifest is written by t
 tools/                  profile generator, definition checks, a bench tool, the host preview
 art/                    the splash logo's source image and its licence
 hardware/               3D-printed mounts: STEP and STL per piece, and full-size renders
+docs/photos/            photos of the panels in a cockpit
 docs/handbook.md        everything in detail
 .github/workflows/       the release build
 ```
