@@ -75,6 +75,15 @@ you add to it, so a board becomes a different panel without reflashing.
 Touch is not something the real aircraft does. It is there because pressing a door
 annunciator is quicker than breaking out of FMS mode on the CDU or digging for the EFB.
 
+## In the cockpit
+
+| | |
+|---|---|
+| <img src="docs/photos/overhead.jpg" width="400" alt="IRS, electrical and doors panels above the overhead"> | <img src="docs/photos/master-caution-captain.jpg" width="400" alt="Captain's master caution with AFDS"> |
+| **Overhead:** IRS mode select unit, AC & DC metering and Doors, in the three-board mount above a Rowsfire B107 | **Captain's side:** master caution with the AFDS P/RST lights, left of a WinCtrl EFIS and MCP |
+| <img src="docs/photos/master-caution-first-officer.jpg" width="400" alt="First officer's master caution"> | |
+| **First officer's side:** master caution, right of the WinCtrl EFIS | |
+
 ## 3D-printed mounts
 
 Printable mounts for five boards: three side by side as an overhead module, and one at each
