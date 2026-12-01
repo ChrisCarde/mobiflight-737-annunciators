@@ -30,17 +30,17 @@ jobs:
     steps:
       # Full history and tags: the release notes are written from the commits since the
       # previous tag, and a shallow clone has neither.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       # The platform and every library are pinned in Annunciator_platformio.ini, so the cache
       # only saves downloading them again; it cannot change what gets built.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.platformio/.cache
@@ -101,7 +101,7 @@ jobs:
       # Gated on the event, not the ref: a manual run started from a tag is still a dry run.
       - name: Upload the build (dry run)
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: annunciator-${{ env.VERSION }}
           path: |
@@ -114,7 +114,7 @@ jobs:
       # (The installer on Pages goes live with the tag either way; only the release page waits.)
       - name: Publish the release (as a draft)
         if: github.event_name == 'push'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           draft: true
           files: _dist/*
@@ -125,7 +125,7 @@ jobs:
 
       - name: Stage the web installer
         if: github.event_name == 'push'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site/
 
@@ -143,4 +143,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
