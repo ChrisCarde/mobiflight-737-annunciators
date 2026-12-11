@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Assemble panel previews into sheets, and refresh the images the README and handbook use.
 
-    python3 tools/preview/contact_sheet.py                 # one sheet of all twelve panels
+    python3 tools/preview/contact_sheet.py                 # one sheet of every panel
+    python3 tools/preview/contact_sheet.py --aircraft b737 # one aircraft's panels
     python3 tools/preview/contact_sheet.py --scene all
     python3 tools/preview/contact_sheet.py --docs          # refresh docs/previews/, splash included
+
+--docs writes each aircraft's panels and its sheet to docs/previews/<aircraft>/, and the boot
+screens and the two screens compared, which hold for any aircraft, to docs/previews/.
     python3 tools/preview/contact_sheet.py --compare door  # 320 beside 480, true relative size
 
 Reads what render_all.py produced in tools/preview/out. --compare is the view that answers
@@ -16,12 +20,14 @@ import argparse
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import panels as registry  # noqa: E402 -- tools/panels.py, the one list of panels
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "tools" / "preview" / "out"
 DOCS = ROOT / "docs" / "previews"
 
-PANELS = ["door", "irs", "elec", "mcs_l", "mcs_r", "mcs_both", "mcs_both_afds", "mcs_l_afds",
-          "air", "fctl", "fctl_sw", "isdu"]
+PANELS = registry.KEYS
 
 # Active area / pixel count for each screen. Measure these on the real panels before
 # trusting --compare to the millimetre; they come from the standard sizes for a 3.2in
@@ -44,8 +50,8 @@ def load(panel, scene, res):
     return Image.open(path)
 
 
-def sheet(scene, res, columns=3):
-    return tile([load(p, scene, res) for p in PANELS], columns)
+def sheet(scene, res, panels, columns=3):
+    return tile([load(p, scene, res) for p in panels], columns)
 
 
 def tile(tiles, columns):
@@ -78,8 +84,10 @@ def main():
     ap.add_argument("--scene", default="demo", choices=["off", "demo", "all", "dim"])
     ap.add_argument("--res", type=int, default=320, choices=[320, 480])
     ap.add_argument("--compare", metavar="PANEL", choices=PANELS)
+    ap.add_argument("--aircraft", choices=list(registry.AIRCRAFT),
+                    help="only this aircraft's panels (default: every panel)")
     ap.add_argument("--docs", action="store_true",
-                    help="refresh docs/previews: the twelve panels, the README sheet, the boot "
+                    help="refresh docs/previews: each aircraft's panels and sheet, the boot "
                          "screens and the two screens compared")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
@@ -90,22 +98,31 @@ def main():
         sys.exit("Pillow is missing: .venv/bin/pip install pillow")
 
     if args.docs:
-        DOCS.mkdir(parents=True, exist_ok=True)
-        for panel in PANELS:
-            load(panel, args.scene, args.res).save(DOCS / f"{panel}.png")
-        sheet(args.scene, args.res).save(DOCS / "all-panels.png")
+        made = 0
+        for aircraft in registry.AIRCRAFT:
+            panels = registry.of_aircraft(aircraft)
+            if not panels:
+                continue
+            folder = DOCS / aircraft
+            folder.mkdir(parents=True, exist_ok=True)
+            for panel in panels:
+                load(panel, args.scene, args.res).save(folder / f"{panel}.png")
+            sheet(args.scene, args.res, panels).save(folder / "all-panels.png")
+            made += len(panels) + 1
         boot = [load("splash", sc, args.res) for sc in BOOT_SCREENS]
         tile(boot, len(boot)).save(DOCS / "boot-screens.png")
         compare("door", args.scene).save(DOCS / "screens-compared.png")
-        print(f"{len(PANELS) + 3} images in {DOCS.relative_to(ROOT)}")
+        print(f"{made + 2} images in {DOCS.relative_to(ROOT)}")
         return
 
     if args.compare:
         image = compare(args.compare, args.scene)
         path = args.out or OUT / f"_compare-{args.compare}-{args.scene}.png"
     else:
-        image = sheet(args.scene, args.res)
-        path = args.out or OUT / f"_sheet-{args.scene}-{args.res}.png"
+        panels = registry.of_aircraft(args.aircraft) if args.aircraft else PANELS
+        image = sheet(args.scene, args.res, panels)
+        suffix = f"-{args.aircraft}" if args.aircraft else ""
+        path = args.out or OUT / f"_sheet{suffix}-{args.scene}-{args.res}.png"
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     image.save(path)

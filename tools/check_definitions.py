@@ -355,9 +355,13 @@ def check_dist(sources):
             # The rest of what the setup guide sends a person to: the launcher, the notices,
             # and the source tree with the tool that makes their profiles.
             wanted = ["LICENSE", "THIRD-PARTY-NOTICES.md", "README.txt",
-                      "Source/README.md", "Source/tools/make_profiles.py"]
+                      "Source/README.md", "Source/tools/make_profiles.py", "Source/tools/panels.py"]
+            wanted += ["Source/" + p.relative_to(ROOT).as_posix()
+                       for p in (ROOT / "tools" / "profiles").glob("*.py")]
             wanted += [p.name for p in (ROOT / "windows").glob("*.bat")]
-            wanted += ["Source/profiles/" + p.name for p in (ROOT / "profiles").glob("*.mfproj")]
+            # One folder per sim add-on (profiles/PMDG-737-800/, ...), each with its profiles.
+            wanted += ["Source/" + p.relative_to(ROOT).as_posix()
+                       for p in sorted((ROOT / "profiles").rglob("*.mfproj"))]
             for name in wanted:
                 if name not in all_names:
                     err("%s lacks %s -- %s" % (zpath.name, name, refresh))

@@ -5,7 +5,7 @@
     python3 tools/preview/build.py --res 480  # just one
 
 Produces tools/preview/build/preview320 and preview480. Building both is also the layout
-gate: every static_assert in the twelve panels is evaluated against each screen size, so a
+gate: every static_assert in the panels is evaluated against each screen size, so a
 480 layout that does not fit fails here rather than on the board.
 """
 
@@ -19,6 +19,13 @@ HOST = ROOT / "tools" / "preview" / "host"
 BUILD = ROOT / "tools" / "preview" / "build"
 ANN = ROOT / "Annunciator"
 
+# The aircraft folders under Annunciator/, each holding one folder per panel. Their sources
+# and include paths are found rather than listed, so a new panel builds here as it does in
+# PlatformIO, whose build_src_filter takes the whole tree.
+AIRCRAFT = ["B737", "A320"]
+PANEL_DIRS = sorted(d for a in AIRCRAFT if (ANN / a).is_dir()
+                    for d in (ANN / a).iterdir() if d.is_dir())
+
 SOURCES = [
     HOST / "main.cpp",
     HOST / "HostGfx.cpp",
@@ -27,22 +34,14 @@ SOURCES = [
     ANN / "Theme.cpp",
     ANN / "LampPanel.cpp",
     ANN / "TouchZones.cpp",
-    ANN / "DoorPanel" / "DoorPanel.cpp",
-    ANN / "IrsPanel" / "IrsPanel.cpp",
-    ANN / "ElecPanel" / "ElecPanel.cpp",
-    ANN / "McsPanel" / "McsPanel.cpp",
-    ANN / "AirPanel" / "AirPanel.cpp",
-    ANN / "FctlPanel" / "FctlPanel.cpp",
-    ANN / "IsduPanel" / "IsduPanel.cpp",
+    *[cpp for d in PANEL_DIRS for cpp in sorted(d.glob("*.cpp"))],
     ANN / "Splash" / "Splash.cpp",
     ANN / "Panels.cpp",
     ANN / "Demo" / "Demo.cpp",
     ANN / "Demo" / "DemoScenes.cpp",
 ]
 
-INCLUDES = [HOST, HOST / "shim", ANN, ANN / "DoorPanel", ANN / "IrsPanel", ANN / "ElecPanel",
-            ANN / "McsPanel", ANN / "AirPanel", ANN / "FctlPanel", ANN / "IsduPanel",
-            ANN / "Splash", ANN / "Demo"]
+INCLUDES = [HOST, HOST / "shim", ANN, *PANEL_DIRS, ANN / "Splash", ANN / "Demo"]
 
 # What the splash shows as its version and build date. Fixed, unlike a firmware build's, so
 # its goldens do not change with every release or every day.

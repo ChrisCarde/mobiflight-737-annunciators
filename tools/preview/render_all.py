@@ -15,13 +15,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import panels as registry  # noqa: E402 -- tools/panels.py, the one list of panels
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 BUILD = ROOT / "tools" / "preview" / "build"
 OUT = ROOT / "tools" / "preview" / "out"
 GOLDEN = ROOT / "tools" / "preview" / "golden"
 
-PANELS = ["door", "irs", "elec", "mcs_l", "mcs_r", "mcs_both", "mcs_both_afds", "mcs_l_afds",
-          "air", "fctl", "fctl_sw", "isdu"]
+PANELS = registry.KEYS
 SCENES = ["off", "demo", "all", "dim", "press"]
 # The boot splash is not a panel and has scenes of its own: the splash, the splash with its
 # DEMO button held in, what a board with no panel shows after it, and the credits page.

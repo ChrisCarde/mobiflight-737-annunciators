@@ -6,7 +6,7 @@ identified, given a config and driven from any machine with a USB cable -- which
 the firmware's MobiFlight path can be exercised end to end without the sim PC.
 
     python tools/mfsim.py info                  # identify the board, check it matches the JSON
-    python tools/mfsim.py setup door            # upload a config: door, irs, elec, air, fctl, isdu, mcs_l, mcs_r, mcs_both
+    python tools/mfsim.py setup door            # upload a config: any panel in tools/panels.py
     python tools/mfsim.py lamp 3 1              # lamp 3 on (0 off, 1 on, 2 blink)
     python tools/mfsim.py send 102 1            # any message ID -- here, night dimming
     python tools/mfsim.py demo door             # walk through a few states
@@ -44,6 +44,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import panels  # noqa: E402 -- the one list of panels
+
 
 
 def _pyserial():
@@ -71,16 +74,11 @@ K_DEBUG = 255
 # CmdMessenger framing as the firmware builds it: CmdMessenger(Serial) with its defaults.
 FIELD, END, ESCAPE = ",", ";", "/"
 
-# panel -> device definition. The device's type and name come from it: the name is the
-# definition's label, which is also what the Connector names a device it adds, and what the
-# generated profiles (tools/make_profiles.py) address it by.
-PANEL_FILES = {
-    "door": "annunciator_door", "irs": "annunciator_irs", "elec": "annunciator_elec",
-    "air": "annunciator_air", "fctl": "annunciator_fctl", "fctl_sw": "annunciator_fctl_sw",
-    "isdu": "annunciator_isdu",
-    "mcs_l": "annunciator_mcs_l", "mcs_r": "annunciator_mcs_r", "mcs_both": "annunciator_mcs_both",
-    "mcs_both_afds": "annunciator_mcs_both_afds", "mcs_l_afds": "annunciator_mcs_l_afds",
-}
+# panel -> device definition, from the one list of panels (tools/panels.py). The device's
+# type and name come from it: the name is the definition's label, which is also what the
+# Connector names a device it adds, and what the generated profiles (tools/make_profiles.py)
+# address it by.
+PANEL_FILES = {p.key: p.device for p in panels.PANELS}
 
 
 def _panel(key):
@@ -94,11 +92,9 @@ PANELS = {key: _panel(key) for key in PANEL_FILES}
 # The name `setup` gives a board: what is on it, so that two boards of one kind do not both
 # show up in the Connector's module list under the firmware's default ("Annunciator 35").
 # Kept to the 16 characters and the characters the profile tool allows a name
-# (make_profiles.NAME_MAX, NAME_RESERVED); the panel's key is the tag unless listed here.
+# (make_profiles.NAME_MAX, NAME_RESERVED). They are listed in tools/panels.py.
 # make_profiles makes its default profiles out for exactly these names, and the Connector binds
 # them by name: change one and every board set up with the old name stops binding.
-BOARD_NAME_PREFIX = "Annun "
-BOARD_NAME_TAGS = {"mcs_both_afds": "MCS AFDS"}
 NAME_MAX, NAME_RESERVED = 16, ":.;,#/|"
 
 
@@ -111,8 +107,7 @@ def name_problem(name):
     return "contains " + " ".join(bad) if bad else None
 
 
-PANEL_BOARD_NAMES = {key: BOARD_NAME_PREFIX + BOARD_NAME_TAGS.get(key, key.upper().replace("_", " "))
-                     for key in PANELS}
+PANEL_BOARD_NAMES = {p.key: p.board for p in panels.PANELS}
 assert not any(name_problem(n) for n in PANEL_BOARD_NAMES.values()), PANEL_BOARD_NAMES
 assert len(set(PANEL_BOARD_NAMES.values())) == len(PANEL_BOARD_NAMES), PANEL_BOARD_NAMES
 
@@ -596,8 +591,7 @@ DEMOS = {
 
 
 def cmd_demo(board, args):
-    count = {"door": 13, "irs": 11, "elec": 3, "mcs_l": 8, "mcs_r": 8, "mcs_both": 14,
-             "mcs_both_afds": 17, "mcs_l_afds": 11, "air": 16, "fctl": 9, "fctl_sw": 9, "isdu": 0}[args.panel]
+    count = panels.BY_KEY[args.panel].lamps
     start(board)
     for label, values in DEMOS[args.panel]:
         for i in range(count):

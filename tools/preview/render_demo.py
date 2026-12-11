@@ -23,13 +23,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import panels as registry  # noqa: E402 -- tools/panels.py, the one list of panels
+
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "tools" / "preview" / "build"
 OUT = ROOT / "tools" / "preview" / "out" / "demo"
 MANIFEST = ROOT / "tools" / "preview" / "golden" / "demo.sha256"
 
 # In the order the board plays them (Annunciator/Demo/DemoScenes.cpp).
-PANELS = ["door", "irs", "isdu", "elec", "fctl", "fctl_sw", "air", "mcs_l", "mcs_r", "mcs_both", "mcs_both_afds", "mcs_l_afds"]
+PANELS = registry.DEMO_ORDER
 FRAME_MS = 250
 
 

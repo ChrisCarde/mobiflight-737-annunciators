@@ -3,33 +3,26 @@
 *The full handbook: building, installing, wiring it to the sim, and what to do when a
 panel stays dark. The [README](../README.md) is the short version.*
 
-Turns a cheap all-in-one ESP32 display board into one of the 737-800 panels the Rowsfire
-B107 overhead and the WinCtrl MCP/EFIS leave out, driven from MobiFlight Connector.
+Turns a cheap all-in-one ESP32 display board into a home-cockpit panel — a set of
+annunciators, a glareshield unit, a readout — driven from MobiFlight Connector.
 
-Two boards are supported, and the same twelve panels run on both: the **LCDWIKI E32R32P**
+Two boards are supported, and every panel runs on both: the **LCDWIKI E32R32P**
 (3.2", 240×320 used as 320×240 landscape, resistive touch) and the **Caturda C3248W535**
 (3.5", 320×480 used as 480×320, capacitive touch). Everything below applies to both unless
 it says otherwise.
 
-| Panel | Custom device type | Touch |
-|-------|--------------------|-------|
-| Door annunciators (+ GRD PWR) | `ANNUN_DOOR` | each door lamp opens / closes that door |
-| IRS mode select unit lamps | `ANNUN_IRS` | — |
-| AC & DC electrical metering | `ANNUN_ELEC` | — |
-| Air conditioning / bleed / pressurisation lights | `ANNUN_AIR` | — |
-| Flight controls lights | `ANNUN_FCTL` | — |
-| Flight controls lights and the FLT CONTROL A / B switches | `ANNUN_FCTL_SW` | each switch is a toggle: its upper half steps it up, its lower half down |
-| IRS display unit (ISDU) | `ANNUN_ISDU` | the keypad and both knobs work |
-| Master caution, captain's glareshield | `ANNUN_MCS_L` | FIRE WARN, MASTER CAUTION, six-pack recall |
-| Master caution, first officer's glareshield | `ANNUN_MCS_R` | the same |
-| Master caution, both six-packs on one screen | `ANNUN_MCS_BOTH` | the same, a recall per six-pack |
-| Master caution with the AFDS P/RST lights | `ANNUN_MCS_BOTH_AFDS` | the same, plus A/P, A/T and FMC |
-| Master caution, captain's glareshield, with the AFDS P/RST lights | `ANNUN_MCS_L_AFDS` | as the captain's, plus A/P, A/T and FMC |
+This handbook covers what holds for every aircraft. Each aircraft has a page of its own,
+with its panels, what its sim add-on needs, its board names and profiles, and the messages
+each of its panels takes:
+
+| Aircraft | Panels | Page |
+|---|---|---|
+| Boeing 737-800 | doors, IRS, electrical metering, air conditioning, flight controls, IRS display unit, master caution | [PMDG 737-800](pmdg-737-800.md) |
 
 All of them ship in one firmware image per board type — every board of a type gets the same
 `.bin`. Which panel a board shows is chosen **in the Connector**, by which custom device you add to it, so any
-board can be any panel without reflashing to change panel. (Do flash each board with the
-current build first — see *Installing*.)
+board can be any panel, of any aircraft, without reflashing to change panel. (Do flash each
+board with the current build first — see *Installing*.)
 
 <!-- markdownlint-disable MD033 -->
 
@@ -75,6 +68,7 @@ Annunciator/
   Gfx.h                        the only file naming a graphics library
   Layout.h                     margins, lens size, gutters and touch minimums, per screen
   MFCustomDevice.{h,cpp}       MobiFlight integration point: custom device type -> panel
+  Panels.{h,cpp}               every panel the firmware can be, by custom device type
   Panel.h                      message IDs and lamp states shared by every panel
   Theme.{h,cpp}                the lamp colour language from the design
   PanelGfx.{h,cpp}             lamp and text rendering, and when the panel is lit
@@ -86,17 +80,23 @@ Annunciator/
   TouchAXS15231B.cpp           capacitive: an I2C read, and no calibration to do
   TouchZones.{h,cpp}           touch buttons -> MobiFlight button events, the press ring
   Splash/                      the boot splash, and the logo bitmaps generated for it
-  Demo/                        the splash's DEMO: the player and the twelve scenes
-  DoorPanel/                   door lamps (a LampPanel table)
-  AirPanel/                    air conditioning / bleed / pressurisation (a LampPanel table)
-  FctlPanel/                   flight controls, with and without the switches (LampPanel tables)
-  McsPanel/                    the three master caution layouts (LampPanel tables)
-  IrsPanel/                    IRS mode select unit lamps
-  ElecPanel/                   electrical metering
-  IsduPanel/                   IRS display unit: segmented displays, knobs, keypad
+  Demo/                        the splash's DEMO: the player and the scenes
+  B737/                        the Boeing 737-800's panels, one folder each:
+    DoorPanel/                   door lamps (a LampPanel table)
+    AirPanel/                    air conditioning / bleed / pressurisation (a LampPanel table)
+    FctlPanel/                   flight controls, with and without the switches (LampPanel tables)
+    McsPanel/                    the master caution layouts (LampPanel tables)
+    IrsPanel/                    IRS mode select unit lamps
+    ElecPanel/                   electrical metering
+    IsduPanel/                   IRS display unit: segmented displays, knobs, keypad
   fonts/                       DM Sans Bold and its metrics, generated, one set per screen
   Community/                   what you drop into MobiFlight Connector (both boards)
 ```
+
+Panels are grouped by the aircraft whose cockpit they copy, and profiles by the sim add-on
+they read: `profiles/PMDG-737-800/`, with `tools/profiles/` generating them. A panel is the
+airframe's, so another add-on for the same aircraft needs only profiles of its own. Every
+tool reads the list of panels from one place, `tools/panels.py`.
 
 ## Hardware
 
@@ -186,7 +186,7 @@ So **the panel is never rotated.** It keeps its native 320x480 portrait shape, a
 *sprite* is rotated instead: LovyanGFX keeps a sprite's buffer exactly as created and
 applies rotation to the drawing coordinates, so a 320x480 buffer at sprite rotation 1 hands
 the renderer a 480x320 landscape surface while staying in the layout the panel wants. The
-twelve panel layouts know nothing about any of this. If a future board does accept a rotated
+panel layouts know nothing about any of this. If a future board does accept a rotated
 window, this is still the better arrangement -- it is one blit of a whole frame either way.
 
 **3. LovyanGFX sprites are already big-endian.** *Symptom: the layout is perfect and every
@@ -291,7 +291,7 @@ the board can send a **button event** under any name: `7,<name>,0;` on press, `7
 on release, exactly what a button wired to the board would send. The Connector matches an
 input config to it by the board's serial and that name alone — the name does not have to be
 a device in the board's config. So each touch zone is a named button, and the profiles bind
-it to a PMDG event. A thin ring shows round the zone while it is held; the lamp itself only
+it to the aircraft's own event or code. A thin ring shows round the zone while it is held; the lamp itself only
 changes when the sim says so.
 
 **During the boot splash's demo**, presses show the same feedback but send **no** button
@@ -299,22 +299,7 @@ event, so a demo never opens a door or presses a key in the sim. The calibration
 off, and holding a finger anywhere for 3 seconds stops the demo (see *The boot splash*). The
 splash's DEMO button itself is read by the splash, not by `TouchZones`.
 
-The names:
-
-| Panel | Buttons |
-|-------|---------|
-| Doors | `AIR STAIR`, `EQUIP`, `FWD ENTRY`, `LEFT FWD OVERWING`, `LEFT AFT OVERWING`, `AFT ENTRY`, `FWD SERVICE`, `RIGHT FWD OVERWING`, `RIGHT AFT OVERWING`, `AFT SERVICE`, `FWD CARGO`, `AFT CARGO` |
-| Master caution, captain / F/O | `FIRE WARN L`, `MASTER CAUTION L`, `RECALL L` / the same with `R` |
-| Master caution, both | `FIRE WARN`, `MASTER CAUTION`, `RECALL L` (top six-pack), `RECALL R` (bottom) |
-| Master caution + AFDS | the same four, plus `AFDS AP`, `AFDS AT`, `AFDS FMC` |
-| Master caution, captain + AFDS | the captain's three, plus `AFDS AP`, `AFDS AT`, `AFDS FMC` |
-| IRS display unit | `ISDU 0` … `ISDU 9`, `ISDU ENT`, `ISDU CLR`; `ISDU DSPL TEST`, `ISDU DSPL TK GS`, `ISDU DSPL PPOS`, `ISDU DSPL WIND`, `ISDU DSPL HDG STS`; `ISDU SYS DSPL L`, `ISDU SYS DSPL R` |
-
-GRD PWR is not a button: the PMDG has no event that connects ground power. The two
-overwing lamps on a side send the same event (the SDK has one per side), so either toggles
-both exits. On the ISDU a press anywhere round a knob picks the position nearest that
-direction, and the pressed legend lights while it is held; the knob itself turns when the
-sim reports it has.
+Each aircraft's page lists the button names of its panels.
 
 **Presses count only while the panel is lit** — nothing happens while it is dark, not even
 a line in the Connector's log. In practice: switch the battery on before using the door
@@ -374,7 +359,7 @@ from the current Connector definitions each time (`pio run -t annunciator_packag
 only that). That zip is the whole release and `_dist/` holds nothing else; the build deletes
 any other file there, because the release publishes `_dist/*`. It contains:
 
-- `Community/Annunciator/` — the Connector's package: both board definitions, the twelve device
+- `Community/Annunciator/` — the Connector's package: both board definitions, the device
   definitions they share, and a firmware binary for each board. Build every env with the same
   `VERSION`; `tools/check_definitions.py` fails a package that lacks one. That binary is the
   **application image**, not a merged flash image — it is there for the Connector, not for
@@ -543,28 +528,20 @@ Press **Stop before uploading a config**, and Run afterwards: the Connector rese
 values that change until the next Stop, so a board configured during Run shows a partial
 picture until then.
 
-The device gets the panel's name — `Door Annunciator`, `IRS Annunciator`, `Electrical
-Meter`, `Air Conditioning`, `Flight Controls`, `IRS Display Unit`, `Master Caution L`,
-`Master Caution R`, `Master Caution`, `Caution + AFDS`, `Caution L + AFDS`, `Flt Ctrl Switch` — and that is exactly the name the
-profiles look for.
+The device gets the panel's name — its definition's label, listed on each aircraft's page
+(`Door Annunciator`, `Master Caution L`, …) — and that is exactly the name the profiles look
+for.
 **Don't rename it** (or regenerate the profiles with `--name`, see below). A board set up
 with the current `tools/mfsim.py setup` already shows its device, under the same name,
 because the Connector reads the config back from the board.
 
-**Boards set up before the device rename** hold the old name: the ISDU was `IRS Display`, the
-Electrical panel `Electrical Meters`. The profiles now look for `IRS Display Unit` and
-`Electrical Meter`, and nothing reaches a panel whose name does not match — it stays dark
-and ignores touches. Re-run `tools/mfsim.py setup isdu` (or `elec`), or rename the device in
-the module settings and upload the config, or regenerate with `--name isdu="IRS Display"`.
-`tools/mfsim.py info` shows the stored name and warns on a mismatch.
 
 The optional *Additional config* field is the startup backlight brightness, 16–255 (lower
 values are raised to 16; empty means 255).
 
-**Board names.** Name each board after its panel: `Annun DOOR`, `Annun IRS`, `Annun ELEC`,
-`Annun AIR`, `Annun FCTL`, `Annun FCTL SW`, `Annun ISDU`, `Annun MCS L`, `Annun MCS R`,
-`Annun MCS BOTH`, `Annun MCS AFDS`, `Annun MCS L AFDS` (the README's step 5 has them as a
-table; `tools/mfsim.py setup` gives the same names, from its `PANEL_BOARD_NAMES`). The profiles
+**Board names.** Name each board after its panel: each aircraft's page lists the names
+(`Annun DOOR`, `Annun MCS L`, …), and `tools/mfsim.py setup` gives the same names, from
+`tools/panels.py`. The profiles
 in `profiles/` are made out for those names, each with a placeholder serial no real board has
 (`SN-000000000001` …). When a project loads, the Connector's auto-binding
 (`ControllerAutoBinder.cs`) ties each tab to a connected board:
@@ -578,12 +555,13 @@ in `profiles/` are made out for those names, each with a placeholder serial no r
 So two boards set up as the same panel cannot both use the shipped profiles: give one another
 name and make its profile with `--board` (or `--scan`), which ties a tab to an exact serial.
 
-**4. Wire lamps to the sim.** For the PMDG 737-800, merge the ready-made config for the
-panel into your project — see *MobiFlight profiles* below. To wire it by hand instead: each
-lamp is an output config. Set the display device to the board's custom device and choose
-the lamp as the message type (the list comes from the device definition — `FWD ENTRY`,
-`L IRU ALIGN (white)`, …). Then bind the aircraft's variable for that light. The firmware
-treats the value as `0` off, `1` on, `2` blink, so a plain 0/1 light variable works as-is.
+**4. Wire lamps to the sim.** Merge the ready-made config for the panel into your project —
+see *MobiFlight profiles* below, and your aircraft's page for its files. To wire it by hand
+instead: each lamp is an output config. Set the display device to the board's custom device
+and choose the lamp as the message type (the list comes from the device definition — `FWD
+ENTRY`, `L IRU ALIGN (white)`, …). Then bind the aircraft's variable for that light. The
+firmware treats the value as `0` off, `1` on, `2` blink, so a plain 0/1 light variable works
+as-is.
 
 **One quirk to know about.** While the Connector is connected it holds the USB DTR line,
 and on this board that line also drives the ESP32's boot pin. If the board *resets while
@@ -591,57 +569,35 @@ connected* — its reset button, a brown-out — it comes back up in the ESP32's
 with a dark screen. Close the Connector, press the board's RESET button, and start the
 Connector with the batch file from step 2.
 
-## MobiFlight profiles for the PMDG 737-800
+## MobiFlight profiles
 
-`profiles/` holds a ready-made config per panel, binding every lamp and readout to the PMDG
-737-800 (MSFS 2024), and every touch button to the aircraft:
+`profiles/` holds a ready-made config per panel, one folder per sim add-on — the files, what
+they read and what the sim PC needs for them are on each aircraft's page:
 
-| File | Outputs | Touch buttons |
-|------|---------|---------------|
-| `Annunciator-Doors-PMDG737-800.mfproj` | 13 door/GRD PWR lamps | 12 doors |
-| `Annunciator-IRS-PMDG737-800.mfproj` | 11 IRS lamps | |
-| `Annunciator-Electrical-PMDG737-800.mfproj` | 3 lamps, both display lines, both selectors | |
-| `Annunciator-AirCond-Bleed-Press-PMDG737-800.mfproj` | 16 lamps | |
-| `Annunciator-FlightControls-PMDG737-800.mfproj` | 9 lamps | |
-| `Annunciator-FlightControls-Switches-PMDG737-800.mfproj` | 9 lamps, both switches' positions | 4: each switch's two halves |
-| `Annunciator-IRS-DisplayUnit-PMDG737-800.mfproj` | both displays, dots, both knobs, ENT/CLR cue lights | 12 keys, 7 knob positions |
-| `Annunciator-MasterCaution-Captain-PMDG737-800.mfproj` | 8 lamps | 3 |
-| `Annunciator-MasterCaution-FO-PMDG737-800.mfproj` | 8 lamps | 3 |
-| `Annunciator-MasterCaution-Both-PMDG737-800.mfproj` | 14 lamps | 4 |
-| `Annunciator-MasterCaution-Both-AFDS-PMDG737-800.mfproj` | 17 lamps | 7 |
-| `Annunciator-MasterCaution-Captain-AFDS-PMDG737-800.mfproj` | 11 lamps | 6 |
-
-Each also has the same three **shared** outputs: **night dimming** (`102`) and **lamp test**
-(`103`), both following the main panel's TEST / BRT / DIM lights switch; and **bus
-unpowered** (`107`), so a panel is dark while the bus feeding its lights is, as on the
-aircraft (checked in the virtual cockpit):
-
-| Bus | `ELEC_BusPowered` | Panels |
+| Add-on | Folder | Page |
 |---|---|---|
-| DC BATT BUS | `[2]`, `0x64D8` | master caution (all five), Electrical |
-| DC STANDBY BUS | `[3]`, `0x64D9` | Doors, IRS, ISDU, Air conditioning, both Flight controls |
+| PMDG 737-800 | `profiles/PMDG-737-800/` | [PMDG 737-800](pmdg-737-800.md) |
 
-Both come alive with the battery switch; DC STANDBY also needs the standby power switch in
-AUTO or BAT. `PANEL_BUS` in `tools/make_profiles.py` says which bus each panel follows.
-
-Every FSUIPC read carries a mask as wide as the read (`0xFF` for one byte, `0xFFFFFFFF` for
-four). The Connector ANDs the mask into the value, so the old fixed `0xFF` kept only the first
-byte of the AFDS rows' four-byte reads, and their amber states never arrived. Keep the mask
-full width if you edit such a row in the Connector.
+They are generated by `tools/make_profiles.py`, from one table per add-on in
+`tools/profiles/`. Every profile also carries the panel's shared outputs: night dimming
+(`102`) and lamp test (`103`) from the aircraft's lights switch, and **bus unpowered**
+(`107`), so a panel is dark while the bus that feeds its lights is.
 
 **Merge, don't open.** Each file is one config tab, meant to go *into* the project you fly
-with — the one with your B107 config. In the Connector:
+with — the one with the config of your other MobiFlight hardware (here, a Rowsfire B107's).
+In the Connector:
 
-1. Open your project (the B107's).
+1. Open your project.
 2. Click **+** after the last tab → **From existing project**, and pick the panel's file.
    It arrives as a new tab, bound to its board.
-3. Save. If your project is still the old `B107_2.mcc`, the first save writes
-   `B107_2.mfproj` beside it (if one is already there, it asks where to save instead: pick
-   that file and confirm the overwrite, or choose a new name); open that from then on.
+3. Save. If your project is still an old `.mcc`, such as the B107's `B107_2.mcc`, the first
+   save writes `B107_2.mfproj` beside it (if one is already there, it asks where to save
+   instead: pick that file and confirm the overwrite, or choose a new name); open that from
+   then on.
 
-*File → Open* on a panel file would instead **replace** your project: the B107 stops, and the
-panel's first-run checks (battery, IRS switches) then do nothing. Fine for a bench check of
-the panel alone, never while flying.
+*File → Open* on a panel file would instead **replace** your project: the rest of your
+hardware stops, and its first-run checks then do nothing. Fine for a bench check of the panel
+alone, never while flying.
 
 **Updating a merged panel:** delete its old tab first — click the **⋮** at the right end of
 that tab → Remove (right-clicking does nothing; Remove takes effect at once, without asking)
@@ -653,54 +609,14 @@ current one for each panel, and a newly merged tab appears at the right end. Nev
 panel's own file and the Combined file together.
 
 **If your aircraft auto-loads a linked config** (the icon by the aircraft name; off by
-default), the link still points at the old `B107_2.mcc`: loading a flight would reload it
-and drop the panels. With the -800 loaded, link the merged `.mfproj` instead (or unlink).
+default), the link may still point at an old `.mcc` such as `B107_2.mcc`: loading a flight
+would reload it and drop the panels. With the aircraft loaded, link the merged `.mfproj`
+instead (or unlink).
 The log says `Auto loading config for ...` when this happens.
 
-**What the sim PC needs:**
-
-- **FSUIPC7 7.5.6 or later.** The outputs read the PMDG SDK through FSUIPC7 offsets, because
-  those are typed and documented. (HubHop's `L:switch_NN_73X` lamps and click spots also
-  work on the 2024 -800 — the B107 uses them.)
-- **MobiFlight's WASM module**, which the Connector installs. The touch buttons of master
-  caution and the ISDU keys use it, as do the ISDU knobs, its ENT/CLR cue lights and the
-  IRS ILS/GLS lamps — the same route every B107 input takes.
-- **The PMDG's data broadcast.** In `737_Options.ini` of the -800 (package
-  `pmdg-aircraft-738`):
-  - Steam: `%APPDATA%\Microsoft Flight Simulator 2024\WASM\MSFS2024\pmdg-aircraft-738\work\`
-  - Microsoft Store / Game Pass: `%LOCALAPPDATA%\Packages\Microsoft.Limitless_8wekyb3d8bbwe\LocalState\WASM\MSFS2024\pmdg-aircraft-738\work\`
-
-  Load the -800 once (past ready-to-fly) so the file exists, close the sim, and append
-  ```ini
-  [SDK]
-  EnableDataBroadcast=1
-  ```
-  followed by an empty line (PMDG drops the last line otherwise). If the B107's FLT ALT /
-  LAND ALT windows show digits in the -800, it is already on. (FSUIPC's own PDF gives the
-  MSFS 2020 -700's path; the SDK header's `737NG3_Options.ini` is an old name.)
-
-Every offset was taken from FSUIPC's own *Offset Mapping for PMDG 737* table and every event
-number from the PMDG SDK header; the generator re-checks both against those files, and each
-touch button against the firmware's zone table.
-
-**How the touch buttons reach the aircraft.** Master caution, FIRE WARN, six-pack recall and
-the ISDU keys press the aircraft's own click spots (`ROTOR_BRAKE` codes through the WASM
-module — HubHop's codes, and the B107's route). The six-pack is hold-to-recall, like the real
-one: it gets the release too. The doors send PMDG SDK events through FSUIPC7 (*FSUIPC - PMDG
-- Event ID*, left-click parameter); they have no click spot. FSUIPC7 passes custom control
-numbers 69632–84232 through by default, which covers them (83637–83649). The ISDU knobs run
-HubHop's knob code: it reads the knob's position once and steps it to the one you touched —
-tap again if a quick double tap overshoots. `--inputs fsuipc` sends master caution and the
-ISDU keys as PMDG events through FSUIPC7 too, if the click spots ever misbehave.
-
-Two traps if you edit a door binding by hand: **MobiFlight's own PMDG 737 event list is the
-old P3D NGX one**, which numbers the equipment hatch and airstair one lower than the MSFS SDK
-(the editor even labels the EQUIP binding `EVT_DOOR_AIRSTAIR`), and picking an event from that
-list resets the parameter to 0. Don't pick from the list; if you did, restore the event
-number shown in the config's name and the parameter `536870912`.
-
 **Profiles address a board by serial or name, and a panel by its device name**, so both must
-match. A plain run writes the files in `profiles/`: each made out for its panel's board name
+match. A plain run writes the files in `profiles/`, a folder per add-on (`--aircraft` picks
+one): each made out for its panel's board name
 and a placeholder serial, which the Connector binds by name (see *Board names*). For two boards
 on one panel, boards you would rather not rename, or renamed devices, regenerate:
 
@@ -730,8 +646,8 @@ with no panel set up, with another program on its port, or two boards set up as 
 panel, is reported, and the last of those is an error — a profile addresses one board per
 panel. It cannot be combined with `--serial`, `--board` or `--name`.
 
-With `--board` (and with `--scan`) it also writes `Annunciator-Combined-PMDG737-800.mfproj`: all those panels,
-one tab each, so one merge brings in every board. (A plain run deletes an old Combined file,
+With `--board` (and with `--scan`) it also writes `Annunciator-Combined-<add-on>.mfproj` in each
+add-on's folder: all those panels, one tab each, so one merge brings in every board. (A plain run deletes an old Combined file,
 so a stale one can't linger.) A device name mismatch marks the tab's rows with a device
 error and logs `ConfigErrorException_SetCustomDevice`. A tab whose board the Connector cannot
 place — no board of its name or serial connected — reaches nothing: the board's name is the
@@ -751,38 +667,19 @@ row test leaves the panel lit afterwards until Run, a Test Mode start, or the bo
 up 15 minutes. Presses on the touch screen only reach the sim while running (Run), never in
 Test Mode.
 
-**First evening, in order** — each step settles something before the next depends on it:
-
-1. Every board flashed with the current build; Connector 11.2 or later; each board named after
-   its panel (`Annun DOOR` …, see *Board names*), with its device named exactly as in
-   *Installing* step 3.
-2. Merge the panel file into your project; Run. Load the -800 cold and dark: the panel is
-   dark. Battery on: it lights. (If not, look at the *Bus unpowered* row's **Final Value**:
-   it should be 0 with the battery on. Its Raw Value — the PMDG's bus-powered flag — shows
-   the opposite. If Final Value stays 1, the PMDG broadcast is off, see above.)
-3. Lights switch to TEST: every lamp lights; DIM: the lamps dim.
-4. Doors: tap FWD ENTRY — the door opens; tap again — it closes. Tap EQUIP and AIR STAIR
-   (the airstair is an option the -800 may not have). An overwing lamp toggles *both*
-   exits on its side — the SDK has one event per side — so tap only one of a side's two.
-5. Master caution: with a caution lit, tap MASTER CAUTION — it resets; hold a six-pack — all
-   its captions light until you let go.
-6. ISDU: turn an IRS to NAV; tap PPOS on the ISDU — the knob turns and the display shows
-   position; tap HDG STS; tap R then L under SYS DSPL.
-7. Only then trust the rest. What only the sim can settle is listed under *Known gaps*.
-
 **Why the panel is dark — it is almost never a crash:**
 
 - **The tab's rows show a device error**, or the log says
   `ConfigErrorException_SetCustomDevice`: the device name on the board does not match the
   profile, so nothing reaches the panel — dark, and deaf to touches. Fix the name (see
   *Installing* step 3); Stop and Run will not help.
-- **The B107 is dark too:** the Connector stopped (Stop pressed, FSUIPC7 or the sim closed,
+- **Your other MobiFlight hardware is dark too:** the Connector stopped (Stop pressed, FSUIPC7 or the sim closed,
   a USB device plugged in or out — any USB change stops it — or an aircraft auto-load).
   Press Run.
 - **Only the panel is dark, Connector running:** look at the **Final Value** of the tab's
   *Bus unpowered* row (not Raw Value, which is inverted). 1 means the panel's bus is off —
-  DC BATT or DC STANDBY, the row's name says which (battery off, standby power switch OFF,
-  or no PMDG data — see step 2); that is correct. 0 but still dark: a flask
+  the row's name says which, and the aircraft's page what powers it (or the aircraft's
+  data is not arriving, which its page also covers); that is correct. 0 but still dark: a flask
   icon on that row means a row test is still on — click Test on it again; otherwise Stop,
   wait two seconds, Run.
 - **Lit with the battery off, while *Bus unpowered*'s Final Value reads 1:** the board runs
@@ -807,159 +704,8 @@ A few lamps show two colours, because the aircraft uses colour to say how seriou
 `ANNUN_MCS_BOTH_AFDS` and `ANNUN_MCS_L_AFDS` have one so far. A lamp with a single colour treats `3` and `4` as
 `1` and `2`, so a binding cannot break a panel by sending them.
 
-**Door panel** — the 737-800's, lamp IDs 0–12. The two centre columns are four deep; the
-outer columns hold two lamps each, level with the overwing rows. IDs run down each column:
-
-| IDs | Lamps, top to bottom | Where | PMDG (FSUIPC7) |
-|-----|----------------------|-------|----------------|
-| 1–2 | AIR STAIR, EQUIP | left column | `0x657A`, `0x657E` |
-| 3–6 | FWD ENTRY, LEFT FWD OVERWING, LEFT AFT OVERWING, AFT ENTRY | second column | `0x6578`, `0x657B`, `0x657F`, `0x6582` |
-| 7–10 | FWD SERVICE, RIGHT FWD OVERWING, RIGHT AFT OVERWING, AFT SERVICE | third column | `0x6579`, `0x657C`, `0x6580`, `0x6583` |
-| 11–12 | FWD CARGO, AFT CARGO | right column | `0x657D`, `0x6581` |
-| 0 | GRD PWR | apart, bottom left | `0x64AE` |
-
-Lamp 0 lights **blue**: it is an advisory, not a caution, which is what the real aircraft
-does. The other 12 are amber.
-
-**IRS panel** — lamp IDs 0–10: `0` GPS, `1` ILS, `2` GLS, then `3`–`6` for L IRU
-`ALIGN` / `ON DC` / `FAULT` / `DC FAIL` and `7`–`10` for the same on the R IRU. Both
-`ALIGN` lamps light **white**; the rest are amber. Send `2` to `ALIGN` for the 1 Hz blink
-the aircraft uses to ask for present position. On the PMDG, ILS and GLS have no SDK field;
-the profile reads the aircraft's L-vars for them (`L:switch_2461_73X` / `2462`), which exist
-only with the MMR option — without it they stay dark.
-
-**Electrical metering panel** — the AC & DC metering panel from the forward overhead:
-
-| ID | Meaning | PMDG source (FSUIPC7) |
-|----|---------|-----------------------|
-| 0 | BAT DISCHARGE lamp | `0x64A0` |
-| 1 | TR UNIT lamp | `0x64A1` |
-| 2 | ELEC lamp | `0x64A2` |
-| 10 | display top line — 12 characters: DC AMPS, blank, CPS FREQ | string `0x64BC`, 13 bytes |
-| 11 | display bottom line — DC VOLTS, AC AMPS, AC VOLTS | string `0x64C9`, 13 bytes |
-| 12 | DC selector position `0`–`7` (optional) | `0x64A3` |
-| 13 | AC selector position `0`–`6` (optional) | `0x64A4` |
-
-The window is two lines of green 5×7 dot-matrix LEDs, three right-aligned 4-character
-fields per line, drawn from the classic 5×7 LCD font — the one whose `1` has the foot seen
-on the real display. The sim works out what the display shows from the selectors, so the
-panel just mirrors the two text lines, character for column. Nothing on the way trims
-them, so a line that arrives short has lost trailing blanks, and is padded on the right. If the selector positions are sent, the
-panel names them under the lamps; leave them unbound and that row stays empty.
-
-The real panel's **controls** are the DC selector (8 positions), the AC selector (7) and a
-momentary MAINT button. They are not on screen. Wire them as ordinary MobiFlight inputs on
-the board's spare pins: two resistor-ladder rotary switches on the analog pins plus MAINT
-on GPIO 21 fit the board definition as it stands.
-
-On the PMDG the meter data comes through **FSUIPC7** offsets, which MobiFlight reads
-natively: needs FSUIPC 7.5.6 or later and `[SDK] EnableDataBroadcast=1` in
-`737_Options.ini`. On the iFly the display text lives only in iFly's shared-memory SDK, so
-the readout is PMDG-only for now.
-
-**Air conditioning / bleed / pressurisation** — the right-hand column of the forward
-overhead, top to bottom, all amber except where noted:
-
-| IDs | Lamps | PMDG (FSUIPC7) |
-|-----|-------|----------------|
-| 0–2 | ZONE TEMP — CONT CAB, FWD CAB, AFT CAB | `0x6530`–`0x6532` |
-| 3 | DUAL BLEED | `0x6533` |
-| 4–5 | RAM DOOR FULL OPEN L / R (**blue**) | `0x6534`, `0x6535` |
-| 6–8 | left PACK, WING-BODY OVERHEAT, BLEED TRIP OFF | `0x653E`, `0x6540`, `0x6542` |
-| 9–11 | right PACK, WING-BODY OVERHEAT, BLEED TRIP OFF | `0x653F`, `0x6541`, `0x6543` |
-| 12–15 | AUTO FAIL, OFF SCHED DESCENT, ALTN (**green**), MANUAL (**green**) | `0x6544`–`0x6547` |
-
-The light strip keeps the real panel's empty third position, and the bleed stacks flank the
-TRIP RESET button as on the aircraft. Gauges and switches are left out; the B107 already
-has the FLT ALT / LAND ALT windows.
-
-**Flight controls** — nine amber lamps: `0`/`1` FLT CONTROL A/B LOW PRESSURE (`0x645E`,
-`0x645F`); STANDBY HYD `2` LOW QUANTITY, `3` LOW PRESSURE, `4` STBY RUD ON (`0x6461`–`0x6463`);
-`5` FEEL DIFF PRESS, `6` SPEED TRIM FAIL, `7` MACH TRIM FAIL, `8` AUTO SLAT FAIL
-(`0x6464`–`0x6467`). The panel's tenth lamp, YAW DAMPER, is left out — the B107 has it.
-Seven stacked lamps do not fit 240 px, so the unlabelled four-lamp stack stands beside
-STANDBY HYD's three, a row lower, rather than under it.
-
-**Flight controls with the switches** (`ANNUN_FCTL_SW`) — the same nine lamps, and under the two
-LOW PRESSURE lights the FLT CONTROL A and B switches, one column each, as on the aircraft.
-Each is a three-position toggle: message `9` (A) and `10` (B), payload `0` STBY RUD, `1` OFF,
-`2` ON — PMDG's `FCTL_FltControl_Sw[2]` as it is (`0x6457`, `0x6458`), STBY RUD at the bottom
-and ON at the top. Pressing a toggle's **upper half** sends the button `FLT CONTROL A UP` (or
-`B UP`) and steps the switch up one position; the **lower half** sends `DOWN` and steps it
-down. Like every touch button on these panels it moves nothing on the screen: the lever
-follows the sim, so a press the aircraft ignores leaves it where it was.
-
-The profile binds each of the four buttons to one string of three `ROTOR_BRAKE` clicks: the
-switch's guard (`EVT_OH_FCTL_A_GUARD` +79, B +81), the switch (`EVT_OH_FCTL_A_SWITCH` +78, B
-+80; a left click, `01`, steps up, a right click, `02`, steps down), and the guard again, which
-is how a guarded PMDG switch is driven and leaves the guard as it was. The SDK has no field
-for the guard's state, so it is clicked without looking. **These bindings have not been run
-against the aircraft.** The event numbers come from the PMDG SDK's own definitions and the
-click codes from FSUIPC's list of them, but which way a click steps this switch, and whether
-the guard needs the clicks around the switch, were not tried. If a half moves the lever the
-wrong way, swap `CLICK` and `RIGHT_CLICK` in `tools/make_profiles.py`; if the switch does not
-move at all, the guard clicks are the first thing to look at. `--sdk-header` checks the four
-event numbers against your copy of the SDK, like every other binding.
-
-**Master caution** — `0` FIRE WARN (red), `1` MASTER CAUTION, then the six-pack captions row
-by row, left column first:
-
-| Layout | IDs 2–7 | IDs 8–13 |
-|--------|---------|----------|
-| captain (`ANNUN_MCS_L`) | FLT CONT, ELEC, IRS, APU, FUEL, OVHT/DET | |
-| first officer (`ANNUN_MCS_R`) | ANTI-ICE, ENG, HYD, OVERHEAD, DOORS, AIR COND | |
-| both (`ANNUN_MCS_BOTH`) | the captain's | the first officer's |
-
-PMDG: FIRE WARN `0x65A4`/`0x65A5` and MASTER CAUTION `0x65A6`/`0x65A7` (captain/F/O — the
-combined layout uses the captain's), the six-pack captions `0x65A8`–`0x65B3`. FIRE WARN and
-MASTER CAUTION light their whole face with the legend dark, as the real push-lights do; the
-six-pack captions glow on a shared black face. A single side is the real unit's shape — a
-strip across the middle of the screen; the combined layout stacks both six-packs down the
-right.
-
-**Master caution with AFDS** (`ANNUN_MCS_BOTH_AFDS`) — the combined layout with the three
-autoflight P/RST lights added below the warning caps. Lamps `0`–`13` are exactly the
-combined panel's, so a binding made for `ANNUN_MCS_BOTH` lands on the same lamp:
-
-| ID | Lamp | PMDG | Payload |
-|----|------|------|---------|
-| 14 | A/P P/RST | `MAIN_annunAP[0]` `0x65F1`, `MAIN_annunAP_Amber[0]` `0x65F3` | `1` red, `3` amber |
-| 15 | A/T P/RST | `MAIN_annunAT[0]` `0x65F5`, `MAIN_annunAT_Amber[0]` `0x65F7` | `1` red, `3` amber |
-| 16 | FMC P/RST | `MAIN_annunFMC[0]` `0x65F9` | `1` amber |
-
-The generated profile reads each red/amber pair as one four-byte offset and picks the
-colour in the transformation, red winning when both are set — the warning outranks the
-caution, as on the aircraft. The three lights are also touch buttons (`AFDS AP`, `AFDS AT`,
-`AFDS FMC`): a press resets the light, as the captain's P/RST pushbuttons do
-(`EVT_DSP_CPT_AP_RESET_SWITCH` 339, `…_AT_…` 340, `…_FMC_…` 341, sent as click spots like
-MASTER CAUTION).
-
-The autoflight lights sit well below the warning caps because they are separate units on
-the aircraft — the caps are in the glareshield panel, the P/RST lights under the MCP.
-
-**Master caution, captain's side, with AFDS** (`ANNUN_MCS_L_AFDS`) — the captain's unit with
-the same three P/RST lights below its warning caps, for a cockpit with a separate first
-officer's panel. Lamps `0`–`7` are exactly the captain's panel's, so a binding made for
-`ANNUN_MCS_L` lands on the same lamp; the autoflight lights follow at `8` A/P, `9` A/T and
-`10` FMC, read and coloured exactly as above. The six-pack keeps a single side's shape, level
-with the caps. Its touch buttons are the captain's (`FIRE WARN L`, `MASTER CAUTION L`,
-`RECALL L`) and the same three P/RST resets, `AFDS AP`, `AFDS AT`, `AFDS FMC`.
-
-**IRS display unit** — the two segmented displays of the aft overhead's ISDU, its knobs and
-keypad:
-
-| ID | Meaning | PMDG |
-|----|---------|------|
-| 0 | left display — up to 6 characters | string `0x642E`, 7 bytes |
-| 1 | right display — up to 7 characters | string `0x6435`, 8 bytes |
-| 2 | degree / decimal / minute dots: `0` dark, `1` lit | `0x643D` |
-| 3 | DSPL SEL: `0` TEST, `1` TK/GS, `2` PPOS, `3` WIND, `4` HDG/STS | `0x6420` |
-| 4 | SYS DSPL: `0` L, `1` R | `0x6421` |
-| 5 / 6 | ENT / CLR cue lights: `0` dark, anything else lit | `L:switch_242_73X` / `L:switch_245_73X` |
-
-Characters go into the cells from the left, as the PMDG fills its own virtual display (a
-3-digit heading occupies the first three cells). The first cell of each display can show
-N/S and E/W; the rest are 7-segment digits. The dots are one flag, as the PMDG has it.
+The lamps and readouts of each panel, with what its profile binds them to, are on its
+aircraft's page. What every panel shares:
 
 **Shared by every panel**, so a panel is more than lamps:
 
@@ -972,7 +718,7 @@ N/S and E/W; the rest are 7-segment digits. The dots are one flag, as the PMDG h
 | 104 | run the self test |
 | 105 | **bus power** — `0` dark, `1` lit. For binding a bus *voltage* directly (≥ 0.5 counts as powered) |
 | 106 | touch calibration — `1` runs it (touch panels; a bench step, not something to bind) |
-| 107 | **bus unpowered** — `1` dark, `0` lit: 105 inverted. What the profiles bind (DC BATT BUS `0x64D8` or DC STANDBY BUS `0x64D9` by panel, `if($=0,1,0)`), because Test Mode and the end of every test send `0`, and `0` must not darken the panel (a row's own Test sends `1`: dark) |
+| 107 | **bus unpowered** — `1` dark, `0` lit: 105 inverted. What the profiles bind (the bus that feeds the panel's lights, as `if($=0,1,0)`; each aircraft's page says which), because Test Mode and the end of every test send `0`, and `0` must not darken the panel (a row's own Test sends `1`: dark) |
 
 MobiFlight's own reserved IDs are handled too: `-1` (Stop pressed / Connector shutting
 down) and `-2` (power saving) both turn the panel dark. Stop also forgets the bus state, so a
@@ -1012,21 +758,11 @@ Nothing else ends it:
 ### The demo
 
 Tap **DEMO** on the splash, or on *No panel configured*, and the board plays a scene on each
-of the twelve panels in turn, round and round, with no Connector and no sim. It is for showing
+of the panels in turn, round and round, with no Connector and no sim. It is for showing
 the panels to people, for photos and video, and for checking a freshly flashed board. Any
 board can play it, whatever panel it is configured as.
 
-| Panel | Scene |
-|---|---|
-| Doors | a turnaround: ground power on; the entry, cargo and service doors open one by one round the airframe, then close for pushback; ground power off |
-| IRS | alignment: ON DC during each IRU's battery test, ALIGN, ALIGN flashing for a present position, steady once one is entered, then out (NAV) |
-| ISDU | that present position keyed in, as the FCOM has it: DSPL SEL to PPOS, N 4 7 3 2 4, ENT; W 1 2 2 1 2 3, ENT; then HDG/STS, left and right |
-| Electrical | on the battery (BAT DISCHARGE); ground power shown, then switched on, the TRs at 28 V; the APU generator coming up to 115 V and 400 Hz and taking the load |
-| Flight controls | both LOW PRESSURE on a cold aircraft, out as the B and A pumps come on; then the standby-rudder check, each switch in turn (STBY RUD ON) |
-| Flight controls with switches | the same, and then the check done by hand: the A toggle's lower half pressed twice steps its lever to OFF and then STBY RUD (STBY RUD ON lights), the upper half twice steps it back to ON, and the same for B |
-| Air conditioning | ram doors full open on the ground; DUAL BLEED at engine start; ram doors closing after takeoff; a pressure controller failure (AUTO FAIL, ALTN) and ALTN selected |
-| Master caution (each) | a caution and its reset, a recall, the fault back and cleared, then the fire test and its bell cutout |
-| Master caution with AFDS | autopilot and autothrottle disconnects (A/P, A/T flashing red), an A/T airspeed error (flashing amber), an FMC alert, then a caution |
+Each aircraft's page lists the scene its panels play.
 
 Each scene runs 23–33 seconds, about four and a half minutes a loop. The buttons a scene
 uses are pressed on screen, the cap going in as under a finger; touch works too, and
@@ -1151,14 +887,9 @@ own, richer show, and needs no Connector at all.
 ## Bench testing without the Connector
 
 The Connector is Windows-only, so `tools/mfsim.py` speaks the same serial protocol from any
-machine. It needs pyserial, which PlatformIO's own interpreter already has:
-
-```sh
 PY=~/.platformio/penv/bin/python
 $PY tools/mfsim.py info           # identify the board, its device and names; check them against the JSON
-$PY tools/mfsim.py setup door     # upload + activate a config: door, irs, elec, air, fctl,
-                                  #   fctl_sw, isdu, mcs_l, mcs_r, mcs_both, mcs_both_afds,
-                                  #   mcs_l_afds
+$PY tools/mfsim.py setup door     # upload + activate a config: any panel key in tools/panels.py
 $PY tools/mfsim.py demo door      # walk through a few states over MobiFlight messages
 $PY tools/mfsim.py lamp 3 1       # one lamp: id, then 0 off / 1 on / 2 blink
 $PY tools/mfsim.py send 102 1     # any message ID -- here, night dimming
@@ -1181,67 +912,15 @@ command to see the raw traffic.
 
 ## Where the look comes from
 
-The two panels were designed as 320×240 mockups in Claude Design
-(`Door Annunciator Panel.dc.html`, `IRS Annunciator Panel.dc.html`). The colour table in
-`Theme.cpp` is taken verbatim from the `lamp()` helper both mockups share, and the geometry
-constants at the top of each panel `.cpp` are derived from their flex layouts.
-
-The door panel departs from its mockup too. The mockup was drawn from a 737-900ER panel —
-mid exits, and outer columns staggered half a row around them — with GRD POWER AVAILABLE
-in an empty cell. The panel now follows the **737-800**: no mid exits, an AIR STAIR lamp,
-~2:1 lenses on a plain grid, and `GRD PWR` — not a door, it lives on the electrical panel —
-standing apart at the bottom.
-
-### Buttons that look like buttons
-
-The glareshield lights are not flat windows: they are things you press, and they are drawn
-that way. `reliefFace()` in `PanelGfx.cpp` gives a rectangle a face lighter at the top than
-the bottom, a light edge along the top and left and a dark one along the bottom and right,
-as if lit from above — and turns all of that over when the shape is meant to be sunken. It
-is deliberately shallow. A cap is 72px at 320 and 104px at 480 on a nearly black panel;
-anything stronger reads as a cartoon rather than as moulded plastic. The edge is a pixel on
-the small screen and two on the large one, so the relief looks the same size in the hand.
-
-What is raised and what is sunken follows the aircraft, and the distinction matters:
-
-- **FIRE WARN and MASTER CAUTION** are individual moulded caps. Each stands proud and goes
-  in on its own when pressed.
-- **A six-pack is not six buttons.** It is one pressable assembly with six lit windows
-  behind a common faceplate. So the *plate* stands proud and shows the press, and the six
-  lights are sunken into it. Pressing anywhere on it puts the whole assembly in, which is
-  what recalling does on the aircraft.
-
-A press travels the ordinary path: `TouchZones` resolves the zone and asks the panel for
-feedback through the hook it already had, and `LampPanel` answers by drawing what the zone
-covers as pushed in rather than by ringing it. A zone covering no lamp at all — the ISDU's
-knob legends — still gets the ring. Which lamps a zone presses is worked out from the
-rectangles, so a zone drawn over a lamp depresses it with no second table to keep in step.
-
-`tools/preview` can show this without hardware: the `press` scene plants a synthetic finger
-and the press then runs through the real touch path, so what you see is what the board
-draws.
-
-The IRS panel deliberately departs from its mockup. The mockup drew each IRU as a column
-of four full-width bars; the panel now follows the real 737 IRS Mode Select Unit instead —
-every lamp the same ~2.7:1 lens, and each IRU's four lamps in a 2×2 block (`ALIGN | ON DC`
-over `FAULT | DC FAIL`), matching the reference photo and the physical knobs below it.
-
-Two things the mockups do in CSS that a TFT cannot, and how they are approximated:
-
-- **`box-shadow` halo** around a lit lamp → a 1px inner rim blended between the lamp's
-  foreground and background.
-- **`text-shadow` glow** on a lit legend → the glyph drawn in a dim copy offset 1px in four
-  directions, with the bright glyph on top.
-
-Unlit legends stay *faintly readable* rather than going fully black. That is deliberate and
-matches both the mockups and the real panel.
+Each aircraft's page says where its panels' look comes from: the reference pictures, and
+where a panel departs from the real one on purpose.
 
 ## Sim side
 
 The Connector and MSFS2024 run together on a Windows PC; the board plugs into that machine
 over USB. Nothing in the firmware is sim-specific — it only reacts to the message IDs
-above. Which sim variables drive which lamp lives in the MobiFlight profile; the ones in
-`profiles/` target the PMDG 737-800.
+above. Which sim variables drive which lamp lives in the MobiFlight profile, one folder of
+them per add-on in `profiles/`.
 
 ## Fonts
 
@@ -1278,25 +957,4 @@ no per-glyph offsets — one wrong bitmap length would silently shift every late
 
 ## Known gaps
 
-- **The profiles are untested against the sim.** Formats, offsets, event numbers and names
-  were checked against the Connector's source, FSUIPC's PMDG table and the SDK, but the
-  first real run is on the sim PC — go through *First evening, in order* above before
-  relying on them.
-- **What only the sim can settle** — each with its quickest check:
-  - ZONE TEMP order (`0x6530`–`0x6532` taken as CONT, FWD, AFT CAB): when exactly one lamp
-    is lit in the virtual cockpit, compare. Wrong: swap the offsets in `make_profiles.py`.
-  - FLT CONTROL LOW PRESSURE `[0]` = A: ground power, both electric hydraulic pumps on, FLT
-    CONTROL A to OFF — only A's lamp should light.
-  - The door events toggle (tap twice), and EQUIP / AIR STAIR open the right doors.
-  - The six-pack recall lights while held and clears on release.
-  - The ISDU knobs land on the tapped position (DSPL SEL 0 TEST … 4 HDG/STS, from HubHop),
-    TEST springs back to TK/GS, and SYS DSPL flips both ways.
-  - The ENT/CLR cue L-vars (`L:switch_242_73X` / `245`) light during a position entry.
-  - ALIGN flashing: the SDK flag may hold steady where the virtual cockpit flashes.
-  - The ISDU and electrical displays match the virtual cockpit column for column.
-  - If the click spots misbehave, regenerate with `--inputs fsuipc` and compare.
-- **The ISDU's colour** is a judgement: photos of real units range from cream to orange
-  with the camera's white balance. It is amber leaning yellow; compare with the PMDG's
-  virtual cockpit.
-- **The -800 door layout** is from Fipgauges' PMDG-based -800 panel, with legend wording
-  from photos of real NG panels. A photo of a real -800 panel would settle the details.
+Each aircraft's page lists what is still to be checked against its sim add-on.
