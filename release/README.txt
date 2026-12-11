@@ -1,5 +1,5 @@
-737 Annunciator Panels
-======================
+737 and A320 Annunciator Panels
+===============================
 
 What is in this download
 ------------------------
@@ -8,8 +8,9 @@ What is in this download
                                 into %LOCALAPPDATA%\MobiFlight\MobiFlight Connector\Community
   Start-MobiFlight-E32R32P.bat  Starts the Connector for the 3.2-inch board (not needed for the
                                 3.5-inch one)
-  Source\                       The project's source code, including the profiles and the tool
-                                that makes them for your own board
+  Source\                       The project's source code, including the profiles (one folder
+                                per sim add-on, in Source\profiles) and the tool that makes them
+                                for your own board
   Firmware\                     Full flash images, for flashing a board by hand. Most people
                                 install the firmware from the browser installer instead
   Licenses\, LICENSE,           The licences of this project and of the software in the firmware

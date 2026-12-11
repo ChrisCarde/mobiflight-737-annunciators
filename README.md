@@ -8,6 +8,7 @@ and pressed by touch.
 | Aircraft | Sim add-on | Panels |
 |---|---|---|
 | [Boeing 737-800](docs/pmdg-737-800.md) | PMDG 737-800 | twelve: doors, IRS, electrical metering, air conditioning, flight controls, IRS display unit, master caution |
+| [Airbus A320](docs/fenix-a320.md) | Fenix A320 (beta) | five: both glareshield warning panels, the ECAM control panel, the exterior and interior lighting switches |
 
 <!-- markdownlint-disable MD033 -->
 
@@ -22,7 +23,8 @@ above a Rowsfire B107, and one at each end of a WinCtrl MCP/EFIS for the master 
   the one to buy.
 - **MobiFlight Connector 11.2** or newer, on the PC running the sim.
 - **MSFS 2024 with the aircraft's add-on**, and whatever that add-on needs for its data:
-  for the PMDG 737-800, **FSUIPC7**. Each aircraft's page says.
+  for the PMDG 737-800, **FSUIPC7**; for the Fenix A320, nothing more. Each aircraft's page
+  says.
 - Chrome or Edge, to flash the firmware from the browser. Nothing has to be built.
 
 | | LCDWIKI E32R32P | Caturda C3248W535 — **recommended** |
@@ -74,6 +76,17 @@ profiles, and the 3D-printed mounts.
 Touch is not something the real aircraft does. It is there because pressing a door
 annunciator is quicker than breaking out of FMS mode on the CDU or digging for the EFB.
 
+### Airbus A320
+
+[![The A320 panels](docs/previews/a320/all-panels.png)](docs/fenix-a320.md)
+
+The captain's and first officer's glareshield warning panels, the ECAM control panel, and
+the overhead's EXT LT and INT LT switches. Each button and switch works by touch, as it
+does on the aircraft. Profiles for the **Fenix A320**, as a **beta**: they are not yet
+checked against Fenix V3.
+→ **[The A320 page](docs/fenix-a320.md)**: every panel, board names and profiles, and the
+beta checklist.
+
 ## How it works
 
 This is a [MobiFlight CommunityTemplate](https://github.com/MobiFlight/CommunityTemplate)
@@ -111,7 +124,8 @@ that choice, the version it reports, and the one patch applied to it on every fe
    - **3.5″:** if it isn't listed, hold **BOOT** while plugging it in.
 3. **Prepare the sim** for your aircraft, once. **PMDG 737-800:** turn on PMDG's data
    broadcast and run [FSUIPC7](https://fsuipc.com/) 7.5.6+ whenever you fly — see
-   [Setting up the sim](docs/pmdg-737-800.md#setting-up-the-sim).
+   [Setting up the sim](docs/pmdg-737-800.md#setting-up-the-sim). **Fenix A320:** nothing
+   to do; the Connector's WASM module is all it needs.
 4. **Install the package.** With the Connector closed, copy `Community\Annunciator` from the zip to
    `%LOCALAPPDATA%\MobiFlight\MobiFlight Connector\Community\`.
    - **3.2″:** set your COM port on the `set PORTS=` line of `Start-MobiFlight-E32R32P.bat` and
@@ -125,8 +139,8 @@ that choice, the version it reports, and the one patch applied to it on every fe
 6. **Add the profile.** In your project: **+** (after the last tab) **→ From existing project** →
    the panel's profile from `Source\profiles\<add-on>\` in the zip. Save. (*File → Open* would
    replace your project instead.)
-7. **Test.** Press **Run**, turn the battery on, and set the annunciator lights switch to
-   **TEST**: every lamp should light.
+7. **Test.** Press **Run**, power the aircraft, and set the annunciator lights switch (ANN LT
+   on the A320) to **TEST**: every lamp should light.
 
 The profiles find their board by name. For two boards with the same panel, or your own names,
 generate profiles with `py tools\make_profiles.py --scan` (needs Python 3 and
@@ -139,8 +153,8 @@ screen then stays dark until MobiFlight talks to it.
 
 **Panel stays dark?** Check that **Run** is pressed, the board name matches your aircraft's
 page, and the aircraft's data is reaching the Connector (PMDG: FSUIPC7 running, the data
-broadcast on). Flashing by hand, changing panels and everything else: see the
-[handbook](docs/handbook.md).
+broadcast on; Fenix: step 2 of the A320 page's checklist). Flashing by hand, changing
+panels and everything else: see the [handbook](docs/handbook.md).
 
 ## Building from source
 
@@ -205,9 +219,11 @@ Annunciator/            the firmware
   Splash/                 the boot splash, and the logo bitmaps generated for it
   Demo/                   the splash's DEMO: the player and the scenes
   B737/<Name>Panel/       the Boeing 737-800's panels, one directory each
+  A320/<Name>Panel/       the Airbus A320's, likewise
   fonts/                  DM Sans Bold, embedded, with the metrics the renderer measures by
   Community/              the board and device definitions the Connector reads
-profiles/<add-on>/      ready-made MobiFlight projects, a folder per sim add-on: PMDG-737-800
+profiles/<add-on>/      ready-made MobiFlight projects, a folder per sim add-on: PMDG-737-800,
+                        Fenix-A320
 windows/                the Connector launcher for the 3.2in board
 release/                the README.txt at the top of the release zip
 web/                    the browser installer page (its manifest is written by the build)
@@ -218,6 +234,7 @@ art/                    the splash logo's source image and its licence
 hardware/b737/          3D-printed mounts for the 737 cockpit: STEP and STL, and renders
 docs/handbook.md        everything in detail, for any aircraft
 docs/pmdg-737-800.md    the 737 panels and their PMDG profiles
+docs/fenix-a320.md      the A320 panels, their Fenix profiles and the beta checklist
 docs/previews/<aircraft>/  each aircraft's panel previews; docs/photos/, docs/hardware/ likewise
 .github/workflows/       the release build
 ```

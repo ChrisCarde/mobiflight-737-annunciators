@@ -147,7 +147,7 @@ def write_web_installer(env):
             continue
         builds.append({"chipFamily": build["chipFamily"], "parts": build["parts"]})
     manifest = {
-        "name": "737 Annunciator Panels",
+        "name": "737 and A320 Annunciator Panels",
         "version": firmware_version,
         # Without this the installer erases the whole flash on every install, because the
         # firmware does not speak Improv -- so every update would lose the board's setup.

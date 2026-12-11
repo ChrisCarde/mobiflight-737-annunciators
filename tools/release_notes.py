@@ -37,7 +37,8 @@ FILES_PER_COMMIT = 12
 
 SYSTEM = """\
 You write release notes for a hobby open-source project: firmware and MobiFlight definitions \
-for a flight-simulator door annunciator panel built on ESP32 boards. The readers are sim \
+for flight-simulator cockpit panels -- Boeing 737 and Airbus A320 annunciators, glareshield units \
+and switches -- drawn on ESP32 display boards. The readers are sim \
 builders who flash a board, load the Community folder into MobiFlight Connector and wire up \
 their panel. They are not developers of this project.
 
