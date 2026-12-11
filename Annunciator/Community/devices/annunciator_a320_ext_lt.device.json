@@ -1,0 +1,100 @@
+{
+  "$schema": "./mfdevice.schema.json",
+  "Info": {
+    "Label": "A320 Ext Lights",
+    "Type": "ANNUN_A320_EXT_LT",
+    "Author": "chris",
+    "URL": "https://github.com/ChrisCarde/mobiflight-737-annunciators",
+    "Version": "1.0.0"
+  },
+  "Config": {
+    "Pins": [
+      "Backlight (fixed pin)"
+    ],
+    "I2C": {
+      "Enabled": false,
+      "Addresses": []
+    },
+    "Custom": {
+      "Enabled": true,
+      "Value": "255"
+    }
+  },
+  "MessageTypes": [
+    {
+      "Id": 0,
+      "Label": "STROBE switch",
+      "Description": "$ = 0 OFF, 1 AUTO, 2 ON: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button STROBE UP or STROBE DOWN. Fenix: L:S_OH_EXT_LT_STROBE"
+    },
+    {
+      "Id": 1,
+      "Label": "BEACON switch",
+      "Description": "$ = 0 OFF, 1 ON: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button BEACON UP or BEACON DOWN. Fenix: L:S_OH_EXT_LT_BEACON"
+    },
+    {
+      "Id": 2,
+      "Label": "WING switch",
+      "Description": "$ = 0 OFF, 1 ON: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button WING UP or WING DOWN. Fenix: L:S_OH_EXT_LT_WING"
+    },
+    {
+      "Id": 3,
+      "Label": "NAV & LOGO switch",
+      "Description": "$ = 0 OFF, 1 1, 2 2: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button NAV LOGO UP or NAV LOGO DOWN. Fenix: L:S_OH_EXT_LT_NAV_LOGO"
+    },
+    {
+      "Id": 4,
+      "Label": "RWY TURN OFF switch",
+      "Description": "$ = 0 OFF, 1 ON: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button RWY TURN OFF UP or RWY TURN OFF DOWN. Fenix: L:S_OH_EXT_LT_RWY_TURNOFF"
+    },
+    {
+      "Id": 5,
+      "Label": "LAND L switch",
+      "Description": "$ = 0 RETRACT, 1 OFF, 2 ON: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button LAND L UP or LAND L DOWN. Fenix: L:S_OH_EXT_LT_LANDING_L"
+    },
+    {
+      "Id": 6,
+      "Label": "LAND R switch",
+      "Description": "$ = 0 RETRACT, 1 OFF, 2 ON: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button LAND R UP or LAND R DOWN. Fenix: L:S_OH_EXT_LT_LANDING_R"
+    },
+    {
+      "Id": 7,
+      "Label": "NOSE switch",
+      "Description": "$ = 0 OFF, 1 TAXI, 2 T.O: the switch's position (anything higher shows as the top one). Pressing the upper or lower half of the switch sends the button NOSE UP or NOSE DOWN. Fenix: L:S_OH_EXT_LT_NOSE"
+    },
+    {
+      "Id": 100,
+      "Label": "Set screen rotation",
+      "Description": "$ = 1 normal landscape, 3 rotated 180 degrees"
+    },
+    {
+      "Id": 101,
+      "Label": "Set backlight brightness",
+      "Description": "$ = 16-255, applied while the panel is lit (lower values are raised to 16: turning the panel off is bus power's job). Defaults to 255, or the Additional config value set on the device"
+    },
+    {
+      "Id": 102,
+      "Label": "Night dimming",
+      "Description": "$ = 1 dims the printed names, 0 restores them"
+    },
+    {
+      "Id": 104,
+      "Label": "Run self test",
+      "Description": "$ = 1 cycles the built-in demo states; the next switch message ends it"
+    },
+    {
+      "Id": 105,
+      "Label": "Bus power (panel lit)",
+      "Description": "$ = 0 keeps the panel dark, 1 lets it light. For binding a bus VOLTAGE directly (anything from 0.5 up counts as powered). The profiles use 107 instead, because the Connector's tests send 0 here and darken the panel"
+    },
+    {
+      "Id": 106,
+      "Label": "Touch calibration",
+      "Description": "$ = 1 shows four crosshairs to press in turn, then saves the calibration on the board. A bench step, not something to bind; holding a finger on an empty part of the screen for 6 seconds does the same"
+    },
+    {
+      "Id": 107,
+      "Label": "Bus unpowered (panel dark)",
+      "Description": "$ = 1 keeps the panel dark (the bus that feeds these lights is off), 0 lets it light. The inverse of 105, so that the 0 which Test Mode and the end of every test send leaves the panel lit (a row's own Test sends 1, which shows the dark, unpowered state)."
+    }
+  ]
+}

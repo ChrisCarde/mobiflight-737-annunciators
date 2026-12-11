@@ -1,0 +1,329 @@
+{
+  "Name": "[cda722] Lights-Interior",
+  "ConfigFiles": [
+    {
+      "Label": "[cda722] Lights-Interior",
+      "FileName": null,
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_IN_LT_ICE)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_INT_LT",
+            "CustomName": "A320 Int Lights",
+            "MessageType": 0,
+            "Value": "",
+            "Name": "A320 Int Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Int Lights",
+          "GUID": "93e21d7b-b348-5722-b97c-75568f71d7c4",
+          "Active": true,
+          "Name": "A320 Int Lights - ICE IND switch  [(L:S_OH_IN_LT_ICE)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_INT_LT_DOME)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_INT_LT",
+            "CustomName": "A320 Int Lights",
+            "MessageType": 1,
+            "Value": "",
+            "Name": "A320 Int Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Int Lights",
+          "GUID": "d8aa89f0-5db7-5d49-879b-cd0dfab66eca",
+          "Active": true,
+          "Name": "A320 Int Lights - DOME switch  [(L:S_OH_INT_LT_DOME)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_IN_LT_ANN_LT)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_INT_LT",
+            "CustomName": "A320 Int Lights",
+            "MessageType": 2,
+            "Value": "",
+            "Name": "A320 Int Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Int Lights",
+          "GUID": "1343ae7f-6910-5a8b-970b-96ea2c05acc5",
+          "Active": true,
+          "Name": "A320 Int Lights - ANN LT switch  [(L:S_OH_IN_LT_ANN_LT)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_IN_LT_ICE) 1 + 1 min (>L:S_OH_IN_LT_ICE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "ICE IND UP",
+            "Type": "Button"
+          },
+          "DeviceName": "ICE IND UP",
+          "DeviceType": "Button",
+          "GUID": "74d20e8f-9da9-55d3-b32d-fa562152340e",
+          "Active": true,
+          "Name": "A320 Int Lights - touch ICE IND UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_IN_LT_ICE) 1 - 0 max (>L:S_OH_IN_LT_ICE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "ICE IND DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "ICE IND DOWN",
+          "DeviceType": "Button",
+          "GUID": "e3c5bd65-28ce-5870-acc6-cc7845a83ed2",
+          "Active": true,
+          "Name": "A320 Int Lights - touch ICE IND DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_INT_LT_DOME) 1 + 2 min (>L:S_OH_INT_LT_DOME)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "DOME UP",
+            "Type": "Button"
+          },
+          "DeviceName": "DOME UP",
+          "DeviceType": "Button",
+          "GUID": "78358449-47e8-5da8-b9dc-2fc298e38718",
+          "Active": true,
+          "Name": "A320 Int Lights - touch DOME UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_INT_LT_DOME) 1 - 0 max (>L:S_OH_INT_LT_DOME)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "DOME DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "DOME DOWN",
+          "DeviceType": "Button",
+          "GUID": "b15e7d66-12c2-594c-8ce9-74fa013d06ef",
+          "Active": true,
+          "Name": "A320 Int Lights - touch DOME DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_IN_LT_ANN_LT) 1 + 2 min (>L:S_OH_IN_LT_ANN_LT)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "ANN LT UP",
+            "Type": "Button"
+          },
+          "DeviceName": "ANN LT UP",
+          "DeviceType": "Button",
+          "GUID": "0abf34cf-5544-54d5-b571-7633dcaad6f5",
+          "Active": true,
+          "Name": "A320 Int Lights - touch ANN LT UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_IN_LT_ANN_LT) 1 - 0 max (>L:S_OH_IN_LT_ANN_LT)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "ANN LT DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "ANN LT DOWN",
+          "DeviceType": "Button",
+          "GUID": "ad1d9f29-bc3a-5160-b146-6d754f66b1fa",
+          "Active": true,
+          "Name": "A320 Int Lights - touch ANN LT DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 INT LT",
+            "Serial": "SN-000000000011"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.9"
+}

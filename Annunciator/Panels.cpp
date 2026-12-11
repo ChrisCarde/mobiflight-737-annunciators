@@ -8,6 +8,9 @@
 #include "AirPanel.h"
 #include "FctlPanel.h"
 #include "IsduPanel.h"
+#include "WarnPanel.h"
+#include "EcpPanel.h"
+#include "LightsPanel.h"
 #include <string.h>
 
 namespace Panels
@@ -27,6 +30,11 @@ static const Ops PANELS[] = {
     {CUSTOMDEVICE_TYPE_FCTL, "FLIGHT CONTROLS", "737", FctlPanel::init, LampPanel::stop, LampPanel::clear, LampPanel::set, LampPanel::update},
     {CUSTOMDEVICE_TYPE_FCTL_SW, "FLT CTRL SWITCH", "737", FctlPanel::initSwitches, LampPanel::stop, LampPanel::clear, LampPanel::set, LampPanel::update},
     {CUSTOMDEVICE_TYPE_ISDU, "IRS DISPLAY UNIT", "737", IsduPanel::init, IsduPanel::stop, IsduPanel::clear, IsduPanel::set, IsduPanel::update},
+    {CUSTOMDEVICE_TYPE_A320_WARN_L, "WARNING CAPT", "A320", WarnPanel::initLeft, LampPanel::stop, LampPanel::clear, LampPanel::set, LampPanel::update},
+    {CUSTOMDEVICE_TYPE_A320_WARN_R, "WARNING F/O", "A320", WarnPanel::initRight, LampPanel::stop, LampPanel::clear, LampPanel::set, LampPanel::update},
+    {CUSTOMDEVICE_TYPE_A320_ECP, "ECAM CONTROL", "A320", EcpPanel::init, LampPanel::stop, LampPanel::clear, LampPanel::set, LampPanel::update},
+    {CUSTOMDEVICE_TYPE_A320_EXT_LT, "EXT LIGHTS", "A320", LightsPanel::initExt, LampPanel::stop, LampPanel::clear, LampPanel::set, LampPanel::update},
+    {CUSTOMDEVICE_TYPE_A320_INT_LT, "INT LIGHTS", "A320", LightsPanel::initInt, LampPanel::stop, LampPanel::clear, LampPanel::set, LampPanel::update},
 };
 
 uint8_t count() { return (uint8_t)(sizeof(PANELS) / sizeof(PANELS[0])); }

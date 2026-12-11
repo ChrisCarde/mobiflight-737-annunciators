@@ -1,0 +1,460 @@
+{
+  "Name": "[4e1b5f] Warning-Captain",
+  "ConfigFiles": [
+    {
+      "Label": "[4e1b5f] Warning-Captain",
+      "FileName": null,
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_MIP_MASTER_WARNING_CAPT) (L:I_MIP_MASTER_WARNING_CAPT_L) max",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 0,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "561d1a50-0cd0-5f5e-966b-2a3cde6a5183",
+          "Active": true,
+          "Name": "A320 Warn Capt - MASTER WARN  [(L:I_MIP_MASTER_WARNING_CAPT) (L:I_MIP_MASTER_WARNING_CAPT_L) max]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_MIP_MASTER_CAUTION_CAPT) (L:I_MIP_MASTER_CAUTION_CAPT_L) max",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 1,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "95c60cf9-33fd-585e-b5d2-25c4a2bb917e",
+          "Active": true,
+          "Name": "A320 Warn Capt - MASTER CAUT  [(L:I_MIP_MASTER_CAUTION_CAPT) (L:I_MIP_MASTER_CAUTION_CAPT_L) max]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_MIP_AUTOLAND_CAPT)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 2,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "6645d076-469c-5b70-9456-f315fc787e0c",
+          "Active": true,
+          "Name": "A320 Warn Capt - AUTO LAND  [(L:I_MIP_AUTOLAND_CAPT)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_FC_SIDESTICK_PRIORITY_CAPT_ARROW)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 3,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "3eed4fe7-014b-5890-b446-ccb8394986fb",
+          "Active": true,
+          "Name": "A320 Warn Capt - SIDE STICK PRIORITY arrow  [(L:I_FC_SIDESTICK_PRIORITY_CAPT_ARROW)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_FC_SIDESTICK_PRIORITY_CAPT)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 4,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "173cba44-6126-53e7-881e-d07ddbdf8da2",
+          "Active": true,
+          "Name": "A320 Warn Capt - SIDE STICK PRIORITY CAPT  [(L:I_FC_SIDESTICK_PRIORITY_CAPT)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_IN_LT_ANN_LT) 0 ==",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 102,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "02784e27-0ae1-5609-bcfa-f7125747b7c9",
+          "Active": true,
+          "Name": "A320 Warn Capt - Night dimming (ANN LT at DIM)  [(L:S_OH_IN_LT_ANN_LT) 0 ==]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_IN_LT_ANN_LT) 2 ==",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 103,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "865e33c7-0156-5874-aebb-8d472c72bc9a",
+          "Active": true,
+          "Name": "A320 Warn Capt - Lamp test (ANN LT at TEST)  [(L:S_OH_IN_LT_ANN_LT) 2 ==]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:B_ELEC_BUS_POWER_DC_1) (L:B_ELEC_BUS_POWER_DC_2) max (L:B_ELEC_BUS_POWER_DC_ESS) max 0.5 <",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 0.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_WARN_L",
+            "CustomName": "A320 Warn Capt",
+            "MessageType": 107,
+            "Value": "",
+            "Name": "A320 Warn Capt",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Warn Capt",
+          "GUID": "1e07b3bf-4577-502b-a866-02f91ae103b8",
+          "Active": true,
+          "Name": "A320 Warn Capt - Bus unpowered (DC 1, DC 2 and DC ESS all off)  [(L:B_ELEC_BUS_POWER_DC_1) (L:B_ELEC_BUS_POWER_DC_2) max (L:B_ELEC_BUS_POWER_DC_ESS) max 0.5 <]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_MIP_MASTER_WARNING_CAPT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_MIP_MASTER_WARNING_CAPT)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "MASTER WARN CAPT",
+            "Type": "Button"
+          },
+          "DeviceName": "MASTER WARN CAPT",
+          "DeviceType": "Button",
+          "GUID": "104efe6e-f8b2-58b0-91db-872498267c81",
+          "Active": true,
+          "Name": "A320 Warn Capt - touch MASTER WARN CAPT  [S_MIP_MASTER_WARNING_CAPT, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_MIP_MASTER_CAUTION_CAPT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_MIP_MASTER_CAUTION_CAPT)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "MASTER CAUT CAPT",
+            "Type": "Button"
+          },
+          "DeviceName": "MASTER CAUT CAPT",
+          "DeviceType": "Button",
+          "GUID": "a6a38d07-a67f-5211-bee5-c65cc43757d4",
+          "Active": true,
+          "Name": "A320 Warn Capt - touch MASTER CAUT CAPT  [S_MIP_MASTER_CAUTION_CAPT, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_MIP_AUTOLAND_CAPT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_MIP_AUTOLAND_CAPT)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "AUTO LAND CAPT",
+            "Type": "Button"
+          },
+          "DeviceName": "AUTO LAND CAPT",
+          "DeviceType": "Button",
+          "GUID": "783b8994-4f0e-5f71-aaf8-30f85d16832d",
+          "Active": true,
+          "Name": "A320 Warn Capt - touch AUTO LAND CAPT  [S_MIP_AUTOLAND_CAPT, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_MIP_CHRONO_CAPT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_MIP_CHRONO_CAPT)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "CHRONO CAPT",
+            "Type": "Button"
+          },
+          "DeviceName": "CHRONO CAPT",
+          "DeviceType": "Button",
+          "GUID": "1e30db79-73dc-5535-bad1-962673193117",
+          "Active": true,
+          "Name": "A320 Warn Capt - touch CHRONO CAPT  [S_MIP_CHRONO_CAPT, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 WARN L",
+            "Serial": "SN-00000000000D"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.9"
+}

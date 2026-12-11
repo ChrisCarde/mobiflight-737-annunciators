@@ -9,6 +9,7 @@
 
 inline constexpr GlyphMetric DMSansBold8_glyphs[] = {
     // code    w    h  adv   dX   dY
+    {'&',   6,   7,   6,   0,   7},
     {'(',   3,   9,   3,   0,   8},
     {')',   3,   9,   3,   0,   8},
     {'+',   5,   4,   5,   0,   5},
@@ -56,5 +57,5 @@ inline constexpr GlyphMetric DMSansBold8_glyphs[] = {
 };
 
 inline constexpr FontMetrics DMSansBold8Metrics = {
-    DMSansBold8_glyphs, 44, 8, 2, 7, 7, 2,
+    DMSansBold8_glyphs, 45, 8, 2, 7, 7, 2,
 };

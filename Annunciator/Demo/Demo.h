@@ -46,6 +46,7 @@ namespace Demo
         uint8_t      count;
     };
     extern const SceneSet SCENES_737;
+    extern const SceneSet SCENES_A320;
 
     // Every aircraft's scenes, one after the other, in the order they play.
     uint8_t      sceneCount();

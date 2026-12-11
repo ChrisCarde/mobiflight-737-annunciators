@@ -1,0 +1,844 @@
+{
+  "Name": "[1f5233] Lights-Exterior",
+  "ConfigFiles": [
+    {
+      "Label": "[1f5233] Lights-Exterior",
+      "FileName": null,
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_STROBE)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 0,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "6695e391-4843-5893-a3e6-05514ae01479",
+          "Active": true,
+          "Name": "A320 Ext Lights - STROBE switch  [(L:S_OH_EXT_LT_STROBE)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_BEACON)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 1,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "6c9ceac5-c74a-549d-ad32-a82357db2467",
+          "Active": true,
+          "Name": "A320 Ext Lights - BEACON switch  [(L:S_OH_EXT_LT_BEACON)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_WING)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 2,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "7b8e65b7-ef2b-5725-98dc-6665e8509edf",
+          "Active": true,
+          "Name": "A320 Ext Lights - WING switch  [(L:S_OH_EXT_LT_WING)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_NAV_LOGO)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 3,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "5d8b1ca8-b851-5660-8ab1-5d7d165f86c5",
+          "Active": true,
+          "Name": "A320 Ext Lights - NAV LOGO switch  [(L:S_OH_EXT_LT_NAV_LOGO)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_RWY_TURNOFF)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 4,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "ea2bce38-c800-55cd-bfe8-6a3d744a5e49",
+          "Active": true,
+          "Name": "A320 Ext Lights - RWY TURN OFF switch  [(L:S_OH_EXT_LT_RWY_TURNOFF)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_LANDING_L)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 5,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "87affa3a-7f22-5e74-a1e5-3a9d7abadc9f",
+          "Active": true,
+          "Name": "A320 Ext Lights - LAND L switch  [(L:S_OH_EXT_LT_LANDING_L)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_LANDING_R)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 6,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "29855940-a2c2-51cf-9219-af6b53cd8dc2",
+          "Active": true,
+          "Name": "A320 Ext Lights - LAND R switch  [(L:S_OH_EXT_LT_LANDING_R)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_EXT_LT_NOSE)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_EXT_LT",
+            "CustomName": "A320 Ext Lights",
+            "MessageType": 7,
+            "Value": "",
+            "Name": "A320 Ext Lights",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 Ext Lights",
+          "GUID": "2bd5d51d-d935-5fcb-bec3-60c07663ea94",
+          "Active": true,
+          "Name": "A320 Ext Lights - NOSE switch  [(L:S_OH_EXT_LT_NOSE)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_STROBE) 1 + 2 min (>L:S_OH_EXT_LT_STROBE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "STROBE UP",
+            "Type": "Button"
+          },
+          "DeviceName": "STROBE UP",
+          "DeviceType": "Button",
+          "GUID": "55a15a3e-42ca-5896-a655-580da0176aad",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch STROBE UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_STROBE) 1 - 0 max (>L:S_OH_EXT_LT_STROBE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "STROBE DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "STROBE DOWN",
+          "DeviceType": "Button",
+          "GUID": "9aed64de-b36c-55df-83c9-c3a0f2742cf8",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch STROBE DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_BEACON) 1 + 1 min (>L:S_OH_EXT_LT_BEACON)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "BEACON UP",
+            "Type": "Button"
+          },
+          "DeviceName": "BEACON UP",
+          "DeviceType": "Button",
+          "GUID": "e34b02d3-c97f-5c6f-9b09-68c56bd58e5c",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch BEACON UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_BEACON) 1 - 0 max (>L:S_OH_EXT_LT_BEACON)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "BEACON DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "BEACON DOWN",
+          "DeviceType": "Button",
+          "GUID": "a869d714-163e-575f-a813-7a13fb7858d4",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch BEACON DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_WING) 1 + 1 min (>L:S_OH_EXT_LT_WING)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "WING UP",
+            "Type": "Button"
+          },
+          "DeviceName": "WING UP",
+          "DeviceType": "Button",
+          "GUID": "34e32a82-7c21-5b0d-832a-cc68aba07987",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch WING UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_WING) 1 - 0 max (>L:S_OH_EXT_LT_WING)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "WING DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "WING DOWN",
+          "DeviceType": "Button",
+          "GUID": "b44344bc-cbb0-547e-a2da-67aadaab8f1d",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch WING DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_NAV_LOGO) 1 + 2 min (>L:S_OH_EXT_LT_NAV_LOGO)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "NAV LOGO UP",
+            "Type": "Button"
+          },
+          "DeviceName": "NAV LOGO UP",
+          "DeviceType": "Button",
+          "GUID": "165d844d-a16b-58ef-99c0-86f4bd8d676e",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch NAV LOGO UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_NAV_LOGO) 1 - 0 max (>L:S_OH_EXT_LT_NAV_LOGO)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "NAV LOGO DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "NAV LOGO DOWN",
+          "DeviceType": "Button",
+          "GUID": "9c6d97c7-b999-513a-bfad-f85d145db80c",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch NAV LOGO DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_RWY_TURNOFF) 1 + 1 min (>L:S_OH_EXT_LT_RWY_TURNOFF)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "RWY TURN OFF UP",
+            "Type": "Button"
+          },
+          "DeviceName": "RWY TURN OFF UP",
+          "DeviceType": "Button",
+          "GUID": "0ac13e6b-6850-5b32-9b80-d45c178d55a8",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch RWY TURN OFF UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_RWY_TURNOFF) 1 - 0 max (>L:S_OH_EXT_LT_RWY_TURNOFF)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "RWY TURN OFF DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "RWY TURN OFF DOWN",
+          "DeviceType": "Button",
+          "GUID": "264f2394-572f-5207-991f-ae2fa4dd5631",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch RWY TURN OFF DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_LANDING_L) 1 + 2 min (>L:S_OH_EXT_LT_LANDING_L)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "LAND L UP",
+            "Type": "Button"
+          },
+          "DeviceName": "LAND L UP",
+          "DeviceType": "Button",
+          "GUID": "c70450f5-810f-56a5-a44e-6e071f7995a7",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch LAND L UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_LANDING_L) 1 - 0 max (>L:S_OH_EXT_LT_LANDING_L)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "LAND L DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "LAND L DOWN",
+          "DeviceType": "Button",
+          "GUID": "37c98aeb-8adc-51e3-abd5-22d718bce2b7",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch LAND L DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_LANDING_R) 1 + 2 min (>L:S_OH_EXT_LT_LANDING_R)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "LAND R UP",
+            "Type": "Button"
+          },
+          "DeviceName": "LAND R UP",
+          "DeviceType": "Button",
+          "GUID": "b18347c8-f7b7-50aa-927a-8869f563cc87",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch LAND R UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_LANDING_R) 1 - 0 max (>L:S_OH_EXT_LT_LANDING_R)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "LAND R DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "LAND R DOWN",
+          "DeviceType": "Button",
+          "GUID": "e9762015-1c44-5f37-a1ea-10adf41a6dd0",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch LAND R DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_NOSE) 1 + 2 min (>L:S_OH_EXT_LT_NOSE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "NOSE UP",
+            "Type": "Button"
+          },
+          "DeviceName": "NOSE UP",
+          "DeviceType": "Button",
+          "GUID": "1ba9d8f3-e33f-5577-adea-36c7ede59e53",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch NOSE UP  [step up]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "(L:S_OH_EXT_LT_NOSE) 1 - 0 max (>L:S_OH_EXT_LT_NOSE)"
+            },
+            "onRelease": null,
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "NOSE DOWN",
+            "Type": "Button"
+          },
+          "DeviceName": "NOSE DOWN",
+          "DeviceType": "Button",
+          "GUID": "0bff6f20-ff2d-5a4e-aca8-f7d4a1cf64a3",
+          "Active": true,
+          "Name": "A320 Ext Lights - touch NOSE DOWN  [step down]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 EXT LT",
+            "Serial": "SN-000000000010"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.9"
+}

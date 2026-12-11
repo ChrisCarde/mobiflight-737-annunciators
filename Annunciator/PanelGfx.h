@@ -138,9 +138,11 @@ namespace PanelGfx
                             uint8_t positions, uint8_t pos, ToggleHandle handle, bool namesBeside,
                             int8_t half, bool dim, PanelFont &loaded);
 
-    /* Its geometry, so a panel can check that its names fit. The well is a fixed share of
-       the width and sits at the left, leaving the rest for the names beside it; everything
-       else is spaced from FONT_TINY's cap height. */
+    /* Its geometry, so a panel can lay a row out and check that its names fit. The well is
+       a fixed share of the width and sits at the left, leaving the rest for the names beside
+       it; everything else is spaced from FONT_TINY's cap height. It is laid out from the
+       bottom of the sprite up -- the bottom name, the well, the top name, the title -- so the
+       wells of a row line up when their toggles' bottoms do, whatever their heights. */
     constexpr int16_t abToggleMargin(int16_t w) { return (int16_t)(w / 24 > 2 ? w / 24 : 2); }
     constexpr int16_t abWellR(int16_t w) { return (int16_t)(w * 27 / 100); }
     constexpr int16_t abHandleExt(int16_t w) { return (int16_t)(abWellR(w) / 4); } // past the rim
@@ -149,13 +151,17 @@ namespace PanelGfx
     {
         return (int16_t)(abWellX(w) + abWellR(w) + 2 + abWellR(w) / 5);
     }
-    // The height a toggle `w` wide needs, with two lines of title: every A320 toggle is
-    // laid out as if it had two, so the wells of a row line up whatever their titles.
+    // The height a toggle `w` wide needs for a title of `titleLines` lines; and, from the
+    // toggle's bottom, where the well's centre is.
     constexpr int16_t abToggleGap() { return (int16_t)(fontOf(FONT_TINY).capHeight / 2 > 2 ? fontOf(FONT_TINY).capHeight / 2 : 2); }
-    constexpr int16_t abToggleMinH(int16_t w)
+    constexpr int16_t abToggleMinH(int16_t w, int16_t titleLines)
     {
-        return (int16_t)(2 * abToggleMargin(w) + 4 * fontOf(FONT_TINY).capHeight + 4 * abToggleGap() +
-                         2 * abHandleExt(w) + 2 * abWellR(w));
+        return (int16_t)(2 * abToggleMargin(w) + (2 + titleLines) * fontOf(FONT_TINY).capHeight +
+                         (2 + titleLines) * abToggleGap() + 2 * abHandleExt(w) + 2 * abWellR(w));
+    }
+    constexpr int16_t abWellUp(int16_t w)
+    {
+        return (int16_t)(abToggleMargin(w) + fontOf(FONT_TINY).capHeight + abToggleGap() + abHandleExt(w) + abWellR(w));
     }
 
     /* A plate: the face a group of lights is set into, drawn straight to the screen.

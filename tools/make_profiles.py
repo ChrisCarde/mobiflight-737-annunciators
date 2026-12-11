@@ -50,13 +50,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from profiles import mfproj, pmdg_737_800  # noqa: E402
+from profiles import mfproj, pmdg_737_800, fenix_a320  # noqa: E402
 from profiles.mfproj import BOARD_NAME, name_problem, split_board, parse_pairs  # noqa: E402
 
 # Every add-on, by the name --aircraft takes, in the order their panels' placeholder serials
 # run: a new add-on goes last, so the profiles already published keep theirs.
 ADDONS = {
     "pmdg-737-800": pmdg_737_800,
+    "fenix-a320": fenix_a320,
 }
 
 # panel -> its add-on, over every add-on. Panel keys are unique across add-ons.

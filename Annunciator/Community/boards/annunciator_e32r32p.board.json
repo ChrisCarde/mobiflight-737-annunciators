@@ -36,7 +36,12 @@
       "ANNUN_AIR",
       "ANNUN_FCTL",
       "ANNUN_FCTL_SW",
-      "ANNUN_ISDU"
+      "ANNUN_ISDU",
+      "ANNUN_A320_WARN_L",
+      "ANNUN_A320_WARN_R",
+      "ANNUN_A320_ECP",
+      "ANNUN_A320_EXT_LT",
+      "ANNUN_A320_INT_LT"
     ],
     "Community": {
       "Project": "Annunciator",

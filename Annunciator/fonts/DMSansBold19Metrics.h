@@ -9,6 +9,7 @@
 
 inline constexpr GlyphMetric DMSansBold19_glyphs[] = {
     // code    w    h  adv   dX   dY
+    {'&',  14,  13,  15,   0,  13},
     {'(',   8,  18,   8,   0,  15},
     {')',   7,  18,   8,   0,  15},
     {'+',  11,   8,  11,   0,  10},
@@ -56,5 +57,5 @@ inline constexpr GlyphMetric DMSansBold19_glyphs[] = {
 };
 
 inline constexpr FontMetrics DMSansBold19Metrics = {
-    DMSansBold19_glyphs, 44, 19, 5, 13, 13, 4,
+    DMSansBold19_glyphs, 45, 19, 5, 13, 13, 4,
 };

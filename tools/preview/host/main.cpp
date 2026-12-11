@@ -36,6 +36,9 @@
 #include "AirPanel.h"
 #include "FctlPanel.h"
 #include "IsduPanel.h"
+#include "WarnPanel.h"
+#include "EcpPanel.h"
+#include "LightsPanel.h"
 #include "Splash.h"
 #include "Demo.h"
 #include "TouchZones.h"
@@ -59,7 +62,7 @@ struct PanelOps {
     uint8_t lampCount; // 0 for panels that are not a lamp table
 };
 
-// The same twelve panels as Panels.cpp's table, in the same order.
+// The same seventeen panels as Panels.cpp's table, in the same order.
 const PanelOps PANELS[] = {
     {"door", DoorPanel::init, LampPanel::clear, LampPanel::set, LampPanel::update, DoorPanel::LAMP_COUNT},
     {"irs", IrsPanel::init, IrsPanel::clear, IrsPanel::set, IrsPanel::update, 11},
@@ -73,6 +76,11 @@ const PanelOps PANELS[] = {
     {"fctl", FctlPanel::init, LampPanel::clear, LampPanel::set, LampPanel::update, 9},
     {"fctl_sw", FctlPanel::initSwitches, LampPanel::clear, LampPanel::set, LampPanel::update, 9},
     {"isdu", IsduPanel::init, IsduPanel::clear, IsduPanel::set, IsduPanel::update, 0},
+    {"a320_warn_l", WarnPanel::initLeft, LampPanel::clear, LampPanel::set, LampPanel::update, WarnPanel::LAMP_COUNT},
+    {"a320_warn_r", WarnPanel::initRight, LampPanel::clear, LampPanel::set, LampPanel::update, WarnPanel::LAMP_COUNT},
+    {"a320_ecp", EcpPanel::init, LampPanel::clear, LampPanel::set, LampPanel::update, EcpPanel::LAMP_COUNT},
+    {"a320_ext_lt", LightsPanel::initExt, LampPanel::clear, LampPanel::set, LampPanel::update, 0},
+    {"a320_int_lt", LightsPanel::initInt, LampPanel::clear, LampPanel::set, LampPanel::update, 0},
 };
 
 void send(const PanelOps &p, int16_t id, const char *value)
@@ -107,6 +115,16 @@ void demoPanel(const PanelOps &p)
     if (n == "fctl_sw") {
         send(p, 9, "0");  // the A switch at STBY RUD, so the lever is off its rest position
         send(p, 10, "2"); // and B ON
+    }
+    // The A320's switches, in every position their handles can show: up, down and, on a
+    // three-position one, the middle.
+    if (n == "a320_ext_lt") {
+        const char *pos[LightsPanel::EXT_TOGGLES] = {"2", "1", "0", "1", "0", "1", "2", "1"};
+        for (uint8_t i = 0; i < LightsPanel::EXT_TOGGLES; ++i) send(p, i, pos[i]);
+    }
+    if (n == "a320_int_lt") {
+        const char *pos[LightsPanel::INT_TOGGLES] = {"1", "1", "2"};
+        for (uint8_t i = 0; i < LightsPanel::INT_TOGGLES; ++i) send(p, i, pos[i]);
     }
     if (n == "elec") {
         send(p, ElecPanel::MSG_LINE_TOP, "  28   400  ");

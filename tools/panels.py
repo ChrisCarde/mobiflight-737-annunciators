@@ -39,11 +39,17 @@ PANELS = [
     Panel("fctl", "b737", "annunciator_fctl", "Annun FCTL", 9),
     Panel("fctl_sw", "b737", "annunciator_fctl_sw", "Annun FCTL SW", 9),
     Panel("isdu", "b737", "annunciator_isdu", "Annun ISDU", 0),
+    Panel("a320_warn_l", "a320", "annunciator_a320_warn_l", "A320 WARN L", 5),
+    Panel("a320_warn_r", "a320", "annunciator_a320_warn_r", "A320 WARN R", 5),
+    Panel("a320_ecp", "a320", "annunciator_a320_ecp", "A320 ECP", 14),
+    Panel("a320_ext_lt", "a320", "annunciator_a320_ext_lt", "A320 EXT LT", 0),
+    Panel("a320_int_lt", "a320", "annunciator_a320_int_lt", "A320 INT LT", 0),
 ]
 
 # The order the board's DEMO plays them in (Annunciator/<aircraft>/<aircraft>Scenes.cpp).
 DEMO_ORDER = ["door", "irs", "isdu", "elec", "fctl", "fctl_sw", "air",
-              "mcs_l", "mcs_r", "mcs_both", "mcs_both_afds", "mcs_l_afds"]
+              "mcs_l", "mcs_r", "mcs_both", "mcs_both_afds", "mcs_l_afds",
+              "a320_warn_l", "a320_warn_r", "a320_ecp", "a320_ext_lt", "a320_int_lt"]
 
 BY_KEY = {p.key: p for p in PANELS}
 KEYS = [p.key for p in PANELS]

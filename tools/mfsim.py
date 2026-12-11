@@ -587,6 +587,48 @@ DEMOS = {
         ("cautions: A/P and A/T amber, FMC", {8: 3, 9: 3, 10: 1}),
         ("recall: every caption", {i: 1 for i in range(1, 8)}),
     ],
+    # The A320. Glareshield: 0 MASTER WARN, 1 MASTER CAUT, 2 AUTO LAND, 3 the priority arrow,
+    # 4 CAPT or F/O.
+    "a320_warn_l": [
+        ("all clear", {}),
+        ("caution: MASTER CAUT", {1: 1}),
+        ("warning: MASTER WARN, flashing", {0: 2}),
+        ("first officer has priority: red arrow", {3: 1}),
+        ("captain has priority: CAPT", {4: 1}),
+        ("autoland warning: AUTO LAND, flashing", {2: 2}),
+    ],
+    "a320_warn_r": [
+        ("all clear", {}),
+        ("caution: MASTER CAUT", {1: 1}),
+        ("warning: MASTER WARN, flashing", {0: 2}),
+        ("captain has priority: red arrow", {3: 1}),
+        ("first officer has priority: F/O", {4: 1}),
+        ("autoland warning: AUTO LAND, flashing", {2: 2}),
+    ],
+    # 0-10 the page keys ENG to F/CTL, 11 STS, 12/13 CLR left and right.
+    "a320_ecp": [
+        ("nothing selected", {}),
+        ("DOOR page", {8: 1}),
+        ("caution: both CLRs, BLEED page", {1: 1, 12: 1, 13: 1}),
+        ("status page: STS, both CLRs", {11: 1, 12: 1, 13: 1}),
+        ("every light", {i: 1 for i in range(14)}),
+    ],
+    # Switch positions, 0 the bottom: STROBE, BEACON, WING, NAV & LOGO, RWY TURN OFF, LAND L,
+    # LAND R, NOSE.
+    "a320_ext_lt": [
+        ("cold and dark", {i: 0 for i in range(8)}),
+        ("pushback: BEACON, NAV 1", {0: 0, 1: 1, 2: 0, 3: 1, 4: 0, 5: 0, 6: 0, 7: 0}),
+        ("taxi: STROBE AUTO, RWY TURN OFF, LAND OFF, NOSE TAXI", {0: 1, 1: 1, 2: 0, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}),
+        ("take-off: STROBE ON, LAND ON, NOSE T.O", {0: 2, 1: 1, 2: 0, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2}),
+        ("cruise: landing lights retracted, WING on", {0: 2, 1: 1, 2: 1, 3: 1, 4: 0, 5: 0, 6: 0, 7: 0}),
+    ],
+    # ICE IND & STBY COMPASS, DOME, ANN LT.
+    "a320_int_lt": [
+        ("day: dome off, ANN LT BRT", {0: 0, 1: 0, 2: 1}),
+        ("cockpit preparation: dome BRT", {0: 0, 1: 2, 2: 1}),
+        ("annunciator test: ANN LT TEST", {0: 0, 1: 2, 2: 2}),
+        ("night: dome off, ANN LT DIM, ice light on", {0: 1, 1: 0, 2: 0}),
+    ],
 }
 
 

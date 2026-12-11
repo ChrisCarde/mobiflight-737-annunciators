@@ -90,7 +90,9 @@ static uint32_t airbusLit(LampMode colour, bool dim)
 
 static LampStyle airbus(LampKind kind, LampMode colour, bool lit, bool dim)
 {
-    const uint32_t unlit = blend(0xFFFFFF, AirbusCap, 34);
+    // Unlit, a legend is grey on the black cap, readable as it is in the pictures, but far
+    // from a lit one.
+    const uint32_t unlit = blend(0xFFFFFF, AirbusCap, 58);
     LampStyle      st{AirbusCap, lit ? airbusLit(colour, dim) : unlit, AirbusCap, lit, lit && !dim, kind};
     st.face = AirbusFace;
     switch (kind) {

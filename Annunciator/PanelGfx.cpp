@@ -750,13 +750,12 @@ void renderAirbusToggle(Gfx::Canvas &spr, const char *title, const char *const n
     }
 
     // Laid out from the bottom up -- the bottom name, the well, the top name, the title --
-    // with the block of a two-line title centred in the height, so the wells of a row line up.
+    // so the wells of a row line up when the toggles' bottoms do (abWellUp()).
     const FontMetrics &fm  = fontOf(FONT_TINY);
     const int16_t      cap = fm.capHeight, gap = abToggleGap();
     const int16_t      R   = abWellR(w), ext = abHandleExt(w), cx = abWellX(w);
-    const int16_t      pad = (int16_t)((h - abToggleMinH(w)) / 2 + abToggleMargin(w));
-    const int16_t      bottomBase = (int16_t)(h - pad);
-    const int16_t      cy         = (int16_t)(bottomBase - cap - gap - ext - R);
+    const int16_t      bottomBase = (int16_t)(h - abToggleMargin(w));
+    const int16_t      cy         = (int16_t)(h - abWellUp(w));
     const int16_t      topBase    = (int16_t)(cy - R - ext - gap);
     const int16_t      titleBase  = (int16_t)(topBase - cap - gap);
     const int16_t      besideX    = abBesideX(w);
@@ -875,6 +874,12 @@ void drawPlate(int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius,
                uint32_t fill, uint32_t edge, bool raised, bool pressed)
 {
     if (!s_ready) return;
+    if (min<int16_t>(w, h) <= 3) {
+        // Too thin to have corners: a printed line, like the A320's bracket over LAND L and R.
+        s_tft.fillRect(x, y, w, h, Theme::to565(fill));
+        s_dirty = true;
+        return;
+    }
     if (2 * radius >= min<int16_t>(w, h)) {
         // Round: a cap in a metal ring. It is the cap that goes in, the ring stays.
         const int16_t  r   = (int16_t)(min<int16_t>(w, h) / 2), cx = (int16_t)(x + w / 2), cy = (int16_t)(y + h / 2);

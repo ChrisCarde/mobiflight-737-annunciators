@@ -13,7 +13,7 @@ namespace Demo
 
 namespace
 {
-const SceneSet *const SETS[] = {&SCENES_737};
+const SceneSet *const SETS[] = {&SCENES_737, &SCENES_A320};
 
 const Panels::Ops *s_ops      = nullptr; // the panel playing
 uint8_t            s_scene    = 0;

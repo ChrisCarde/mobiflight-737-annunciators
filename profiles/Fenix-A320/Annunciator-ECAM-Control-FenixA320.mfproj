@@ -1,0 +1,1297 @@
+{
+  "Name": "[e5b49e] ECAM-Control",
+  "ConfigFiles": [
+    {
+      "Label": "[e5b49e] ECAM-Control",
+      "FileName": null,
+      "ReferenceOnly": false,
+      "EmbedContent": true,
+      "ConfigItems": [
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_ENGINE)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 0,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "86f5a71f-a621-5681-9af5-46c50bf4a97f",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - ENGINE  [(L:I_ECAM_ENGINE)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_BLEED)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 1,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "9d3aa262-aefb-503b-8c01-b59877645082",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - BLEED  [(L:I_ECAM_BLEED)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_CAB_PRESS)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 2,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "8c7be2a3-31ff-5bcb-a30b-e54a865668ea",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - CAB PRESS  [(L:I_ECAM_CAB_PRESS)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_ELEC)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 3,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "9fc9fb0b-de8d-51ef-818e-5f53e1e77557",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - ELEC  [(L:I_ECAM_ELEC)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_HYD)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 4,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "2086e78c-2c8f-57aa-bbec-71f7bb2cf7b6",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - HYD  [(L:I_ECAM_HYD)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_FUEL)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 5,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "ead736aa-0773-5291-aa03-b658c352f487",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - FUEL  [(L:I_ECAM_FUEL)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_APU)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 6,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "3dd1ef00-7f67-55f4-9874-4348657dad8d",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - APU  [(L:I_ECAM_APU)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_COND)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 7,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "057a78c8-73f2-586f-98f9-039edeaf2c15",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - COND  [(L:I_ECAM_COND)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_DOOR)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 8,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "822ac1df-8ce5-5ba9-af84-de7fae998d35",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - DOOR  [(L:I_ECAM_DOOR)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_WHEEL)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 9,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "f4802da4-d497-50ea-a593-9fd25d4376e5",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - WHEEL  [(L:I_ECAM_WHEEL)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_FCTL)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 10,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "c346f8c9-ed0d-5029-8846-01ab064df02b",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - FCTL  [(L:I_ECAM_FCTL)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_STATUS)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 11,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "2dab0444-129d-5e32-a413-5edfb91beb76",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - STATUS  [(L:I_ECAM_STATUS)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_CLR_LEFT)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 12,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "3e4f6930-20ab-5ae4-93bc-03b9a1a1ed37",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - CLR LEFT  [(L:I_ECAM_CLR_LEFT)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:I_ECAM_CLR_RIGHT)",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 13,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "4c8710a9-b1da-59e0-ad5a-ee504f0edf4e",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - CLR RIGHT  [(L:I_ECAM_CLR_RIGHT)]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_IN_LT_ANN_LT) 0 ==",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 102,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "3bef9dec-b298-5a7f-b20e-adff06c2b456",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - Night dimming (ANN LT at DIM)  [(L:S_OH_IN_LT_ANN_LT) 0 ==]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:S_OH_IN_LT_ANN_LT) 2 ==",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 1.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 103,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "cc48dea4-3e38-5ee3-b2b1-7cfb33a7c1d3",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - Lamp test (ANN LT at TEST)  [(L:S_OH_IN_LT_ANN_LT) 2 ==]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "Source": {
+            "SimConnectValue": {
+              "UUID": "",
+              "Value": "(L:B_ELEC_BUS_POWER_DC_1) (L:B_ELEC_BUS_POWER_DC_2) max (L:B_ELEC_BUS_POWER_DC_ESS) max 0.5 <",
+              "VarType": 2
+            },
+            "Type": "SimConnectSource"
+          },
+          "TestValue": {
+            "type": 0,
+            "Float64": 0.0,
+            "String": null
+          },
+          "Device": {
+            "CustomType": "ANNUN_A320_ECP",
+            "CustomName": "A320 ECAM Ctl",
+            "MessageType": 107,
+            "Value": "",
+            "Name": "A320 ECAM Ctl",
+            "Type": "CustomDevice"
+          },
+          "DeviceType": "CustomDevice",
+          "DeviceName": "A320 ECAM Ctl",
+          "GUID": "939a2041-8f72-549e-becf-5f88ff161621",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - Bus unpowered (DC 1, DC 2 and DC ESS all off)  [(L:B_ELEC_BUS_POWER_DC_1) (L:B_ELEC_BUS_POWER_DC_2) max (L:B_ELEC_BUS_POWER_DC_ESS) max 0.5 <]",
+          "Type": "OutputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          }
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_TO)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_TO)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "TO CONFIG",
+            "Type": "Button"
+          },
+          "DeviceName": "TO CONFIG",
+          "DeviceType": "Button",
+          "GUID": "c7a2535b-a72c-57e5-ab3f-c404c38ccf2a",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch TO CONFIG  [S_ECAM_TO, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_EMER_CANCEL)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_EMER_CANCEL)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "EMER CANC",
+            "Type": "Button"
+          },
+          "DeviceName": "EMER CANC",
+          "DeviceType": "Button",
+          "GUID": "dcbd525d-822b-5771-8850-6f67bfc88a9d",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch EMER CANC  [S_ECAM_EMER_CANCEL, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_ENGINE)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_ENGINE)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "ENG",
+            "Type": "Button"
+          },
+          "DeviceName": "ENG",
+          "DeviceType": "Button",
+          "GUID": "607814e3-9880-559c-aaaf-1bc9c5fa4ec5",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch ENG  [S_ECAM_ENGINE, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_BLEED)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_BLEED)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "BLEED",
+            "Type": "Button"
+          },
+          "DeviceName": "BLEED",
+          "DeviceType": "Button",
+          "GUID": "f7340892-e979-5d3d-b1a6-46c0a7ffe3cc",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch BLEED  [S_ECAM_BLEED, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_CAB_PRESS)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_CAB_PRESS)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "PRESS",
+            "Type": "Button"
+          },
+          "DeviceName": "PRESS",
+          "DeviceType": "Button",
+          "GUID": "5123aeb2-733f-54cd-b353-ba6284cfb4e3",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch PRESS  [S_ECAM_CAB_PRESS, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_ELEC)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_ELEC)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "ELEC",
+            "Type": "Button"
+          },
+          "DeviceName": "ELEC",
+          "DeviceType": "Button",
+          "GUID": "4ecf65e7-a9aa-5cb3-ae95-d96540bab3fa",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch ELEC  [S_ECAM_ELEC, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_HYD)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_HYD)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "HYD",
+            "Type": "Button"
+          },
+          "DeviceName": "HYD",
+          "DeviceType": "Button",
+          "GUID": "41adcbaa-30f9-5fe8-9f11-5051ca710939",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch HYD  [S_ECAM_HYD, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_FUEL)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_FUEL)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "FUEL",
+            "Type": "Button"
+          },
+          "DeviceName": "FUEL",
+          "DeviceType": "Button",
+          "GUID": "894142ad-451f-52d1-975d-c0b26fbfdbae",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch FUEL  [S_ECAM_FUEL, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_APU)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_APU)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "APU",
+            "Type": "Button"
+          },
+          "DeviceName": "APU",
+          "DeviceType": "Button",
+          "GUID": "c63c5940-7805-59a6-bd25-24080256167d",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch APU  [S_ECAM_APU, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_COND)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_COND)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "COND",
+            "Type": "Button"
+          },
+          "DeviceName": "COND",
+          "DeviceType": "Button",
+          "GUID": "161e1d71-13c0-5465-9247-15a41ba34b37",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch COND  [S_ECAM_COND, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_DOOR)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_DOOR)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "DOOR",
+            "Type": "Button"
+          },
+          "DeviceName": "DOOR",
+          "DeviceType": "Button",
+          "GUID": "6c5817d5-e5c4-5c48-b400-030e6548db4a",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch DOOR  [S_ECAM_DOOR, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_WHEEL)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_WHEEL)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "WHEEL",
+            "Type": "Button"
+          },
+          "DeviceName": "WHEEL",
+          "DeviceType": "Button",
+          "GUID": "5d6f7b4a-c341-5b47-9101-d712aec47f16",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch WHEEL  [S_ECAM_WHEEL, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_FCTL)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_FCTL)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "FCTL",
+            "Type": "Button"
+          },
+          "DeviceName": "FCTL",
+          "DeviceType": "Button",
+          "GUID": "be2c84ae-2650-5e6f-9162-ba8fc275722a",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch FCTL  [S_ECAM_FCTL, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_ALL)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_ALL)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "ALL",
+            "Type": "Button"
+          },
+          "DeviceName": "ALL",
+          "DeviceType": "Button",
+          "GUID": "ade898a6-7694-5ba9-b5c3-f28d1865605e",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch ALL  [S_ECAM_ALL, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_CLR_LEFT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_CLR_LEFT)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "CLR L",
+            "Type": "Button"
+          },
+          "DeviceName": "CLR L",
+          "DeviceType": "Button",
+          "GUID": "5a9d5ba9-cb3d-5ce3-ad97-08d7f3691faf",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch CLR L  [S_ECAM_CLR_LEFT, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_STATUS)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_STATUS)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "STS",
+            "Type": "Button"
+          },
+          "DeviceName": "STS",
+          "DeviceType": "Button",
+          "GUID": "46eeec3a-54c7-5f88-a244-8cba5ec3defb",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch STS  [S_ECAM_STATUS, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_RCL)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_RCL)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "RCL",
+            "Type": "Button"
+          },
+          "DeviceName": "RCL",
+          "DeviceType": "Button",
+          "GUID": "8aca4de4-51c7-5e8f-9881-60f9df420326",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch RCL  [S_ECAM_RCL, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        },
+        {
+          "button": {
+            "onPress": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "1 (>L:S_ECAM_CLR_RIGHT)"
+            },
+            "onRelease": {
+              "Type": "MSFS2020CustomInputAction",
+              "Command": "0 (>L:S_ECAM_CLR_RIGHT)"
+            },
+            "onLongRelease": null,
+            "onHold": null,
+            "LongReleaseDelay": 350,
+            "HoldDelay": 350,
+            "RepeatDelay": 0
+          },
+          "Device": {
+            "Name": "CLR R",
+            "Type": "Button"
+          },
+          "DeviceName": "CLR R",
+          "DeviceType": "Button",
+          "GUID": "141cd429-f350-55e3-80d8-6e89cfa93edd",
+          "Active": true,
+          "Name": "A320 ECAM Ctl - touch CLR R  [S_ECAM_CLR_RIGHT, set + release]",
+          "Type": "InputConfigItem",
+          "Controller": {
+            "Name": "A320 ECP",
+            "Serial": "SN-00000000000F"
+          },
+          "Preconditions": [],
+          "Modifiers": {
+            "Items": []
+          },
+          "ConfigRefs": []
+        }
+      ]
+    }
+  ],
+  "Sim": "msfs",
+  "Aircraft": [],
+  "Features": {
+    "FSUIPC": false,
+    "ProSim": false
+  },
+  "_version": "0.9"
+}
