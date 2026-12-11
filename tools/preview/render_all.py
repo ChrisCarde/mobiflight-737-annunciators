@@ -26,9 +26,10 @@ GOLDEN = ROOT / "tools" / "preview" / "golden"
 PANELS = registry.KEYS
 SCENES = ["off", "demo", "all", "dim", "press"]
 # The boot splash is not a panel and has scenes of its own: the splash, the splash with its
-# DEMO button held in, what a board with no panel shows after it, and the credits page.
-# Rendered with every full run; --panel and --scene leave it out unless they name it.
-SPLASH_SCENES = ["on", "press", "nopanel", "credits"]
+# DEMO button held in, what a board with no panel shows after it, the credits page, and the
+# splash of a board configured as an A320 panel. Rendered with every full run; --panel and
+# --scene leave it out unless they name it.
+SPLASH_SCENES = ["on", "press", "nopanel", "credits", "a320"]
 
 
 def diff_pixels(a, b):

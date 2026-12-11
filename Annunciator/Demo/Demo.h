@@ -3,8 +3,10 @@
 #include <Arduino.h>
 
 /* **********************************************************************************
-    The demo the boot splash's DEMO button starts: every panel in turn, each playing a short
-    scripted scene of real 737-800 situations, by itself -- no Connector, no sim.
+    The demo the boot splash's DEMO button starts: the panels in turn, each playing a short
+    scripted scene of real situations on its aircraft, by itself -- no Connector, no sim. A
+    board configured as one aircraft's panel plays that aircraft's panels; a board with none
+    plays them all.
 
     A scene is a timeline of the messages MobiFlight would send, played through the panel's
     own set(), so the demo runs exactly the code the sim drives; plus presses of the panel's
@@ -38,13 +40,22 @@ namespace Demo
         uint16_t    length; // ms
     };
 
+    // One aircraft's scenes, written beside its panels (B737/B737Scenes.cpp, ...).
+    struct SceneSet {
+        const Scene *scenes;
+        uint8_t      count;
+    };
+    extern const SceneSet SCENES_737;
+
+    // Every aircraft's scenes, one after the other, in the order they play.
     uint8_t      sceneCount();
     const Scene &scene(uint8_t index);
     int8_t       findScene(const char *type); // -1 when there is none for that panel
 
     // The loop: start() brings up the first scene's panel, tick() plays it and moves on to
     // the next when it ends, round and round; stop() stops whichever panel is showing.
-    void     start(uint32_t now);
+    // `aircraft` keeps it to one aircraft's panels (Panels::Ops::aircraft); nullptr plays all.
+    void     start(uint32_t now, const char *aircraft = nullptr);
     void     tick(uint32_t now);
     void     stop();
     uint32_t loops(); // full loops completed since start()

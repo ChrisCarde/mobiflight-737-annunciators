@@ -13,11 +13,32 @@ namespace Demo
 
 namespace
 {
-const Panels::Ops *s_ops   = nullptr; // the panel playing
-uint8_t            s_scene = 0;
-uint8_t            s_next  = 0; // its next step
-uint32_t           s_t0    = 0; // when it started
-uint32_t           s_loops = 0;
+const SceneSet *const SETS[] = {&SCENES_737};
+
+const Panels::Ops *s_ops      = nullptr; // the panel playing
+uint8_t            s_scene    = 0;
+uint8_t            s_next     = 0; // its next step
+uint32_t           s_t0       = 0; // when it started
+uint32_t           s_loops    = 0;
+const char        *s_aircraft = nullptr; // the only aircraft playing, or nullptr for all
+
+// Whether scene `index` is one start() asked for.
+bool plays(uint8_t index)
+{
+    if (!s_aircraft) return true;
+    const int8_t panel = Panels::find(scene(index).type);
+    return panel >= 0 && strcmp(Panels::at((uint8_t)panel).aircraft, s_aircraft) == 0;
+}
+
+// The next scene to play after `index`, round and round; `index` itself if it is the only one.
+uint8_t following(uint8_t index)
+{
+    for (uint8_t step = 1; step <= sceneCount(); ++step) {
+        const uint8_t next = (uint8_t)((index + step) % sceneCount());
+        if (plays(next)) return next;
+    }
+    return index;
+}
 
 void apply(const Step &step)
 {
@@ -68,18 +89,44 @@ bool advance(uint32_t now)
     return t < sc.length;
 }
 
-void start(uint32_t now)
+void start(uint32_t now, const char *aircraft)
 {
-    s_loops = 0;
-    begin(0, now);
+    s_loops    = 0;
+    s_aircraft = aircraft;
+    // The first scene of the aircraft's: the one after the last scene of all.
+    begin(following((uint8_t)(sceneCount() - 1)), now);
 }
 
 void tick(uint32_t now)
 {
     if (advance(now)) return;
-    const uint8_t next = (uint8_t)((s_scene + 1) % sceneCount());
-    if (next == 0) ++s_loops;
+    const uint8_t next = following(s_scene);
+    if (next <= s_scene) ++s_loops; // round to the first again
     begin(next, now);
+}
+
+uint8_t sceneCount()
+{
+    uint8_t n = 0;
+    for (const SceneSet *set : SETS) n = (uint8_t)(n + set->count);
+    return n;
+}
+
+const Scene &scene(uint8_t index)
+{
+    if (index >= sceneCount()) index = 0;
+    for (const SceneSet *set : SETS) {
+        if (index < set->count) return set->scenes[index];
+        index = (uint8_t)(index - set->count);
+    }
+    return SETS[0]->scenes[0];
+}
+
+int8_t findScene(const char *type)
+{
+    for (uint8_t i = 0; i < sceneCount(); ++i)
+        if (type && strcmp(type, scene(i).type) == 0) return (int8_t)i;
+    return -1;
 }
 
 void stop()

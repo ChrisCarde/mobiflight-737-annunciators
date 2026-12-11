@@ -72,8 +72,52 @@ static LampStyle legend(bool lit, bool dim)
                : LampStyle{SixPackFace, 0xFFB43E, SixPackFace, true, true, KIND_LEGEND};
 }
 
+/* The A320's lights. A lit Airbus legend is the colour itself on a black cap -- no tinted
+   lens round it -- and an unlit one is only just there, as dark lettering on a dark cap is
+   in a cockpit by day. The colours are the ECAM's and the lights': red warning, amber
+   caution, green for what is engaged or has priority, white for what is selected. */
+static uint32_t airbusLit(LampMode colour, bool dim)
+{
+    switch (colour) {
+    case LAMP_RED:   return dim ? 0xB8342A : 0xFF4636;
+    case LAMP_AMBER: return dim ? 0xB87E1C : 0xFFB12A;
+    case LAMP_GREEN: return dim ? 0x2E9E48 : 0x4CF06C;
+    case LAMP_BLUE:  return dim ? 0x3C8CB4 : 0x62CFFF;
+    case LAMP_WHITE:
+    default:         return dim ? 0xB4BBC2 : 0xF4F7F9;
+    }
+}
+
+static LampStyle airbus(LampKind kind, LampMode colour, bool lit, bool dim)
+{
+    const uint32_t unlit = blend(0xFFFFFF, AirbusCap, 34);
+    LampStyle      st{AirbusCap, lit ? airbusLit(colour, dim) : unlit, AirbusCap, lit, lit && !dim, kind};
+    st.face = AirbusFace;
+    switch (kind) {
+    case KIND_AB_CAP:
+        st.edge = AirbusBezel;
+        break;
+    case KIND_ECP_KEY:
+    case KIND_ECP_KEY3:
+    case KIND_ECP_PLAIN:
+    case KIND_ECP_EMER:
+        /* A key's legend is printed and lit from behind with the panel, so it is always
+           white; the light is the bar above it -- grey when out, white while the page is
+           on the lower display. DIM takes both down a step. EMER CANC is the one red cap. */
+        st.bg     = kind == KIND_ECP_EMER ? 0xA4424E : EcpKey;
+        st.fg     = dim ? 0xB4BBC2 : AirbusPrint;
+        st.edge   = blend(0xFFFFFF, st.bg, 46); // the lit top edge of the key
+        st.accent = lit ? airbusLit(LAMP_WHITE, dim) : blend(0xFFFFFF, EcpKey, 70);
+        break;
+    default:
+        break;
+    }
+    return st;
+}
+
 LampStyle style(LampKind kind, LampMode colour, bool lit, bool dim)
 {
+    if (isAirbus(kind)) return airbus(kind, colour, lit, dim);
     switch (kind) {
     case KIND_FILLED: return filled(colour, lit, dim);
     case KIND_LEGEND: return legend(lit, dim);

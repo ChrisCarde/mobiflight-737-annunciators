@@ -121,7 +121,7 @@ static void drawLamp(uint8_t i)
     LampStyle      style;
 
     if (blink && !s_blinkOn) {
-        if (L.kind == KIND_FILLED) {
+        if (Theme::blinksDark(L.kind)) {
             style = Theme::style(L.kind, colour, false, s_dim); // a face just goes dark
         } else {
             // The design's blinked-off phase: the legend at 12%, not the lamp extinguished.
@@ -166,8 +166,30 @@ static void drawToggle(uint8_t i)
     Slot         *slot = slotFor(T.w, T.h);
     if (!slot) return;
     const char *const names[3] = {T.name[0], T.name[1], T.name[2]};
-    PanelGfx::renderToggle(*slot->spr, names, s_toggle[i], toggleHalf(i), s_dim, slot->font);
+    if (T.handle == PanelGfx::HANDLE_LEVER)
+        PanelGfx::renderToggle(*slot->spr, names, s_toggle[i], toggleHalf(i), s_dim, slot->font);
+    else
+        PanelGfx::renderAirbusToggle(*slot->spr, T.title, names, T.positions, s_toggle[i], T.handle,
+                                     T.namesBeside, toggleHalf(i), s_dim, slot->font);
     PanelGfx::push(*slot->spr, T.x, T.y);
+}
+
+// The highest position toggle `t` has: 2 on a three-position switch, 1 on a two.
+static uint8_t topPosition(uint8_t t)
+{
+    return (uint8_t)(s_def->toggles[t].positions >= 3 ? 2 : 1);
+}
+
+// TOGGLE_REST, on a switch that has it.
+static uint8_t restPosition(uint8_t t)
+{
+    return min<uint8_t>(TOGGLE_REST, topPosition(t));
+}
+
+static void restToggles()
+{
+    memset(s_toggle, TOGGLE_REST, sizeof(s_toggle));
+    for (uint8_t t = 0; s_def && t < s_def->toggleCount && t < MAX_TOGGLES; ++t) s_toggle[t] = restPosition(t);
 }
 
 /* The metal face a group of lights is set into -- a six-pack, or the bezel round a cluster
@@ -245,6 +267,13 @@ static bool touchFeedback(int8_t zone, bool pressed)
     uint8_t affected = 0;
     for (uint8_t i = 0; i < s_def->lampCount; ++i)
         if (zonePresses(s_def->zones[zone], s_def->lamps[i])) ++affected;
+    // A button with no light, like the A320's CHRONO, is a plate under the zone.
+    for (uint8_t i = 0; i < s_def->plateCount && !affected; ++i) {
+        const Plate  &p = s_def->plates[i];
+        const Zone   &z = s_def->zones[zone];
+        const int16_t zcx = (int16_t)(z.x + z.w / 2), zcy = (int16_t)(z.y + z.h / 2);
+        if (zcx >= p.x && zcx < p.x + p.w && zcy >= p.y && zcy < p.y + p.h) ++affected;
+    }
     if (!affected) return false;
 
     s_pressedZone = pressed ? zone : -1;
@@ -278,9 +307,17 @@ static void drawChrome()
     for (uint8_t i = 0; i < s_def->plateCount; ++i) drawPlate(i);
 
     for (uint8_t i = 0; i < s_def->labelCount; ++i) {
-        const Label  &l = s_def->labels[i];
-        const int16_t x = l.centred ? (int16_t)(l.x - PanelGfx::spacedTextWidth(l.text, 2) / 2) : l.x;
-        PanelGfx::drawSpacedText(x, l.yMid, l.text, l.colour, 2);
+        const Label &l = s_def->labels[i];
+        if (l.font != FONT_SMALL) {
+            t.unloadFont();
+            PanelGfx::useFont(t, l.font);
+        }
+        const int16_t x = l.centred ? (int16_t)(l.x - PanelGfx::spacedTextWidth(l.text, l.track) / 2) : l.x;
+        PanelGfx::drawSpacedText(x, l.yMid, l.text, l.colour, l.track);
+        if (l.font != FONT_SMALL) { // the screen's font is FONT_SMALL between draws
+            t.unloadFont();
+            PanelGfx::useFont(t, FONT_SMALL);
+        }
     }
 
     TouchZones::screenCleared();
@@ -292,7 +329,8 @@ static void applyDemo(uint8_t index)
     const uint32_t mask = s_def->demo[index];
     for (uint8_t i = 0; i < s_def->lampCount; ++i) s_state[i] = ((mask >> i) & 1u) ? LS_ON : LS_OFF;
     for (uint8_t t = 0; t < s_def->toggleCount && t < MAX_TOGGLES; ++t)
-        s_toggle[t] = s_def->demoToggles ? s_def->demoToggles[index * s_def->toggleCount + t] : TOGGLE_REST;
+        s_toggle[t] = s_def->demoToggles ? min<uint8_t>(s_def->demoToggles[index * s_def->toggleCount + t], topPosition(t))
+                                         : restPosition(t);
     markAllDirty();
 }
 
@@ -300,7 +338,7 @@ static void applyDemo(uint8_t index)
 void clear()
 {
     memset(s_state, LS_OFF, sizeof(s_state));
-    memset(s_toggle, TOGGLE_REST, sizeof(s_toggle));
+    restToggles();
     s_dim      = false;
     s_lampTest = false;
     s_selfTest = false;
@@ -310,6 +348,7 @@ void clear()
 void init(const Def &def, uint8_t backlightPin)
 {
     PanelGfx::begin(backlightPin);
+    PanelGfx::setFace(def.face);
 
     s_def = &def;
     clear(); // no self test on power-up: dark until MobiFlight runs
@@ -327,6 +366,7 @@ void stop()
     TouchZones::detach();
     deleteSlots();
     s_def = nullptr;
+    PanelGfx::setFace(Theme::PanelBg); // what the splash and the other panels draw on
     // TFT_eSPI itself is deliberately not de-initialised; re-initialising it crashes.
 }
 
@@ -338,16 +378,17 @@ void set(int16_t messageID, char *payload)
     if (s_selfTest && messageID != MSG_SELF_TEST) {
         s_selfTest = false;
         memset(s_state, LS_OFF, sizeof(s_state));
-        memset(s_toggle, TOGGLE_REST, sizeof(s_toggle));
+        restToggles();
         markAllDirty();
     }
 
     // The toggles come after the lamps: lamp n is message n, toggle t is message lampCount + t.
     if (messageID >= (int16_t)s_def->lampCount &&
         messageID < (int16_t)(s_def->lampCount + s_def->toggleCount) && s_def->toggleCount <= MAX_TOGGLES) {
-        const uint8_t t = (uint8_t)(messageID - s_def->lampCount);
-        const int     p = payload ? atoi(payload) : TOGGLE_REST;
-        const uint8_t v = (uint8_t)(p < 0 ? 0 : p > 2 ? 2 : p);
+        const uint8_t t   = (uint8_t)(messageID - s_def->lampCount);
+        const int     top = topPosition(t);
+        const int     p   = payload ? atoi(payload) : restPosition(t);
+        const uint8_t v   = (uint8_t)(p < 0 ? 0 : p > top ? top : p);
         if (s_toggle[t] != v) {
             s_toggle[t] = v;
             s_toggleDirty |= (uint8_t)(1u << t);

@@ -80,8 +80,9 @@ Annunciator/
   TouchAXS15231B.cpp           capacitive: an I2C read, and no calibration to do
   TouchZones.{h,cpp}           touch buttons -> MobiFlight button events, the press ring
   Splash/                      the boot splash, and the logo bitmaps generated for it
-  Demo/                        the splash's DEMO: the player and the scenes
-  B737/                        the Boeing 737-800's panels, one folder each:
+  Demo/                        the splash's DEMO: the player, and the steps a scene is made of
+  B737/                        the Boeing 737-800's panels, one folder each, and its demo scenes:
+    B737Scenes.cpp               the demo's 737 scenes
     DoorPanel/                   door lamps (a LampPanel table)
     AirPanel/                    air conditioning / bleed / pressurisation (a LampPanel table)
     FctlPanel/                   flight controls, with and without the switches (LampPanel tables)
@@ -730,7 +731,7 @@ Every time the board starts, before MobiFlight has sent it anything, it shows:
 
 | | |
 |---|---|
-| 0–10 s | the splash: the logo, the project name, **the panel the board is configured as** (or *Not configured*), the firmware version, the build date, the short credits, a **DEMO** button and a **CREDITS** button |
+| 0–10 s | the splash: **the aircraft the board's panel is for**, as its silhouette and the title (*737 Annunciator Panels*, *A320 Annunciator Panels*), **the panel the board is configured as** (or *Not configured*, under the 737's title), the firmware version, the build date, the short credits, a **DEMO** button and a **CREDITS** button |
 | 10–20 s | the panel the board is set up as, lit, its lamps as they are (all unlit at power-up), or *No panel configured*, with the DEMO button, on a board without one |
 | after | dark until MobiFlight sends a value, as described under *When the panel is lit* below |
 
@@ -758,13 +759,14 @@ Nothing else ends it:
 ### The demo
 
 Tap **DEMO** on the splash, or on *No panel configured*, and the board plays a scene on each
-of the panels in turn, round and round, with no Connector and no sim. It is for showing
-the panels to people, for photos and video, and for checking a freshly flashed board. Any
-board can play it, whatever panel it is configured as.
+of its aircraft's panels in turn, round and round, with no Connector and no sim: a 737
+panel plays the 737's, an A320 panel the A320's, and a board with no panel configured plays
+every one. It is for showing the panels to people, for photos and video, and for checking a
+freshly flashed board.
 
 Each aircraft's page lists the scene its panels play.
 
-Each scene runs 23–33 seconds, about four and a half minutes a loop. The buttons a scene
+Each scene runs 23–33 seconds, about four and a half minutes a loop of the 737's. The buttons a scene
 uses are pressed on screen, the cap going in as under a finger; touch works too, and
 shows the same. **Nothing reaches MobiFlight during the demo:** a press opens no door and
 presses no key in the sim.
@@ -775,7 +777,8 @@ or reach the touch calibration: touch is ignored until the finger lifts, and the
 calibration gesture is off during the demo. **A value from MobiFlight** stops it at once, and
 the configured panel takes over from a fresh start.
 
-The scenes are in `Annunciator/Demo/DemoScenes.cpp`: timelines of the messages MobiFlight
+The scenes are beside each aircraft's panels, such as `Annunciator/B737/B737Scenes.cpp`,
+built from the steps in `Annunciator/Demo/DemoSteps.h`: timelines of the messages MobiFlight
 would send, played through each panel's own code, plus presses of its touch buttons by
 name. `tools/preview/render_demo.py` renders every scene as a GIF, with a sheet of its
 keyframes, without a board (see *Previewing without hardware* in the README). Once per
@@ -786,21 +789,27 @@ The build date is the day the firmware was built. For a release, it is the date 
 commit its tag points at. `get_version.py` writes it into the build directory as
 `BuildInfo.h`, and rewrites it only when the date changes, so only the splash recompiles.
 
-**Changing the logo.** The logo is `art/boeing-737-800-silhouette.png`, converted for each
-screen into `Annunciator/Splash/Logo320.h` and `Logo480.h` by `tools/make_logo.py`. Put
-another image in its place, with a transparent background since the tool crops to what is
-opaque, and run:
+**Changing the logo.** Each aircraft has its own, which the splash shows once it knows what
+the board is (a board with no panel shows the 737's). The 737's is
+`art/boeing-737-800-silhouette.png` and the A320's `art/airbus-a320-silhouette.svg`, a single
+outline drawn for this repository. `tools/make_logo.py` converts each for each screen into
+`Annunciator/Splash/Logo737_320.h`, `Logo737_480.h`, `LogoA320_320.h` and `LogoA320_480.h`
+(the table `LOGOS` there says which image is which). Put another image in one's place, a PNG
+with a transparent background since the tool crops to what is opaque, or an SVG of one
+`<polygon>`, and run:
 
 ```bash
-.venv/bin/python tools/make_logo.py                   # both screens, in the image's colours
+.venv/bin/python tools/make_logo.py                   # every logo, both screens, in the image's colours
+.venv/bin/python tools/make_logo.py --aircraft A320   # just one
 .venv/bin/python tools/make_logo.py --colour B8BEC6   # the same, in the panels' placard grey
 ```
 
 It is fitted into a 120 px square at 320 and a 160 px square at 480 (the same size in the
 hand). `Splash.cpp` lays the screen out around those squares and does not compile if the
-logo, or any line of text, does not fit. A different image needs its own credit, in both
-the `CREDITS` and `PAGE` tables in `Splash.cpp` and in `THIRD-PARTY-NOTICES.md`. The current one is CC BY-SA
-4.0, and its author and licence must stay credited while it is used: see `art/README.md`.
+logo, or any line of text, does not fit. A different image needs its own credit: the
+splash's last credit line is the logo's (`IDENTITIES` in `Splash.cpp`), and the whole list
+is in `PAGE` there and in `THIRD-PARTY-NOTICES.md`. The 737's is CC BY-SA 4.0, and its author
+and licence must stay credited while it is used: see `art/README.md`.
 
 **How it works.** The splash has to show on a board with no panel configured, where the
 MobiFlight core never calls the custom device. So it starts from `initVariant()`, before

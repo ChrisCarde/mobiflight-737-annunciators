@@ -33,32 +33,45 @@ namespace LampPanel
         LampMode    alt;    // the colour for LS_ALT; omit for a lamp with only one
     };
 
-    // A plate drawn once behind lamps, e.g. the six-pack's shared black face.
+    /* A plate drawn once behind lamps, e.g. the six-pack's shared black face. A plate a touch
+       zone covers is something you press: it stands proud and goes in, even with no light
+       of its own (the A320's CHRONO). */
     struct Plate {
         int16_t  x, y, w, h;
         uint32_t fill, edge;
         uint8_t  radius; // corner radius; 0 means the default 3. w/2 makes a round button
     };
 
-    // Printed text on the panel, FONT_SMALL, letter-spaced like the headers.
+    // Printed text on the panel, letter-spaced like the headers.
     struct Label {
         const char *text;
         int16_t     x, yMid; // x is the left edge, or the centre if `centred`
         uint32_t    colour;
         bool        centred;
+        PanelFont   font  = FONT_SMALL;
+        int8_t      track = 2; // px between letters
     };
 
-    /* A three-position toggle: a lever in a slot, drawn by PanelGfx::renderToggle. Its state
-       is a position, not a lamp state -- "0" the bottom detent, "1" the middle, "2" the top,
-       exactly as PMDG's switch fields count -- and it is sent to message ID lampCount + n for
-       the n'th toggle. The lever moves only when MobiFlight says so, like a lamp: pressing a
-       toggle's touch zones sends a button, and the sim's answer moves the lever. */
+    /* A toggle switch. Its state is a position, not a lamp state -- "0" the bottom, then up
+       one at a time, exactly as PMDG's and Fenix's switch variables count -- and it is sent
+       to message ID lampCount + n for the n'th toggle. The handle moves only when MobiFlight
+       says so, like a lamp: pressing a toggle's touch zones sends a button, and the sim's
+       answer moves it.
+
+       The 737's are three-position levers in a slot (PanelGfx::renderToggle). The A320's
+       are the overhead's toggle switches, two or three positions, each with its own handle
+       and printed title (PanelGfx::renderAirbusToggle). */
     struct Toggle {
         int16_t     x, y, w, h;
         const char *name[3]; // by position, 0 the bottom: "STBY RUD", "OFF", "ON"
+        uint8_t     positions = 3;
+        PanelGfx::ToggleHandle handle = PanelGfx::HANDLE_LEVER;
+        const char *title       = nullptr; // A320: printed above it, "ICE IND &\nSTBY COMPASS"
+        bool        namesBeside = false;   // A320: every position named beside the well
     };
-    static const uint8_t MAX_TOGGLES = 4;
-    static const uint8_t TOGGLE_REST = 2; // where a toggle sits until MobiFlight says otherwise
+    static const uint8_t MAX_TOGGLES = 8;  // the toggles' redraw flags are kept in a byte
+    static const uint8_t TOGGLE_REST = 2; // where a toggle sits until MobiFlight says otherwise:
+                                          // the top, or as near as a two-position one goes
 
     using Zone = TouchZones::Zone;
 
@@ -79,6 +92,9 @@ namespace LampPanel
         const Toggle   *toggles     = nullptr;
         uint8_t         toggleCount = 0;
         const uint8_t  *demoToggles = nullptr;
+        // The panel's own colour, behind everything: black for a 737 panel, the Airbus face
+        // (Theme::AirbusFace) for an A320 one.
+        uint32_t        face        = Theme::PanelBg;
     };
 
     void init(const Def &def, uint8_t backlightPin);

@@ -4,6 +4,7 @@
 #include "Gfx.h"
 #include "Theme.h"
 #include "fonts/FontMetrics.h"
+#include "fonts/FontSet.h" // fontOf(), for the toggle geometry below
 
 /* **********************************************************************************
     Text is DM Sans Bold -- the face the design specified -- embedded as TFT_eSPI smooth
@@ -63,6 +64,12 @@ namespace PanelGfx
        to its controller this costs nothing. */
     void present();
 
+    /* The colour of the panel itself: black behind the 737's lights, blue-grey behind the
+       A320's. Clearing the screen, the printed text and the press ring all use it. begin()
+       sets it back to black, so a panel that does not set it gets black. */
+    void     setFace(uint32_t colour);
+    uint32_t face();
+
     void clearPanel();
     void clearRect(int16_t x, int16_t y, int16_t w, int16_t h);
     void drawRule(int16_t x, int16_t y, int16_t w, uint32_t colour);
@@ -108,9 +115,54 @@ namespace PanelGfx
         return (int16_t)(w / 12 + 2 + toggleLeverW(w) / 2 + toggleLeverW(w) / 2 + 3 + 5);
     }
 
+    /* The handle a toggle is drawn with. LEVER is the 737's, renderToggle(); the others are
+       the A320's toggle switches, renderAirbusToggle(), each the handle that switch has on
+       the aircraft: */
+    enum ToggleHandle : uint8_t {
+        HANDLE_LEVER = 0, // the 737: a lever in a slot, chevrons at the ends
+        HANDLE_BAT,       // a slim chrome lever with a rounded end: WING, NOSE, ANN LT, ...
+        HANDLE_PADDLE,    // a flat, square-ended paddle: STROBE, BEACON, NAV & LOGO, DOME
+        HANDLE_LAND,      // the wide flat lever with three dots on its end: LAND L and R
+    };
+
+    /* An A320 toggle switch filling `spr`, as it is on the overhead: a round black well in
+       the panel with the handle standing out of it, pointing up, down, or -- in the middle
+       of three positions -- straight out, end on. Printed in white round it: `title` above
+       (a '\n' splits it into two lines, the lower one nearest the switch), the top
+       position's name under the title and the bottom one's under the well, and the middle
+       one's beside the well; or, with `namesBeside`, every position's name beside the well,
+       top to bottom, as NOSE, DOME and ANN LT are printed. `names[p]` names position p, 0 the
+       bottom; a two-position switch has names[0] and names[1]. `half`, `dim` and `loaded` as
+       for renderToggle(). */
+    void renderAirbusToggle(Gfx::Canvas &spr, const char *title, const char *const names[3],
+                            uint8_t positions, uint8_t pos, ToggleHandle handle, bool namesBeside,
+                            int8_t half, bool dim, PanelFont &loaded);
+
+    /* Its geometry, so a panel can check that its names fit. The well is a fixed share of
+       the width and sits at the left, leaving the rest for the names beside it; everything
+       else is spaced from FONT_TINY's cap height. */
+    constexpr int16_t abToggleMargin(int16_t w) { return (int16_t)(w / 24 > 2 ? w / 24 : 2); }
+    constexpr int16_t abWellR(int16_t w) { return (int16_t)(w * 27 / 100); }
+    constexpr int16_t abHandleExt(int16_t w) { return (int16_t)(abWellR(w) / 4); } // past the rim
+    constexpr int16_t abWellX(int16_t w) { return (int16_t)(abToggleMargin(w) + abWellR(w) + 2); }
+    constexpr int16_t abBesideX(int16_t w)
+    {
+        return (int16_t)(abWellX(w) + abWellR(w) + 2 + abWellR(w) / 5);
+    }
+    // The height a toggle `w` wide needs, with two lines of title: every A320 toggle is
+    // laid out as if it had two, so the wells of a row line up whatever their titles.
+    constexpr int16_t abToggleGap() { return (int16_t)(fontOf(FONT_TINY).capHeight / 2 > 2 ? fontOf(FONT_TINY).capHeight / 2 : 2); }
+    constexpr int16_t abToggleMinH(int16_t w)
+    {
+        return (int16_t)(2 * abToggleMargin(w) + 4 * fontOf(FONT_TINY).capHeight + 4 * abToggleGap() +
+                         2 * abHandleExt(w) + 2 * abWellR(w));
+    }
+
     /* A plate: the face a group of lights is set into, drawn straight to the screen.
        `raised` when it is something you press -- a six-pack -- which then stands proud and
-       goes in when `pressed`. A plate that only holds lights is drawn flat. */
+       goes in when `pressed`. A plate that only holds lights is drawn flat. A radius of half
+       the plate or more makes it round -- the A320's CHRONO button: a cap of `fill` in a
+       metal ring of `edge`. */
     void drawPlate(int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius,
                    uint32_t fill, uint32_t edge, bool raised, bool pressed);
 

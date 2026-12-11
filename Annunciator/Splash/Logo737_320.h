@@ -9,12 +9,12 @@
 // CC BY-SA 4.0 as well.
 //
 // The 320-wide panel's logo. Include LogoSet.h rather than this directly: it picks the
-// one that matches the board being built.
+// ones that match the board being built.
 #pragma once
 
 #include <stdint.h>
 
-namespace Logo
+namespace Logo737
 {
 constexpr int16_t  W = 110, H = 120;
 constexpr uint16_t BACKGROUND = 0x0000; // pixels of this value are not drawn
@@ -847,4 +847,4 @@ inline constexpr uint16_t PIXELS[W * H] = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
-} // namespace Logo
+} // namespace Logo737

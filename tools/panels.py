@@ -41,7 +41,7 @@ PANELS = [
     Panel("isdu", "b737", "annunciator_isdu", "Annun ISDU", 0),
 ]
 
-# The order the board's DEMO plays them in (Annunciator/Demo/DemoScenes.cpp).
+# The order the board's DEMO plays them in (Annunciator/<aircraft>/<aircraft>Scenes.cpp).
 DEMO_ORDER = ["door", "irs", "isdu", "elec", "fctl", "fctl_sw", "air",
               "mcs_l", "mcs_r", "mcs_both", "mcs_both_afds", "mcs_l_afds"]
 

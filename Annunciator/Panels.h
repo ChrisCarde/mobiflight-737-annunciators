@@ -12,14 +12,18 @@
 namespace Panels
 {
     struct Ops {
-        const char *type; // Info.Type in the panel's device definition
-        const char *name; // its Info.Label, in capitals: what the boot splash calls it
+        const char *type;     // Info.Type in the panel's device definition
+        const char *name;     // its Info.Label, in capitals: what the boot splash calls it
+        const char *aircraft; // one of AIRCRAFT: the splash's title, and which demo it plays
         void (*init)(uint8_t backlightPin);
         void (*stop)();
         void (*clear)();
         void (*set)(int16_t messageID, char *payload);
         void (*update)();
     };
+
+    // The aircraft there are panels for, as the boot splash names them: "737 ANNUNCIATOR".
+    inline constexpr const char *AIRCRAFT[] = {"737", "A320"};
 
     // The names, longest first, for fit checks: the boot splash shows them in big type.
     inline constexpr const char *NAMES[] = {

@@ -65,7 +65,7 @@ static void ring(int8_t zone, bool on)
     s_ringZone = on ? zone : -1;
     if (s_hooks && s_hooks->feedback && s_hooks->feedback(zone, on)) return;
     const Zone &z = s_zones[zone];
-    PanelGfx::drawRing(z.x, z.y, z.w, z.h, RING_INSET, on ? Theme::PressRing : Theme::PanelBg);
+    PanelGfx::drawRing(z.x, z.y, z.w, z.h, RING_INSET, on ? Theme::PressRing : PanelGfx::face());
 }
 
 static void letGo()

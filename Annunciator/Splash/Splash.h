@@ -5,16 +5,18 @@
 /* **********************************************************************************
     What the board shows when it powers up, before MobiFlight has sent it anything:
 
-      0-10 s   the splash: the logo, the project name, the panel the board is configured
-               as, the firmware version, the build date, the credits, a DEMO button, and a
-               CREDITS button that opens every credit on a page of its own
+      0-10 s   the splash: the aircraft the board's panel is for -- its silhouette and its
+               name in the title -- the panel the board is configured as, the firmware
+               version, the build date, the credits, a DEMO button, and a CREDITS button that
+               opens every credit on a page of its own
      10-20 s   identify: the panel this board is configured as, lit and showing its lamps
                as they are -- or NO PANEL CONFIGURED, with the DEMO button, on a board
                without one
      after     dark until MobiFlight sends a value, exactly as before there was a splash
 
-    DEMO plays every panel in turn, by itself (Demo.h), until a finger is held on the screen
-    for 3 s -- back to the splash -- or MobiFlight sends a value.
+    DEMO plays the panels of the board's aircraft in turn -- every panel, on a board without
+    one -- by itself (Demo.h), until a finger is held on the screen for 3 s -- back to the
+    splash -- or MobiFlight sends a value.
 
     MobiFlight sending the panel a value ends all of this at once (end()). Nothing else does:
     connecting sends the panel nothing, and Stop and power save are not values. So a board
@@ -53,9 +55,10 @@ namespace Splash
     void drawNoPanel();
 
     // The panel name under the splash's title: a panel's, NOT CONFIGURED, or nothing yet
-    // (nullptr). Draws it at once if the splash is on the screen. Portable: the host
-    // preview sets one before drawing.
-    void showPanelName(const char *name);
+    // (nullptr); and the aircraft it is for (Panels::Ops::aircraft), which picks the title
+    // and the logo -- nullptr for none. Draws them at once if the splash is on the screen.
+    // Portable: the host preview sets one before drawing.
+    void showPanelName(const char *name, const char *aircraft);
 
     // The credits page, which the splash's CREDITS button opens.
     void drawCredits();
@@ -72,10 +75,10 @@ namespace Splash
     // Whether the splash or its demo has the screen. A configured panel waits while it does.
     bool ownsScreen();
 
-    // A panel has been configured, by this name, and takes the screen from the identify
-    // phase on. The splash shows the name under its title. Returns once the splash's task is
-    // not drawing.
-    void claim(const char *panelName);
+    // A panel has been configured, by this name, for this aircraft, and takes the screen
+    // from the identify phase on. The splash shows the name under its title, and the
+    // aircraft's title and logo. Returns once the splash's task is not drawing.
+    void claim(const char *panelName, const char *aircraft);
 
     // That panel was removed before it ever started -- a config upload during the splash
     // replaced it with none -- so the splash ends the way it does on a board with no panel.

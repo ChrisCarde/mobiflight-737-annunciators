@@ -32,6 +32,7 @@ namespace PanelGfx
 
 static Gfx::Device  s_tft     = Gfx::Device();
 static PanelFont s_tftFont = FONT_SMALL; // what useFont() last loaded onto s_tft
+static uint32_t  s_face    = Theme::PanelBg; // the panel's own colour -- see setFace()
 
 /* Set by anything that draws, cleared when the frame reaches the panel. On the E32R32P
    this is bookkeeping for a present() that does nothing; on a board whose frame lives in
@@ -116,7 +117,8 @@ bool begin(uint8_t backlightPin)
     // the first: the boot splash brings the screen up first and draws in other sizes.
     s_tft.unloadFont();
     useFont(s_tft, FONT_SMALL);
-    s_tft.fillScreen(Theme::to565(Theme::PanelBg));
+    s_face = Theme::PanelBg; // black, unless the panel being brought up says otherwise
+    s_tft.fillScreen(Theme::to565(s_face));
     s_dirty = true;
     applyBacklight();
     return true;
@@ -180,17 +182,20 @@ void setRotation(uint8_t rotation)
     Touch::setRotation(rotation); // touch coordinates turn with the picture
 }
 
+void     setFace(uint32_t colour) { s_face = colour; }
+uint32_t face() { return s_face; }
+
 void clearPanel()
 {
     if (!s_ready) return;
-    s_tft.fillScreen(Theme::to565(Theme::PanelBg));
+    s_tft.fillScreen(Theme::to565(s_face));
     s_dirty = true;
 }
 
 void clearRect(int16_t x, int16_t y, int16_t w, int16_t h)
 {
     if (!s_ready) return;
-    s_tft.fillRect(x, y, w, h, Theme::to565(Theme::PanelBg));
+    s_tft.fillRect(x, y, w, h, Theme::to565(s_face));
     s_dirty = true;
 }
 
@@ -234,7 +239,7 @@ void drawSpacedText(int16_t x, int16_t yMid, const char *text, uint32_t fg, int1
     s_tft.setTextDatum(L_BASELINE);
     // Two-argument form: on the TFT there is no sprite pixel to read back, so anti-aliased
     // edges are blended against the known panel background instead.
-    s_tft.setTextColor(Theme::to565(fg), Theme::to565(Theme::PanelBg));
+    s_tft.setTextColor(Theme::to565(fg), Theme::to565(s_face));
 
     s_dirty = true;
 
@@ -401,13 +406,124 @@ static void reliefFace(Target &spr, int16_t x, int16_t y, int16_t w, int16_t h,
     }
 }
 
+/* ---- The A320's lights -------------------------------------------------------------
+   Drawn from the reference pictures listed in docs/fenix-a320.md, not from the 737's
+   styles: an Airbus light is a coloured legend on a black cap, never a tinted lens. */
+
+// A 1px rectangle outline, from the calls every backend has (Gfx.h).
+template <class Target>
+static void outline(Target &t, int16_t x, int16_t y, int16_t w, int16_t h, uint16_t colour)
+{
+    if (w <= 0 || h <= 0) return;
+    t.drawFastHLine(x, y, w, colour);
+    t.drawFastHLine(x, (int32_t)(y + h - 1), w, colour);
+    t.drawFastVLine(x, y, h, colour);
+    t.drawFastVLine((int32_t)(x + w - 1), y, h, colour);
+}
+
+// The side stick priority arrow: an outline, as it is printed on the cap, pointing right
+// or left. A shaft and a head, traced with anti-aliased strokes.
+static void airbusArrow(Gfx::Canvas &spr, int16_t w, int16_t h, bool right, const LampStyle &st)
+{
+    const float m  = 2.0f + (float)h / 12.0f;
+    const float cy = (float)h / 2.0f;
+    const float x0 = m, x1 = (float)w - 1.0f - m;
+    const float xh = x0 + (x1 - x0) * 0.56f;        // where the head starts
+    const float sh = (float)h * 0.16f;              // half the shaft's height
+    const float hh = min<float>((float)h * 0.40f, cy - m); // half the head's
+    const float px[7] = {x0, xh, xh, x1, xh, xh, x0};
+    const float py[7] = {cy - sh, cy - sh, cy - hh, cy, cy + hh, cy + sh, cy + sh};
+    const float t     = max<float>(1.5f, (float)h / 14.0f);
+
+    // The strokes' edges are blended against `under`: TFT_eSPI cannot read a pixel back.
+    auto trace = [&](float width, uint32_t colour, uint32_t under) {
+        for (uint8_t i = 0; i < 7; ++i) {
+            const uint8_t j  = (uint8_t)((i + 1) % 7);
+            const float   ax = right ? px[i] : (float)w - 1.0f - px[i];
+            const float   bx = right ? px[j] : (float)w - 1.0f - px[j];
+            Gfx::drawWideLine(spr, ax, py[i], bx, py[j], width, Theme::to565(colour), Theme::to565(under));
+        }
+    };
+    const uint32_t glow = Theme::blend(st.fg, st.bg, 90);
+    if (st.glow) trace(t + 2.0f, glow, st.bg); // the glow round a lit one
+    trace(t, st.fg, st.glow ? glow : st.bg);
+}
+
+// The light bars of an ECAM key: one, or three stacked (CLR, STS). Returns where the bars
+// end, for the legend to go under them.
+static int16_t ecpBars(Gfx::Canvas &spr, int16_t w, int16_t h, bool three, const LampStyle &st, int16_t shove)
+{
+    const int16_t bw = (int16_t)(w * 54 / 100), bx = (int16_t)((w - bw) / 2 + shove);
+    const int16_t by = (int16_t)(h * 17 / 100 + shove);
+    const int16_t bh = three ? (int16_t)max<int16_t>(1, (int16_t)(h / 26)) : (int16_t)max<int16_t>(3, (int16_t)(h / 9));
+    const uint8_t n  = three ? 3 : 1;
+    int16_t       y  = by;
+    for (uint8_t i = 0; i < n; ++i) {
+        if (st.glow) // a lit bar bleeds a little into the black round it
+            outline(spr, (int16_t)(bx - 1), (int16_t)(y - 1), (int16_t)(bw + 2), (int16_t)(bh + 2),
+                    Theme::to565(Theme::blend(st.accent, st.bg, 70)));
+        spr.fillRect(bx, y, bw, bh, Theme::to565(st.accent));
+        y = (int16_t)(y + bh + (three ? max<int16_t>(1, bh) : 0));
+    }
+    return (int16_t)(y - (three ? max<int16_t>(1, bh) : 0));
+}
+
 void renderLampLines(Gfx::Canvas &spr, const LampStyle &st,
                      const LegendLine *lines, uint8_t count, PanelFont &loaded, bool pressed)
 {
     const int16_t w = (int16_t)spr.width();
     const int16_t h = (int16_t)spr.height();
 
+    // Where the legend is centred: the whole lamp, unless a kind keeps part of it for
+    // something else -- a bezel, an ECAM key's light bar.
+    int16_t areaY = 0, areaH = h;
+    // The legend is printed on the cap, so it moves with it -- a pixel down and right.
+    const int16_t shove = pressed ? 1 : 0;
+
     switch (st.kind) {
+    case KIND_AB_CAP: {
+        // A square black cap in a thin light bezel. The bezel is fixed metal, shaded the
+        // opposite way to the cap, which stands in it and goes in when pressed. The cap never
+        // lights; only its legend does.
+        const int16_t bz = (int16_t)max<int16_t>(2, (int16_t)(min<int16_t>(w, h) / 18));
+        spr.fillSprite(Theme::to565(st.face));
+        spr.fillRoundRect(0, 0, w, h, 2, Theme::to565(st.edge));
+        spr.drawFastHLine(2, 0, w - 4, Theme::to565(Theme::blend(0xFFFFFF, st.edge, 110)));
+        spr.drawFastVLine(0, 2, h - 4, Theme::to565(Theme::blend(0xFFFFFF, st.edge, 110)));
+        spr.drawFastHLine(2, (int32_t)(h - 1), w - 4, Theme::to565(Theme::blend(0x000000, st.edge, 120)));
+        spr.drawFastVLine((int32_t)(w - 1), 2, h - 4, Theme::to565(Theme::blend(0x000000, st.edge, 120)));
+        outline(spr, (int16_t)(bz - 1), (int16_t)(bz - 1), (int16_t)(w - 2 * bz + 2), (int16_t)(h - 2 * bz + 2),
+                Theme::to565(Theme::blend(0x000000, st.edge, 150)));
+        reliefFace(spr, bz, bz, (int16_t)(w - 2 * bz), (int16_t)(h - 2 * bz), 1, st.bg, false, pressed);
+        areaY = bz;
+        areaH = (int16_t)(h - 2 * bz);
+        break;
+    }
+    case KIND_AB_LEGEND:
+        // Flat on the cap, in a box printed round it -- lit with it, like the legend.
+        spr.fillSprite(Theme::to565(st.bg));
+        outline(spr, 1, 1, (int16_t)(w - 2), (int16_t)(h - 2), Theme::to565(st.fg));
+        break;
+    case KIND_AB_ARROW_R:
+    case KIND_AB_ARROW_L:
+        spr.fillSprite(Theme::to565(st.bg));
+        airbusArrow(spr, w, h, st.kind == KIND_AB_ARROW_R, st);
+        return; // a shape, not a legend
+    case KIND_ECP_KEY:
+    case KIND_ECP_KEY3:
+    case KIND_ECP_PLAIN:
+    case KIND_ECP_EMER: {
+        // A key standing proud of the panel, its corners rounded into the panel's face.
+        spr.fillSprite(Theme::to565(st.face));
+        const int16_t r = (int16_t)max<int16_t>(2, (int16_t)(min<int16_t>(w, h) / 9));
+        reliefFace(spr, 0, 0, w, h, r, st.bg, false, pressed);
+        if (st.kind == KIND_ECP_KEY || st.kind == KIND_ECP_KEY3) {
+            const int16_t end = ecpBars(spr, w, h, st.kind == KIND_ECP_KEY3, st, shove);
+            areaY = (int16_t)(end - shove);
+            areaH = (int16_t)(h - areaY - h / 12);
+        }
+        break;
+    }
     case KIND_FILLED:
         // A push-light: a dark bezel two pixels deep round a moulded cap that lights right
         // across. The cap is raised -- see raisedFace().
@@ -459,13 +575,11 @@ void renderLampLines(Gfx::Canvas &spr, const LampStyle &st,
     }
 
     // A legend lit dark on a lit face (FILLED) takes no halo: a darker copy round dark
-    // letters would only smear them.
-    const bool halo = st.glow && st.kind != KIND_FILLED;
+    // letters would only smear them. Nor does an ECAM key's: it is printed, not a light.
+    const bool halo = st.glow && st.kind != KIND_FILLED && st.kind < KIND_ECP_KEY;
 
     spr.setTextDatum(L_BASELINE);
-    // The legend is printed on the cap, so it moves with it -- a pixel down and right.
-    const int16_t shove = pressed ? 1 : 0;
-    int16_t       base  = (int16_t)((h - block) / 2 + shove);
+    int16_t base = (int16_t)(areaY + (areaH - block) / 2 + shove);
     for (uint8_t i = 0; i < count; ++i) {
         base += caps[i];
         if (lines[i].text && *lines[i].text) {
@@ -600,10 +714,183 @@ void renderToggle(Gfx::Canvas &spr, const char *const names[3], uint8_t pos, int
                       Theme::to565(shade(Theme::blend(0xFFFFFF, TOGGLE_LEVER, 70))));
 }
 
+/* ---- An A320 toggle switch ---------------------------------------------------------
+   From the EXT LT and INT LT panels: a black well with a bronze rim -- the rim is the
+   switch's integral lighting -- and the handle standing out of it. Seen from the front, a
+   handle that is up or down is a lever running from the centre past the rim; one in the
+   middle points at you and shows only its end. */
+static const uint32_t AB_WELL_RIM   = 0x5E4634;
+static const uint32_t AB_WELL       = 0x0A0B0C;
+static const uint32_t AB_CHROME     = 0xA9B0B6; // a bat's shaft
+static const uint32_t AB_CHROME_HI  = 0xE2E6E9; // its rounded end
+static const uint32_t AB_PADDLE     = 0x6E747A; // the flat paddles
+static const uint32_t AB_PADDLE_LIP = 0xB9BFC4;
+static const uint32_t AB_LAND       = 0x4A4845; // the LAND levers
+static const uint32_t AB_LAND_DOT   = 0x8E8A84;
+
+void renderAirbusToggle(Gfx::Canvas &spr, const char *title, const char *const names[3],
+                        uint8_t positions, uint8_t pos, ToggleHandle handle, bool namesBeside,
+                        int8_t half, bool dim, PanelFont &loaded)
+{
+    const int16_t w = (int16_t)spr.width();
+    const int16_t h = (int16_t)spr.height();
+    if (positions < 2) positions = 2;
+    if (positions > 3) positions = 3;
+    if (pos > positions - 1) pos = (uint8_t)(positions - 1);
+    const bool up = pos == positions - 1, down = pos == 0; // otherwise the middle
+
+    const uint32_t face  = s_face;
+    const uint32_t print = dim ? Theme::blend(Theme::AirbusPrint, face, 150) : Theme::AirbusPrint;
+    spr.fillSprite(Theme::to565(face));
+
+    // The half a finger is on, a shade lighter.
+    if (half != 0) {
+        const int16_t hy = (int16_t)(half > 0 ? 0 : h / 2);
+        spr.fillRect(0, hy, w, (int16_t)(h - h / 2), Theme::to565(Theme::blend(0xFFFFFF, face, 26)));
+    }
+
+    // Laid out from the bottom up -- the bottom name, the well, the top name, the title --
+    // with the block of a two-line title centred in the height, so the wells of a row line up.
+    const FontMetrics &fm  = fontOf(FONT_TINY);
+    const int16_t      cap = fm.capHeight, gap = abToggleGap();
+    const int16_t      R   = abWellR(w), ext = abHandleExt(w), cx = abWellX(w);
+    const int16_t      pad = (int16_t)((h - abToggleMinH(w)) / 2 + abToggleMargin(w));
+    const int16_t      bottomBase = (int16_t)(h - pad);
+    const int16_t      cy         = (int16_t)(bottomBase - cap - gap - ext - R);
+    const int16_t      topBase    = (int16_t)(cy - R - ext - gap);
+    const int16_t      titleBase  = (int16_t)(topBase - cap - gap);
+    const int16_t      besideX    = abBesideX(w);
+
+    if (loaded != FONT_TINY) {
+        spr.unloadFont();
+        useFont(spr, FONT_TINY);
+        loaded = FONT_TINY;
+    }
+    spr.setTextDatum(L_BASELINE);
+    spr.setTextColor(Theme::to565(print));
+    auto centred = [&](const char *text, int16_t base) {
+        if (!text || !*text) return;
+        int16_t x = (int16_t)(cx - inkWidthOf(fm, text) / 2 - inkLeadOf(fm, text));
+        x         = min<int16_t>(x, (int16_t)(w - 1 - inkWidthOf(fm, text) - inkLeadOf(fm, text)));
+        spr.drawString(text, max<int16_t>(x, 2), base); // >= 2: see renderLamp()
+    };
+    auto beside = [&](const char *text, int16_t mid) {
+        if (!text || !*text) return;
+        spr.drawString(text, max<int16_t>((int16_t)(besideX - inkLeadOf(fm, text)), 2), (int16_t)(mid + cap / 2));
+    };
+
+    // The title, its last line nearest the switch.
+    if (title && *title) {
+        char        first[24] = "";
+        const char *second    = strchr(title, '\n');
+        if (second) {
+            snprintf(first, sizeof(first), "%.*s", (int)(second - title), title);
+            centred(first, (int16_t)(titleBase - cap - gap));
+            centred(second + 1, titleBase);
+        } else {
+            centred(title, titleBase);
+        }
+    }
+
+    const char *topName = names[positions - 1], *bottomName = names[0];
+    const char *midName = positions == 3 ? names[1] : nullptr;
+    if (namesBeside) {
+        const int16_t spread = (int16_t)(positions == 3 ? R * 3 / 4 : R * 3 / 5);
+        beside(topName, (int16_t)(cy - spread));
+        beside(midName, cy);
+        beside(bottomName, (int16_t)(cy + spread));
+    } else {
+        centred(topName, topBase);
+        centred(bottomName, bottomBase);
+        beside(midName, cy);
+    }
+
+    // The well.
+    const uint16_t rim565 = Theme::to565(AB_WELL_RIM), well565 = Theme::to565(AB_WELL);
+    const int16_t  rimW   = (int16_t)max<int16_t>(2, (int16_t)(R / 7));
+    Gfx::fillSmoothCircle(spr, cx, cy, R, rim565, Theme::to565(face));
+    Gfx::fillSmoothCircle(spr, cx, cy, (int16_t)(R - rimW), well565, rim565);
+
+    // The handle. `dir` is -1 up the screen, +1 down; `reach` how far its end is from the
+    // centre of the well.
+    const int16_t dir   = up ? -1 : 1;
+    const int16_t reach = (int16_t)(R + ext);
+    switch (handle) {
+    case HANDLE_PADDLE: {
+        const int16_t pw = (int16_t)(R * 9 / 10), lip = (int16_t)max<int16_t>(2, (int16_t)(pw / 6));
+        if (up || down) {
+            const int16_t y0 = up ? (int16_t)(cy - reach) : cy;
+            reliefFace(spr, (int16_t)(cx - pw / 2), y0, pw, reach, 2, AB_PADDLE, false, false);
+            // The end turned over towards you, catching the light.
+            spr.fillRect(cx - pw / 2 + 1, up ? y0 : (int16_t)(y0 + reach - lip), pw - 2, lip,
+                         Theme::to565(AB_PADDLE_LIP));
+        } else {
+            const int16_t ph = (int16_t)max<int16_t>(4, (int16_t)(pw * 2 / 5));
+            reliefFace(spr, (int16_t)(cx - pw / 2), (int16_t)(cy - ph / 2), pw, ph, 1, AB_PADDLE_LIP, false, false);
+        }
+        break;
+    }
+    case HANDLE_LAND: {
+        const int16_t lw = (int16_t)(2 * R + R / 6), dotR = (int16_t)max<int16_t>(2, (int16_t)(lw / 14));
+        int16_t       dotY;
+        if (up || down) {
+            const int16_t y0 = up ? (int16_t)(cy - reach) : cy;
+            reliefFace(spr, (int16_t)(cx - lw / 2), y0, lw, reach, 4, AB_LAND, false, false);
+            dotY = (int16_t)(cy + dir * (reach - dotR * 3));
+        } else {
+            const int16_t lh = (int16_t)max<int16_t>(6, (int16_t)(lw / 3));
+            reliefFace(spr, (int16_t)(cx - lw / 2), (int16_t)(cy - lh / 2), lw, lh, 4, AB_LAND, false, false);
+            dotY = cy;
+        }
+        for (int8_t i = -1; i <= 1; ++i) {
+            const int16_t dx = (int16_t)(cx + i * lw * 3 / 10);
+            Gfx::fillSmoothCircle(spr, dx, dotY, dotR, Theme::to565(AB_LAND_DOT), Theme::to565(AB_LAND));
+            Gfx::fillSmoothCircle(spr, dx, dotY, (int16_t)max<int16_t>(1, (int16_t)(dotR / 2)),
+                                  Theme::to565(Theme::blend(0x000000, AB_LAND_DOT, 110)), Theme::to565(AB_LAND_DOT));
+        }
+        break;
+    }
+    case HANDLE_BAT:
+    default: {
+        const int16_t sw = (int16_t)max<int16_t>(3, (int16_t)(R / 4)), endR = (int16_t)(sw * 9 / 10 + 1);
+        if (up || down) {
+            const int16_t tipY = (int16_t)(cy + dir * (reach - endR));
+            Gfx::drawWideLine(spr, (float)cx, (float)cy, (float)cx, (float)tipY, (float)sw,
+                              Theme::to565(AB_CHROME), well565);
+            // a line of light down the shaft
+            spr.drawFastVLine((int32_t)(cx - sw / 4), (int32_t)min<int16_t>(cy, tipY), (int32_t)abs(tipY - cy),
+                              Theme::to565(Theme::blend(0xFFFFFF, AB_CHROME, 90)));
+            Gfx::fillSmoothCircle(spr, cx, tipY, endR, Theme::to565(AB_CHROME_HI), Theme::to565(AB_CHROME));
+        } else {
+            Gfx::fillSmoothCircle(spr, cx, cy, (int16_t)(endR + 1), Theme::to565(AB_CHROME), well565);
+            Gfx::fillSmoothCircle(spr, (int16_t)(cx - endR / 3), (int16_t)(cy - endR / 3), (int16_t)max<int16_t>(1, (int16_t)(endR / 2)),
+                                  Theme::to565(AB_CHROME_HI), Theme::to565(AB_CHROME));
+        }
+        break;
+    }
+    }
+}
+
 void drawPlate(int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius,
                uint32_t fill, uint32_t edge, bool raised, bool pressed)
 {
     if (!s_ready) return;
+    if (2 * radius >= min<int16_t>(w, h)) {
+        // Round: a cap in a metal ring. It is the cap that goes in, the ring stays.
+        const int16_t  r   = (int16_t)(min<int16_t>(w, h) / 2), cx = (int16_t)(x + w / 2), cy = (int16_t)(y + h / 2);
+        const int16_t  in  = (int16_t)(r - max<int16_t>(2, (int16_t)(r / 4)));
+        const uint32_t cap = pressed ? Theme::blend(0x000000, fill, PRESSED_DARKEN) : fill;
+        Gfx::fillSmoothCircle(s_tft, cx, cy, r, Theme::to565(edge), Theme::to565(s_face));
+        Gfx::fillSmoothCircle(s_tft, cx, cy, (int16_t)(in + 1), Theme::to565(Theme::blend(0x000000, edge, 110)),
+                              Theme::to565(edge));
+        Gfx::fillSmoothCircle(s_tft, (int16_t)(cx + (pressed ? 1 : 0)), (int16_t)(cy + (pressed ? 1 : 0)), in,
+                              Theme::to565(cap), Theme::to565(Theme::blend(0x000000, edge, 110)));
+        if (raised && !pressed) // the light catching the top of a cap that stands out
+            Gfx::fillSmoothCircle(s_tft, (int16_t)(cx - in / 3), (int16_t)(cy - in / 3), (int16_t)max<int16_t>(1, (int16_t)(in / 3)),
+                                  Theme::to565(Theme::blend(0xFFFFFF, cap, 40)), Theme::to565(cap));
+        s_dirty = true;
+        return;
+    }
     if (raised) {
         // Something you press -- a six-pack: a uniform face with a raised edge round it.
         reliefFace(s_tft, x, y, w, h, radius, fill, false, pressed, false);

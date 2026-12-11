@@ -31,7 +31,7 @@ BUILD = ROOT / "tools" / "preview" / "build"
 OUT = ROOT / "tools" / "preview" / "out" / "demo"
 MANIFEST = ROOT / "tools" / "preview" / "golden" / "demo.sha256"
 
-# In the order the board plays them (Annunciator/Demo/DemoScenes.cpp).
+# In the order the board plays them (Annunciator/<aircraft>/<aircraft>Scenes.cpp).
 PANELS = registry.DEMO_ORDER
 FRAME_MS = 250
 

@@ -168,8 +168,8 @@ int main(int argc, char **argv)
     }
 
     if (want == "splash") {
-        if (scene != "on" && scene != "press" && scene != "nopanel" && scene != "credits") {
-            fprintf(stderr, "the splash scenes are on, press, nopanel and credits\n");
+        if (scene != "on" && scene != "press" && scene != "nopanel" && scene != "credits" && scene != "a320") {
+            fprintf(stderr, "the splash scenes are on, press, nopanel, credits and a320\n");
             return 2;
         }
         PanelGfx::begin(0);
@@ -177,8 +177,12 @@ int main(int argc, char **argv)
             Splash::drawNoPanel();
         } else if (scene == "credits") {
             Splash::drawCredits();
+        } else if (scene == "a320") {
+            // An A320 board's: its own title and silhouette, and no 737 credit under them.
+            Splash::showPanelName("ECAM CONTROL", "A320");
+            Splash::draw();
         } else {
-            Splash::showPanelName("DOOR ANNUNCIATOR"); // the widest name there is
+            Splash::showPanelName("DOOR ANNUNCIATOR", "737"); // the widest name there is
             Splash::draw();
             if (scene == "press") Splash::pressButton(Splash::DEMO_BUTTON, true);
         }

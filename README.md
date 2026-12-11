@@ -237,12 +237,12 @@ Known gaps are listed at the end of each aircraft's page.
 - [DM Sans](https://fonts.google.com/specimen/DM+Sans) by the DM Sans Project Authors,
   under the SIL Open Font License 1.1 — see [`fonts/OFL.txt`](fonts/OFL.txt). The embedded
   font headers are generated from it by `tools/make_vlw.py`.
-- The splash logo is
+- The 737 boards' splash logo is
   [Boeing 737-800 silhouette](https://commons.wikimedia.org/wiki/File:Boeing_737-800_silhouette.svg)
   by Peter James Lowden, under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `tools/make_logo.py`
-  crops it, scales it, and converts it into the firmware's bitmaps, which are CC BY-SA 4.0 too
-  — see [`art/README.md`](art/README.md).
+  crops it, scales it, and converts it into the firmware's bitmaps, which are CC BY-SA 4.0 too.
+  The A320's was drawn for this repository. See [`art/README.md`](art/README.md).
 
 ## Licence
 

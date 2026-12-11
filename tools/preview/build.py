@@ -35,10 +35,11 @@ SOURCES = [
     ANN / "LampPanel.cpp",
     ANN / "TouchZones.cpp",
     *[cpp for d in PANEL_DIRS for cpp in sorted(d.glob("*.cpp"))],
+    # each aircraft's own sources beside its panels: its demo scenes
+    *[cpp for a in AIRCRAFT if (ANN / a).is_dir() for cpp in sorted((ANN / a).glob("*.cpp"))],
     ANN / "Splash" / "Splash.cpp",
     ANN / "Panels.cpp",
     ANN / "Demo" / "Demo.cpp",
-    ANN / "Demo" / "DemoScenes.cpp",
 ]
 
 INCLUDES = [HOST, HOST / "shim", ANN, *PANEL_DIRS, ANN / "Splash", ANN / "Demo"]

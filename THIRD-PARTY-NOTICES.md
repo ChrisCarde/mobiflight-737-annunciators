@@ -475,7 +475,7 @@ The firmware shows it on the boot splash, which credits its author and licence o
 
 **Changes made:** cropped to the aircraft, scaled to 110×120 (3.2″) and 146×160 (3.5″)
 pixels, flattened onto the panel's black background and reduced to RGB565, by
-`tools/make_logo.py`. That adaptation is in `Annunciator/Splash/Logo320.h` and `Logo480.h`,
+`tools/make_logo.py`. That adaptation is in `Annunciator/Splash/Logo737_320.h` and `Logo737_480.h`,
 and it is licensed CC BY-SA 4.0 as well.
 
 The source image is in `art/`, with its provenance in [`art/README.md`](art/README.md). The

@@ -6,6 +6,7 @@
 #include "PanelGfx.h"
 #include "Panels.h"
 #include "Theme.h"
+#include <string.h>
 
 // The build date, written into the build directory by get_version.py. A header there rather
 // than __DATE__, which would only change when this file happened to be recompiled.
@@ -83,8 +84,7 @@ constexpr int16_t PAGE_PITCH     = 16;
 #endif
 constexpr int16_t TITLE_TRACK = 1; // letter-spaced a pixel, like a panel header
 
-constexpr char TITLE_1[]       = "737 ANNUNCIATOR";
-constexpr char TITLE_2[]       = "PANELS";
+constexpr char TITLE_2[]       = "PANELS"; // under the aircraft's line -- see IDENTITIES
 constexpr char LABEL_VERSION[] = "FIRMWARE";
 constexpr char LABEL_DATE[]    = "BUILT";
 constexpr char NO_PANEL[]      = "NO PANEL CONFIGURED";
@@ -97,17 +97,17 @@ constexpr char PAGE_TITLE[]     = "CREDITS";
 constexpr char CLOSE_LEGEND[]   = "CLOSE";
 
 /* The credits. On the splash, the short list in readable type, with a CREDITS button beside
-   it for the whole list on a page of its own. The silhouette's licence asks for its author
-   and licence to be credited wherever it is shown, so that line is on both. The display
-   library differs by board, and Gfx.h is the one place a library is named, so that line
-   comes from there. */
+   it for the whole list on a page of its own. The 737 silhouette's licence asks for its
+   author and licence to be credited wherever it is shown, so that line is on both: on the
+   splash it is the last line, which belongs to the logo shown (Identity::credit) and goes
+   up and away with it. The display library differs by board, and Gfx.h is the one place a
+   library is named, so that line comes from there. */
 constexpr const char *CREDITS[] = {
     "BY CHRIS CARDE",
     "GITHUB.COM/CHRISCARDE/",
     "MOBIFLIGHT-737-ANNUNCIATORS",
-    "SILHOUETTE: PETER JAMES LOWDEN (CC BY-SA 4.0)",
 };
-constexpr int16_t CREDIT_COUNT  = (int16_t)(sizeof(CREDITS) / sizeof(CREDITS[0]));
+constexpr int16_t CREDIT_COUNT  = (int16_t)(sizeof(CREDITS) / sizeof(CREDITS[0]) + 1); // and the logo's
 constexpr int16_t BESIDE_BUTTON = 3; // the first lines, which the CREDITS button sits beside
 
 constexpr const char *PAGE[] = {
@@ -144,11 +144,45 @@ constexpr int16_t CREDITS_Y = (int16_t)(CREDIT_FIRST_MID - (CAP_SMALL + 1) / 2 -
 constexpr int16_t CLOSE_X = (int16_t)((PANEL_W - CREDITS_W) / 2);
 constexpr int16_t CLOSE_Y = (int16_t)(PANEL_H - PAD_BOTTOM - CREDITS_H);
 
+/* What the splash says the board is: the aircraft its panel is for, in the title's first
+   line and as the logo. Until the board has read its config there is nothing to say, so the
+   title and the logo go up with the panel's name -- see drawIdentity(). A board with no
+   panel is the project's own, and shows the first. An aircraft without a silhouette of its
+   own shows its title alone. */
+struct Identity {
+    const char     *aircraft; // as Panels::AIRCRAFT names it
+    const char     *title;
+    const uint16_t *pixels;   // the logo, from tools/make_logo.py; nullptr for none
+    int16_t         w, h;
+    uint16_t        background; // logo pixels of this value are not drawn
+    const char     *credit;     // the logo's credit, the last line under the rule, or ""
+};
+#define LOGO(ns) ns::PIXELS, ns::W, ns::H, ns::BACKGROUND
+constexpr Identity IDENTITIES[] = {
+    {"737", "737 ANNUNCIATOR", LOGO(Logo737), "SILHOUETTE: PETER JAMES LOWDEN (CC BY-SA 4.0)"},
+    {"A320", "A320 ANNUNCIATOR", LOGO(LogoA320), ""}, // drawn for this repository: art/README.md
+};
+#undef LOGO
+
+constexpr bool sameText(const char *a, const char *b)
+{
+    while (*a && *a == *b) ++a, ++b;
+    return *a == *b;
+}
+constexpr bool everyAircraftHasAnIdentity()
+{
+    for (const char *aircraft : Panels::AIRCRAFT) {
+        bool found = false;
+        for (const Identity &id : IDENTITIES) found = found || sameText(id.aircraft, aircraft);
+        if (!found) return false;
+    }
+    return true;
+}
+static_assert(everyAircraftHasAnIdentity(), "an aircraft in Panels::AIRCRAFT has no title on the splash");
+
 // Above the rule: the logo, and the name and version beside it, each centred in the height.
 constexpr int16_t UPPER_TOP = MARGIN;
 constexpr int16_t UPPER_H   = (int16_t)(RULE_Y - RULE_GAP - UPPER_TOP);
-constexpr int16_t LOGO_X    = (int16_t)(MARGIN + (LOGO_BOX - Logo::W) / 2);
-constexpr int16_t LOGO_Y    = (int16_t)(UPPER_TOP + (UPPER_H - Logo::H) / 2);
 
 constexpr int16_t COLUMN_X  = (int16_t)(MARGIN + LOGO_BOX + LOGO_GAP);
 constexpr int16_t COLUMN_W  = (int16_t)(PANEL_W - MARGIN - COLUMN_X);
@@ -187,11 +221,11 @@ constexpr bool valuesFit()
 }
 constexpr bool creditsFit()
 {
-    for (int16_t i = 0; i < CREDIT_COUNT; ++i) {
+    for (int16_t i = 0; i < CREDIT_COUNT - 1; ++i) {
         const int16_t room = i < BESIDE_BUTTON ? CREDITS_X - 8 - MARGIN : PANEL_W - 2 * MARGIN;
         if (widthOf(FONT_SMALL, CREDITS[i]) > room) return false;
     }
-    return true;
+    return BESIDE_BUTTON <= CREDIT_COUNT - 1; // the logo's line runs the full width
 }
 constexpr bool pageFits()
 {
@@ -200,12 +234,20 @@ constexpr bool pageFits()
     return PAGE_FIRST_MID + (PAGE_COUNT - 1) * PAGE_PITCH + (CAP_SMALL + 1) / 2 + 8 <= CLOSE_Y;
 }
 
-static_assert(Logo::W <= LOGO_BOX && Logo::H <= LOGO_BOX,
-              "the logo is bigger than its box -- regenerate it with tools/make_logo.py");
-static_assert(Logo::H <= UPPER_H && BLOCK_H <= UPPER_H,
-              "the logo and the name do not fit above the credits");
-static_assert(widthOf(FONT_LARGE, TITLE_1, TITLE_TRACK) <= COLUMN_W &&
-                  widthOf(FONT_LARGE, TITLE_2, TITLE_TRACK) <= COLUMN_W,
+constexpr bool identitiesFit()
+{
+    for (const Identity &id : IDENTITIES) {
+        if (id.w > LOGO_BOX || id.h > LOGO_BOX || id.h > UPPER_H) return false;
+        if (widthOf(FONT_LARGE, id.title, TITLE_TRACK) > COLUMN_W) return false;
+        if (widthOf(FONT_SMALL, id.credit) > PANEL_W - 2 * MARGIN) return false;
+    }
+    return true;
+}
+static_assert(identitiesFit(),
+              "a logo is bigger than its box -- regenerate it with tools/make_logo.py -- or a title is "
+              "wider than the column beside it");
+static_assert(BLOCK_H <= UPPER_H, "the name does not fit above the credits");
+static_assert(widthOf(FONT_LARGE, TITLE_2, TITLE_TRACK) <= COLUMN_W,
               "the name is wider than the column beside the logo");
 static_assert(valuesFit(), "a version or a build date would run off the screen");
 
@@ -264,13 +306,16 @@ void centred(int16_t yMid, const char *s, uint32_t colour, int16_t track = 0)
 /* A pixel at a time, straight onto the screen. It needs no buffer -- which matters on the
    E32R32P, with no PSRAM -- and draws the same through every backend. The background was
    flattened in by make_logo.py, so pixels of that colour are already on the screen. */
-void drawLogo()
+void drawLogo(const Identity &id)
 {
-    Gfx::Device &screen = PanelGfx::tft();
-    for (int16_t y = 0; y < Logo::H; ++y) {
-        const uint16_t *row = &Logo::PIXELS[y * Logo::W];
-        for (int16_t x = 0; x < Logo::W; ++x)
-            if (row[x] != Logo::BACKGROUND) screen.drawPixel(LOGO_X + x, LOGO_Y + y, row[x]);
+    if (!id.pixels) return;
+    Gfx::Device  &screen = PanelGfx::tft();
+    const int16_t left   = (int16_t)(MARGIN + (LOGO_BOX - id.w) / 2);
+    const int16_t top    = (int16_t)(UPPER_TOP + (UPPER_H - id.h) / 2);
+    for (int16_t y = 0; y < id.h; ++y) {
+        const uint16_t *row = &id.pixels[y * id.w];
+        for (int16_t x = 0; x < id.w; ++x)
+            if (row[x] != id.background) screen.drawPixel(left + x, top + y, row[x]);
     }
 }
 
@@ -286,7 +331,34 @@ bool    s_closeShown   = false;         // the credits page, and its CLOSE butto
    NOT CONFIGURED in the grey of the labels. Its own line, so it can be redrawn alone: the
    splash goes up before the board has read its config, and the name arrives a moment later. */
 const char *s_panelName   = nullptr; // what the line shows; nullptr for nothing yet
+const char *s_aircraft    = nullptr; // the aircraft that panel is for; nullptr for none
 bool        s_splashShown = false;   // the splash, not another screen, is what was drawn last
+
+const Identity &identity()
+{
+    for (const Identity &id : IDENTITIES)
+        if (s_aircraft && strcmp(s_aircraft, id.aircraft) == 0) return id;
+    return IDENTITIES[0];
+}
+
+// The logo, the title and the logo's credit, once the panel's name says which they are.
+void drawIdentity()
+{
+    PanelGfx::clearRect(MARGIN, UPPER_TOP, LOGO_BOX, UPPER_H);
+    PanelGfx::clearRect(COLUMN_X, (int16_t)(TITLE_MID - CAP_LARGE), COLUMN_W, (int16_t)(TITLE_PITCH + 2 * CAP_LARGE));
+    // The credit's line only: from just above its caps -- the CREDITS button ends two rows
+    // above that (see the static_asserts) -- to just below the brackets' descent.
+    PanelGfx::clearRect(MARGIN, (int16_t)(CREDIT_LAST_MID - (CAP_SMALL + 1) / 2 - 1), (int16_t)(PANEL_W - 2 * MARGIN),
+                        (int16_t)(CAP_SMALL + 5));
+    if (!s_panelName) return;
+    const Identity &id = identity();
+    drawLogo(id);
+    useScreenFont(FONT_LARGE);
+    text(COLUMN_X, TITLE_MID, id.title, Theme::Placard, TITLE_TRACK);
+    text(COLUMN_X, (int16_t)(TITLE_MID + TITLE_PITCH), TITLE_2, Theme::Placard, TITLE_TRACK);
+    useScreenFont(FONT_SMALL);
+    if (*id.credit) text(MARGIN, CREDIT_LAST_MID, id.credit, Theme::IruLabel);
+}
 
 void drawPanelName()
 {
@@ -357,10 +429,15 @@ Splash::Button Splash::buttonAt(int16_t x, int16_t y)
     return NO_BUTTON;
 }
 
-void Splash::showPanelName(const char *name)
+void Splash::showPanelName(const char *name, const char *aircraft)
 {
-    s_panelName = name;
-    if (s_splashShown && PanelGfx::ready()) drawPanelName();
+    const bool known = s_panelName != nullptr;
+    const bool same  = (aircraft == s_aircraft) || (aircraft && s_aircraft && strcmp(aircraft, s_aircraft) == 0);
+    s_panelName      = name;
+    s_aircraft       = aircraft;
+    if (!s_splashShown || !PanelGfx::ready()) return;
+    if (!known || !same || !name) drawIdentity();
+    drawPanelName();
 }
 
 void Splash::pressButton(Button button, bool pressed)
@@ -376,11 +453,7 @@ void Splash::draw()
     if (!PanelGfx::ready()) return;
     s_closeShown = false;
     PanelGfx::clearPanel();
-    drawLogo();
-
-    useScreenFont(FONT_LARGE);
-    text(COLUMN_X, TITLE_MID, TITLE_1, Theme::Placard, TITLE_TRACK);
-    text(COLUMN_X, (int16_t)(TITLE_MID + TITLE_PITCH), TITLE_2, Theme::Placard, TITLE_TRACK);
+    drawIdentity();
     drawPanelName();
 
     useScreenFont(FONT_SMALL);
@@ -392,7 +465,7 @@ void Splash::draw()
 
     PanelGfx::drawRule(MARGIN, RULE_Y, (int16_t)(PANEL_W - 2 * MARGIN), Theme::Rule);
 
-    for (int16_t i = 0; i < CREDIT_COUNT; ++i)
+    for (int16_t i = 0; i < CREDIT_COUNT - 1; ++i)
         text(MARGIN, (int16_t)(CREDIT_FIRST_MID + i * CREDIT_PITCH), CREDITS[i], Theme::IruLabel);
     drawCreditsButton(false);
 
@@ -437,7 +510,7 @@ void Splash::drawCredits()
 void          Splash::start() {}
 Splash::Phase Splash::phase() { return DONE; }
 bool          Splash::ownsScreen() { return false; }
-void          Splash::claim(const char *) {}
+void          Splash::claim(const char *, const char *) {}
 void          Splash::release() {}
 void          Splash::waitIdle() {}
 void          Splash::end() {}
@@ -466,6 +539,7 @@ std::atomic<bool>    s_claimed{false};  // a panel has been configured
 std::atomic<bool>    s_drawing{false};  // the task is in the middle of a frame
 std::atomic<bool>    s_stopDemo{false}; // end() asks the demo to stop
 std::atomic<const char *> s_claimedName{nullptr}; // the configured panel's name, or none
+std::atomic<const char *> s_claimedAircraft{nullptr}; // and its aircraft
 constexpr uint32_t   NAME_WAIT_MS = 1000; // no panel by then: there is none, for now
 
 // Moves the phase on, unless something else already has. Exactly one of the two wins.
@@ -566,7 +640,8 @@ void startDemo(uint32_t now)
 {
     s_pressing = Splash::NO_BUTTON;
     TouchZones::setDemo(true);
-    Demo::start(now);
+    // A configured board plays its own aircraft's panels; one without a panel, all of them.
+    Demo::start(now, s_claimed.load() ? s_claimedAircraft.load() : nullptr);
 }
 
 void stopDemo()
@@ -636,7 +711,7 @@ void splashClock(void *)
                 const char *name = s_claimedName.load();
                 if (!name && now - bootAt >= NAME_WAIT_MS) name = NOT_CONFIGURED;
                 if (name != s_panelName) {
-                    Splash::showPanelName(name);
+                    Splash::showPanelName(name, name == NOT_CONFIGURED ? nullptr : s_claimedAircraft.load());
                     PanelGfx::present();
                 }
             }
@@ -710,8 +785,9 @@ bool Splash::ownsScreen()
     return phase == SHOWING_SPLASH || phase == DEMO;
 }
 
-void Splash::claim(const char *panelName)
+void Splash::claim(const char *panelName, const char *aircraft)
 {
+    s_claimedAircraft.store(aircraft); // before the name: the task reads the name first
     s_claimedName.store(panelName);
     s_claimed.store(true);
     waitIdle();
@@ -721,6 +797,7 @@ void Splash::release()
 {
     s_claimed.store(false);
     s_claimedName.store(nullptr);
+    s_claimedAircraft.store(nullptr);
 }
 
 void Splash::waitIdle()
